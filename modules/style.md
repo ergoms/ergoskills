@@ -18,6 +18,8 @@ Preferred:
 - анализ показывает;
 - сопоставление показывает.
 
+Choose these verbs only when warranted by the evidence. Stylistic normalization must preserve negation, uncertainty, scope, and research maturity; use the meaning comparison in `materials.md` rather than replacing tentative wording with a stronger preferred verb.
+
 Avoid inflated wording:
 - революционный;
 - уникальный;
@@ -61,15 +63,7 @@ If it answers none, it is likely unnecessary.
 
 ## 5. Terminology
 
-Rule:
-**one concept → one stable term**
-
-Do not alternate casually between:
-- model;
-- method;
-- algorithm;
-- system;
-- approach.
+Use one stable term per concept, qualified when the same word has different meanings. Use `concepts.md` for working distinctions and the concept map; do not resolve methodological ambiguity by synonym replacement. Meaning-changing corrections belong in the content reconciliation from `materials.md`.
 
 ## 6. Section titles
 

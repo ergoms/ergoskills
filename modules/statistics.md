@@ -24,6 +24,8 @@ Activate this module when one or more of the following applies:
 
 Do not require inferential statistics when the task is purely deterministic, formal, or descriptive and no statistical inference is being made.
 
+For non-empirical claims, use the evidence-basis guidance in `claims.md`; `evidence_level: NOT_APPLICABLE` differs from `statistical_validation.status: NOT_APPLICABLE`. Neither exempts the actual proof, calculation, or source from review. E4 should not be assigned while the necessary statistical assessment remains pending or partial.
+
 ---
 
 # 2. Statistical Validation Goals
@@ -73,7 +75,7 @@ Do not report only a mean when dispersion materially affects interpretation.
 
 ## C. Uncertainty
 
-Prefer one or more of:
+Separate dispersion of observations from uncertainty of an estimated effect. Depending on the question, report:
 
 - standard deviation;
 - standard error;
@@ -81,7 +83,7 @@ Prefer one or more of:
 - bootstrap interval;
 - credible interval, if a Bayesian analysis is used.
 
-State what the interval represents.
+State what each quantity or interval represents. Standard deviation describes dispersion; it does not by itself supply a confidence interval or standard error for the comparison.
 
 ## D. Comparison design
 
@@ -240,18 +242,22 @@ For model comparisons, check:
 - whether hyperparameter tuning leaks into the test set;
 - whether test-set reuse biases results;
 - whether class imbalance makes the chosen metric misleading;
-- whether the reported improvement is larger than run-to-run variance;
+- whether uncertainty of the estimated difference supports the claimed improvement;
 - whether significance tests treat folds/runs correctly.
 
 Preferred reporting:
 
-> macro-F1 = 0.842 ± 0.006 over five independent runs
+> macro-F1: mean 0.842, standard deviation 0.006 over five independent runs
 
 rather than:
 
 > macro-F1 = 0.842
 
 when stochastic training variability is relevant.
+
+Do not reject an effect simply because it is smaller than the standard deviation across runs, or compare an effect directly with a variance in squared units. Uncertainty of a difference depends on the design, sample size, and pairing; paired analysis uses within-pair differences. See the [NIST guidance on comparisons of means](https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm). This does not prescribe a t-test for every metric or design.
+
+There is no universal minimum run count that automatically validates or invalidates a claim. Assess precision and assumptions for the actual inference. If the required design or data are unavailable, identify what cannot be checked without inventing a p-value or treating uncertainty as evidence of no effect.
 
 For cross-validation:
 
@@ -338,8 +344,8 @@ Example:
   statistical_validation:
     status: PARTIAL
     issues:
-      - "Only three runs were performed."
-      - "No confidence interval was reported."
+      - "Uncertainty of the comparative effect has not been assessed."
+      - "The supplied report does not identify whether runs are paired."
 ```
 
 If a claim depends on statistical evidence and the statistical validation fails:
@@ -380,7 +386,7 @@ Flag as critical or major when:
 - causal interpretation is based only on correlation;
 - equivalence is inferred from non-significance;
 - confidence intervals are materially incompatible with the claimed precision;
-- repeated runs show variability larger than the claimed improvement;
+- the reported uncertainty of the comparative effect does not justify the asserted precision or direction;
 - the test set was repeatedly used for model selection;
 - a statistical test is applied despite violated design assumptions without justification.
 
@@ -414,7 +420,7 @@ Example:
 
 ```text
 CLM-014: SUPPORTED → PARTIALLY_SUPPORTED
-Reason: improvement is smaller than observed run-to-run variation.
+Reason: uncertainty of the comparative effect has not been assessed; only the observed descriptive difference is supported.
 
 CLM-021: SUPPORTED → UNSUPPORTED
 Reason: claimed equivalence is based only on p > 0.05.

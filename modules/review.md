@@ -29,14 +29,16 @@ Better:
 2. representative approaches;
 3. strengths;
 4. limitations;
-5. unresolved issue.
+5. unresolved issues, if established, or the supported outcome of the comparison.
 
-## End with a research gap
+## End with the outcome of the synthesis
 
-Preferred:
+When an unmet requirement is established:
 > Таким образом, существующие решения позволяют ..., однако не обеспечивают ...
 
-The research gap must lead directly to the current problem statement.
+A demonstrated research gap should lead to the current problem statement. Do not force a gap when the inspected literature already addresses the stated conditions, or when coverage is insufficient to judge it. Distinguish a documented unresolved issue, conflicting evidence, and a question the available corpus cannot answer. A review may legitimately conclude that existing solutions are sufficient within stated limits.
+
+Use `materials.md` to account for all relevant supplied articles and explain exclusions. Use `sources.md` to link a synthesis claim to the exact source passages and their conditions; article titles or one convenient paper do not establish a field-wide conclusion.
 
 ## Source discipline
 

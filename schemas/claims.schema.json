@@ -132,6 +132,10 @@
         "E5": {
           "type": "string",
           "minLength": 1
+        },
+        "NOT_APPLICABLE": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -570,7 +574,8 @@
             "E2",
             "E3",
             "E4",
-            "E5"
+            "E5",
+            "NOT_APPLICABLE"
           ]
         },
         "evidence": {

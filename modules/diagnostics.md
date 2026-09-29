@@ -5,7 +5,11 @@ Diagnostics is a pre-writing and pre-revision mode for scientific texts.
 Its purpose is to determine the actual state of a work before rewriting it.
 
 Do not use diagnostics merely to produce generic criticism.  
-The result must identify structural, methodological, evidential, and stylistic defects and their repair priority.
+The result must identify substantiated structural, methodological, evidential, and stylistic defects and their repair priority. If none is found within the inspected scope, say so; do not invent criticism to populate a report.
+
+First establish inspection scope and material coverage with `materials.md`. Check whether each requirement applies to the research type and section role. Diagnose only what the available material permits.
+
+Anchor substantive findings to an actual passage and an applicable reason, using the finding format in `reviewer.md`. Separate an established error from missing description, unavailable evidence, or an optional improvement. When a working research state exists, revisit findings affected by new material before carrying them into the next revision.
 
 ---
 
@@ -33,12 +37,16 @@ The mode should distinguish between:
 
 # 2. Diagnostic Scale
 
-Use four statuses:
+Use six statuses:
 
 - **OK** — sufficiently developed.
 - **PARTIAL** — present, but incomplete or weak.
 - **MISSING** — absent.
 - **CONFLICT** — contradicts another part of the work.
+- **NOT_ASSESSED** — access, reading coverage, or available information does not permit assessment; name the gap.
+- **NOT_APPLICABLE** — the requirement does not apply to this study or section; state why.
+
+`MISSING` means a required item is absent from the inspected scope. It must not stand for an unread appendix or an inapplicable requirement. The last two statuses are neither passes nor automatic research defects.
 
 Optionally use severity:
 
@@ -97,10 +105,7 @@ Check:
 
 ## F. Terminology
 
-Check:
-- Are key terms defined?
-- Are terms used consistently?
-- Are synonyms causing conceptual drift?
+Use `concepts.md` to check definitions, artifact identity, relationships, and consistency between the stated and evaluated contribution. Treat drift that changes novelty or evidence requirements as methodological, not merely stylistic.
 
 ## G. Assumptions
 
@@ -239,24 +244,7 @@ Do not expose a full claim table unless useful, but use it to detect overclaimin
 
 # 6. Evidence Strength Levels
 
-Optionally classify evidence:
-
-- E0 — assertion / opinion;
-- E1 — theoretical rationale;
-- E2 — single observation / experiment;
-- E3 — repeated experiment;
-- E4 — statistically robust result;
-- E5 — independent verification / replication.
-
-Do not automatically present E-levels unless the user requests them. Use them internally to calibrate language.
-
-Language calibration:
-
-- E0–E1: "предполагается", "может быть связано";
-- E2: "наблюдается";
-- E3: "показано в серии экспериментов";
-- E4: "устойчиво подтверждается";
-- E5: "подтверждено независимой проверкой".
+Use the evidence-level and language rules in `claims.md` when helpful. E0–E5 do not form a universal ranking of all research types. For a formal proof or other non-empirical justification, inspect the actual derivation and its assumptions; use `NOT_APPLICABLE` with an explanation when the empirical scale does not apply. Do not classify a proved theorem as a mere conjecture because it lacks experiments.
 
 ---
 
@@ -274,13 +262,15 @@ Only defects that invalidate or seriously weaken conclusions.
 Issues that must be repaired for publication-grade quality.
 
 ## Вторичные проблемы
-Structure, terminology, readability, formatting.
+Editorial structure, naming consistency, readability, formatting. Concept identity problems affecting the scientific contribution belong among major or critical issues.
 
 ## Отсутствующие данные
 Explicit list of missing evidence or parameters.
 
 ## Рекомендуемый порядок исправления
 A numbered repair sequence.
+
+For a full paper, chapter, or multi-document task, include the coverage and central-concept maps required by `materials.md`. Report unresolved access/version issues. After revision, also include the substantive content reconciliation; do not claim it was performed during diagnosis alone.
 
 ---
 
@@ -291,7 +281,7 @@ When useful, show:
 | Block | Status | Severity | Comment |
 |---|---|---|---|
 | Problem | OK | — | clearly stated |
-| Hypothesis | MISSING | MAJOR | no testable hypothesis |
+| Hypothesis | MISSING | MAJOR | the study claims hypothesis testing but does not state the hypothesis |
 | Method | PARTIAL | MAJOR | parameters omitted |
 | Reproducibility | PARTIAL | MAJOR | seed/software versions absent |
 | Conclusions | CONFLICT | CRITICAL | stronger than results |
@@ -380,7 +370,7 @@ Do not fill it with plausible values.
 
 Repair in this order:
 
-1. scientific problem;
+1. scientific problem and central concept identity;
 2. unsupported claims;
 3. method;
 4. evidence;
@@ -388,10 +378,10 @@ Repair in this order:
 6. novelty;
 7. limitations;
 8. conclusions;
-9. terminology;
+9. remaining editorial terminology consistency;
 10. style and formatting.
 
-Do not polish prose before methodological defects are resolved.
+Prioritize defects that affect meaning before polishing their wording. Unresolved research questions do not block independent, meaning-preserving edits requested by the user. Return the supported revision with its limitations; do not turn a local editorial task into a demand for a new experiment.
 
 ---
 

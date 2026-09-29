@@ -42,6 +42,8 @@ Preferred:
 
 Definitions should be operational wherever possible.
 
+For central research artifacts or ambiguous terms, use `concepts.md` to distinguish their identities, properties, and relationships. A stable name alone does not establish that a model, method, or system has been adequately developed.
+
 ## 4. Assumptions
 
 State assumptions explicitly.

@@ -4,6 +4,8 @@ Recommended module set:
 
 ```text
 orchestrator
++ materials (when supplied material is used)
++ concepts (when formulating or checking the contribution)
 + core
 + style
 + evidence
@@ -11,10 +13,14 @@ orchestrator
 + experimental
 + sources
 + diagnostics
++ statistics
++ claims (when traceability is activated)
 + reviewer
 ```
 
 ## Stage 1 — Problem
+
+For revision, first inventory/read the agreed material using `materials.md`, establish contribution identity, and diagnose the existing draft before rewriting. The stages below organize a new study; late diagnostics do not replace pre-revision diagnosis.
 
 Define:
 
@@ -84,6 +90,8 @@ Check:
 - mismatch between metric and conclusion.
 
 ## Stage 8 — Reviewer
+
+Before review, reconcile significant original content with the revision and validate any active claim registry. Report coverage and substantive changes according to task scale.
 
 The reviewer should challenge:
 

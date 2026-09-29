@@ -2,13 +2,15 @@
 
 Use for laboratory, field, hardware, behavioral, and applied experiments.
 
-## Minimum content
+## Content to assess for the actual study
+
+Use the applicable items for the experimental design and requested section. A descriptive measurement or exploratory study need not test a hypothesis. Distinguish the planned protocol from work actually performed; unavailable details remain unassessed rather than invented.
 
 1. Objective.
-2. Hypothesis.
+2. Research question; hypothesis if one is being tested.
 3. Experimental object.
-4. Independent variables.
-5. Dependent variables.
+4. Manipulated or observed factors, as applicable.
+5. Measured outcomes.
 6. Controlled conditions.
 7. Equipment/software.
 8. Procedure.

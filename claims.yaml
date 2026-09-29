@@ -1,7 +1,7 @@
 version: 1
 project:
   title: "Example Scientific Project"
-  description: "Claim registry template for scientific traceability."
+  description: "Synthetic claim registry example for scientific traceability; not measured research data."
   default_language: "ru"
   rigor_level: "LEVEL_2"
 
@@ -33,6 +33,7 @@ evidence_levels:
   E3: "Repeated experiment or consistent multi-case evidence"
   E4: "Statistically robust result"
   E5: "Independent verification or replication"
+  NOT_APPLICABLE: "The empirical evidence scale does not apply; explain the justification in claim notes."
 
 entities:
   tasks:
@@ -56,7 +57,7 @@ entities:
 
   conclusions:
     - id: CONCLUSION-01
-      statement: "The proposed method outperformed the selected baseline under the evaluated conditions."
+      statement: "The reported comparison suggests an advantage over the selected baseline under the evaluated conditions; statistical validation remains pending."
 
   novelty:
     - id: NOV-01
@@ -73,8 +74,8 @@ claims:
   - id: CLM-001
     statement: "The proposed method achieved a higher macro-F1 score than the baseline under the evaluated protocol."
     type: COMPARISON
-    status: SUPPORTED
-    evidence_level: E4
+    status: PARTIALLY_SUPPORTED
+    evidence_level: E3
 
     evidence:
       - RES-001
@@ -92,6 +93,7 @@ claims:
       parameter_range: null
 
     limitations:
+      - "Statistical validation is pending; the comparison does not establish a statistically validated advantage."
       - "The result has not been validated on an external dataset."
       - "Generalization beyond Dataset A is not established."
 
@@ -117,7 +119,7 @@ claims:
 
     allowed_in_conclusions: true
 
-    confidence: high
+    confidence: medium
 
     statistical_validation:
       status: PENDING

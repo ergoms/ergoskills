@@ -1,6 +1,6 @@
 {
   "name": "soviet-scientific-writing",
-  "version": "4.1.0",
+  "version": "4.2.2",
   "entrypoint": "SKILL.md",
   "description": "Modular scientific research orchestrator for evidence-driven drafting, diagnostics, validation, and review.",
   "core_modules": [
@@ -14,7 +14,9 @@
     "modules/statistics.md",
     "modules/claims.md",
     "modules/sources.md",
-    "modules/reviewer.md"
+    "modules/reviewer.md",
+    "modules/concepts.md",
+    "modules/materials.md"
   ],
   "domain_modules": [
     "modules/mathematical.md",
@@ -33,14 +35,21 @@
   "validation": {
     "claims_schema": "schemas/claims.schema.json",
     "claims_validator": "scripts/validate_claims.py",
-    "claims_validation_docs": "docs/CLAIMS_VALIDATION.md"
+    "claims_validation_docs": "docs/CLAIMS_VALIDATION.md",
+    "research_state_template": "examples/research-state-template.md"
   },
   "runtime_requirements": [
     "PyYAML>=6.0",
     "jsonschema>=4.18"
   ],
   "tests": [
-    "tests/smoke_validate_claims.py"
+    "tests/smoke_validate_claims.py",
+    "tests/test_package.py",
+    "tests/behavioral/cases.md",
+    "tests/behavioral/README.md",
+    "tests/behavioral/sequential/step-1.md",
+    "tests/behavioral/sequential/step-2.md",
+    "tests/behavioral/sequential/step-3.md"
   ],
   "ci": [
     ".github/workflows/validate-claims.yml"

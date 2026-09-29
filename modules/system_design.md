@@ -2,6 +2,8 @@
 
 Use for software, information systems, infrastructure, data platforms, and technical architecture.
 
+Use `concepts.md` to distinguish the system, its architecture, its models, and implemented methods. State whether evidence evaluates an architectural decision, one component, or the whole system; do not transfer a component metric to the entire architecture without justification.
+
 ## Structure
 
 1. Purpose.

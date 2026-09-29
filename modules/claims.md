@@ -72,7 +72,7 @@ Recommended claim types:
 
 # 4. Evidence Levels
 
-Recommended evidence scale:
+For empirical evidence, the following scale is available:
 
 - `E0` — assertion or unsupported opinion;
 - `E1` — theoretical rationale;
@@ -80,6 +80,10 @@ Recommended evidence scale:
 - `E3` — repeated experiment or consistent multi-case evidence;
 - `E4` — statistically robust result;
 - `E5` — independent verification / replication.
+
+This is not a universal ranking of scientific validity. For formal proofs, analytical derivations, or other claims to which the empirical scale does not apply, use `NOT_APPLICABLE`. Explain the reason in a non-blank `notes` entry and identify the proof, calculation, or source supporting any supported/conclusion-eligible claim. An optional `NOT_APPLICABLE` description can be added to the registry's `evidence_levels` dictionary. The existing E0–E5 definitions remain required for compatibility.
+
+`NOT_APPLICABLE` is not an evidence strength or an exemption from review. Check definitions, assumptions, proof steps, or the appropriate domain-specific justification. Choose `SUPPORTED` only when those checks justify it. Do not map a proved theorem to tentative wording because experiments are absent.
 
 Evidence level does not replace methodological judgment.
 
@@ -104,10 +108,10 @@ Each substantial claim should contain:
 - `supports`
 - `depends_on`
 - `allowed_in_conclusions`
-- `notes`
 
 Optional fields:
 
+- `notes` (required with a non-blank explanation when `evidence_level` is `NOT_APPLICABLE`)
 - `task_ids`
 - `result_ids`
 - `novelty_ids`
@@ -136,6 +140,8 @@ A claim marked `PARTIALLY_SUPPORTED` should be linguistically weakened.
 # 7. Language Calibration
 
 Recommended mapping:
+
+Apply the following language examples only to relevant empirical claims, after inspecting their actual support. A level label alone does not establish significance, causality, or generalizability. For `NOT_APPLICABLE`, choose language according to the actual proof or other justification and its limitations.
 
 ## E0–E1
 Use:
@@ -273,6 +279,9 @@ During diagnostics or reviewer pass:
 5. Check scope.
 6. Check whether language exceeds evidence.
 7. Check whether unsupported claims are used downstream.
+8. Reconcile against the original content map from `materials.md`; identify significant claims omitted from the registry.
+   - Compare the meaning of current manuscript assertions with their recorded statements and sources; a valid registry can be stale after editing. Update affected entries before revalidation.
+9. Use `concepts.md` when the artifact named in a claim differs from the artifact actually described or evaluated.
 
 Flag:
 
@@ -387,5 +396,17 @@ Hard rules:
 8. Every conclusion must have at least one eligible supporting claim.
 9. A statistically `INVALID` claim cannot remain conclusion-eligible.
 10. Validation errors must be repaired before final reviewer-pass.
+
+Additional registry checks in v4.2:
+
+- evidence/dependency chains must not contain self-reference or cycles, including through intermediate results;
+- supported or conclusion-eligible claims must reach declared evidence/experiment/source artifacts or an external source through evidence/source links; a dependency or a task/conclusion reference alone is not support;
+- these claims must not depend, directly or indirectly, on blocked claims or statistically invalid claims;
+- a partially supported claim allowed in conclusions still needs evidence or sources;
+- claim types/statuses, novelty statuses, and statistical statuses must respect the declared vocabularies; the statistical vocabulary remains optional;
+- references without a non-empty source catalog are allowed with `UNVERIFIED_SOURCE` warnings; cataloged sources must resolve;
+- E4 with absent or pending/partial statistical review produces a warning.
+
+See `../docs/CLAIMS_VALIDATION.md` for the exact CLI contract and checks. The validator checks recorded structure and dependencies, not the truth of a proof, source, or experiment. Natural-language `validation_rules` are documentation, not executable rules.
 
 The schema verifies structure; the semantic validator verifies registry logic.

@@ -1,5 +1,7 @@
 # Statistical Claim Validation Example
 
+All values in this example are synthetic. The assessments below are scientific review examples, not statistical computations performed by the Python registry validator. Repeated runs strengthen the available evidence only to the extent supported by the design and analysis.
+
 Suppose a manuscript contains the claim:
 
 > The proposed model significantly outperforms the baseline.

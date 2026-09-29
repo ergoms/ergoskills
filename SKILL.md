@@ -1,4 +1,9 @@
-# Soviet Scientific Writing — Research Orchestrator v4
+---
+name: soviet-scientific-writing
+description: Draft, diagnose, revise, and review scientific or technical manuscripts with evidence-linked reasoning, concept checks, and preservation of supplied material. Use for research writing and substantive scientific review.
+---
+
+# Soviet Scientific Writing — Research Orchestrator v4.2.2
 
 ## Purpose
 
@@ -29,6 +34,8 @@ For every substantial task:
 3. classify research mode;
 4. select rigor level;
 5. determine evidence status and research maturity;
+   - for supplied material, load `modules/materials.md`, establish scope and actual reading coverage before diagnosing absence;
+   - for problem formulation, developing the contribution description, conceptual ambiguity, normalization, or novelty, load `modules/concepts.md`;
 6. load core modules:
    - `modules/core.md`
    - `modules/style.md`
@@ -48,6 +55,10 @@ For every substantial task:
    - validator: `scripts/validate_claims.py`
 13. before finalizing substantial claims load:
    - `modules/reviewer.md`
+
+For revision, reconcile significant original content with the output before final review. Match reporting depth to task scale using `modules/materials.md`: local edits are concise; whole papers, chapters, and multi-document tasks include coverage, concept, and content maps. Report incomplete access explicitly.
+
+For extended or resumed work, use that module's working research state and [template](examples/research-state-template.md). Compare original and revised meaning in both directions; reopen affected checks when sources or accepted decisions change. Domain checklists apply to the actual study and do not require invented hypotheses, experiments, or novelty.
 
 ---
 
@@ -148,6 +159,8 @@ Supporting modules:
 - `modules/templates.md`
 - `modules/claims.md`
 - `modules/statistics.md`
+- `modules/concepts.md`
+- `modules/materials.md`
 
 ---
 

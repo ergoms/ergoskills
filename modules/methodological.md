@@ -2,6 +2,8 @@
 
 Use for methods, procedures, evaluation protocols, testing regulations, and reproducible research procedures.
 
+First use `concepts.md` to identify whether the contribution is a method, an applied methodology (методика), a procedure, or a methodological framework (методология). The procedural structure below applies to operational prescriptions; adapt it for a framework by explaining assumptions, selection and justification of methods, and validity criteria.
+
 ## Structure
 
 1. Purpose.
@@ -17,7 +19,7 @@ Use for methods, procedures, evaluation protocols, testing regulations, and repr
 
 ## Core principle
 
-A methodology must answer:
+An operational prescription (методика or procedure) must answer:
 - what is done;
 - in what order;
 - using what inputs;

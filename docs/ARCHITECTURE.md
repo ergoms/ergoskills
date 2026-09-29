@@ -20,9 +20,13 @@ classification
    ↓
 core + style + evidence
    ↓
+materials / concepts (when relevant)
+   ↓
 domain modules
    ↓
 sources / diagnostics
+   ↓
+revision + content reconciliation (when revising)
    ↓
 reviewer
    ↓
@@ -113,15 +117,32 @@ A mathematical proof does not need ML reproducibility rules.
 
 Potential future modules:
 
-- `claims.md`
-- `statistics.md`
-- `terminology.md`
 - `notation.md`
 - `dissertation_consistency.md`
 - `source_verification.md`
 - `figures.md`
 - `dimensional_analysis.md`
 - `proof_checker.md`
+
+## Concepts and supplied materials
+
+`modules/concepts.md` defines working distinctions, a concept map, and contribution-identity checks. It is loaded for formulation, ambiguity, normalization, and novelty rather than every cosmetic edit.
+
+It also guides substantive development of each artifact description, distinguishing specification, implementation, and validation. Related sections and appendices must be inspected before relabeling a contribution from an isolated paragraph.
+
+`modules/materials.md` owns intake, reading coverage, version conflicts, and original-to-output reconciliation. It activates for supplied material. Reading scope precedes absence judgments; content reconciliation precedes final review. The claim registry complements this map but cannot discover important content never entered into it.
+
+Accepted user/reviewer corrections remain part of the material context across turns. A compact request-to-change map records closure; changed facts and definitions propagate to affected abstracts, formulas, tables, citations, and conclusions. The final reviewer checks both consistency and delivery of the requested target text. Templates remain optional composition aids rather than evidence that a study has novelty or a research gap.
+
+For extended work, the [research-state template](../examples/research-state-template.md) provides a task-owned Markdown checkpoint, without extending the claims schema or requiring an application-specific storage API. Resumption checks source/output identity, applies partial version replacements, and reopens affected checks. When file persistence is unavailable, a continuation note retains the same bounded record without claiming durable storage.
+
+The active state is an index of decisions and open work, separate from a detailed audit. The ordinary-article target of roughly 300–600 words is a soft budget; critical constraints take priority. Stable IDs and source/draft locations support compactness without claiming that a summary covers unread originals.
+
+The meaning comparison in `materials.md` checks original-to-output dispositions and output-to-source support. It covers identity, polarity, logical force, scope, magnitude, research maturity, reasoning, and attribution. It is a scientific review procedure, not an automatic semantic equivalence checker. Registry validity or unchanged numerical strings cannot replace it.
+
+Domain lists are conditional on the study and task. Descriptive experiments do not require an invented hypothesis; an essential final equation need not be referenced again; unresolved scientific questions do not prevent independent local editing. Reviewer findings require source anchors and reasons, and distinguish errors, unknowns, and optional suggestions.
+
+Local edits require the affected passage and necessary context, with concise reporting. Whole papers, chapters, and multi-document tasks include coverage, concept, and substantive-change maps. The agent selects available readers without requiring a platform-specific dependency; inaccessible content remains explicitly unassessed.
 
 
 ## Claim Registry Layer
@@ -189,7 +210,7 @@ JSON Schema
     ↓
 cross-reference / semantic validator
     ↓
-statistics
+recorded statistical-status checks
     ↓
 claim eligibility
     ↓
@@ -198,4 +219,10 @@ reviewer
 final conclusions
 ```
 
-The validation gate prevents structurally invalid registries, broken evidence references, and unsupported claims from propagating into final conclusions.
+The validation gate rejects structural errors before semantic processing. Semantic checks cover ID/reference consistency, evidence roots, cycles, blocked dependencies, and conclusion eligibility. Statistical assessment occurs in the writing workflow and updates registry state before this gate; the Python program checks recorded statuses and does not recompute statistics. Revalidate after review changes the registry.
+
+E0–E5 remain supported for empirical evidence. `NOT_APPLICABLE` permits a reasoned non-empirical evidence basis without waiving support checks. Compatibility-mode external references produce warnings. Registry validity alone does not establish scientific truth, completeness of the source corpus, or preservation of manuscript content.
+
+## Verification boundaries
+
+Automated checks cover registry structure/relationships and package consistency. Behavioral evaluation inspects actual writing outputs using raw synthetic tasks and a separate rubric; the sequential task includes a partial source correction and a fresh-context continuation through saved files. Neither route implements automatic semantic equivalence, source retrieval, proof verification, or reliable file extraction. Current executed checks and their limitations are recorded in [VALIDATION_REPORT.md](../VALIDATION_REPORT.md), with behavioral evidence in [RESULTS.md](../tests/behavioral/RESULTS.md).

@@ -2,7 +2,9 @@
 
 Use for machine learning, deep learning, LLMs, computer vision, NLP, recommendation systems, and Data Science.
 
-## Required structure
+## Structure for applicable empirical claims
+
+Select the checks relevant to the task and contribution. A theoretical analysis or local edit need not include a new dataset, trained model, or ablation experiment. For empirical comparisons, missing necessary evaluation details limit the claims they support; do not invent them to complete this outline.
 
 1. Problem statement.
 2. Dataset.

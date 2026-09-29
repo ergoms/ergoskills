@@ -51,7 +51,7 @@ The canonical research chain is:
 
 **Object → Subject → Problem → Goal → Tasks → Definitions → Assumptions → Model → Method → Experiment / Calculation → Result → Verification → Limitations → Conclusions**
 
-The skill attempts to preserve that chain throughout the work.
+The skill uses this chain where it fits the task. A review chapter need not introduce a new method; a formal proof does not require an experiment; a descriptive measurement need not test a hypothesis.
 
 Scientific seriousness should come from:
 
@@ -62,6 +62,18 @@ Scientific seriousness should come from:
 ---
 
 ## Features
+
+### Concept identity and material coverage
+
+[`modules/concepts.md`](modules/concepts.md) distinguishes approach, principle, method, applied methodology, methodology, procedure, algorithm, model, system, architecture, and technology using working definitions and disciplinary context. It checks whether the named contribution is actually described and evaluated.
+
+[`modules/materials.md`](modules/materials.md) records supplied documents and versions, actual reading coverage, inaccessible content, and unresolved conflicts. Revision accounts for significant facts, formulas, references, limitations, and author contributions as preserved, moved, corrected, or excluded with a reason. Important content omitted from the claim registry must still be checked.
+
+Local edits receive concise reporting. Full papers, chapters, and multi-document tasks include coverage, central-concept, and substantive-change maps. An unread appendix is an assessment gap, not proof that the research lacks the information.
+
+Version 4.2.1 adds guidance for developing each contribution type, closing earlier user/reviewer requests across affected sections, and delivering the complete requested revision. Templates respect the existing material and do not presume novelty or an unresolved research gap. Source support is traced to inspected passages; statistical review distinguishes dispersion from uncertainty of a comparison.
+
+Version 4.2.2 adds a [working research-state template](examples/research-state-template.md) for extended tasks and resumption. It records source/output versions, accepted definitions, request closure, and remaining checks. Source changes reopen affected judgments; a state note never replaces reading the originals. Revision compares meaning in both directions, including lost negation, changed scope, unsupported additions, and unjustified weakening. Reviewer findings identify a location, basis, consequence, and repair, separating errors from optional improvements.
 
 ### Research orchestrator
 
@@ -106,6 +118,8 @@ Diagnostic statuses:
 - `PARTIAL`
 - `MISSING`
 - `CONFLICT`
+- `NOT_ASSESSED` — coverage or information does not permit assessment
+- `NOT_APPLICABLE` — the requirement does not apply, with a reason
 
 Severity levels:
 
@@ -253,15 +267,38 @@ The system contains dedicated modules for:
 soviet-scientific-writing/
 ├── SKILL.md
 ├── README.md
+├── README_RU.md
 ├── LICENSE
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
+├── VALIDATION_REPORT.md
+├── VERSION
+├── manifest.json
+├── requirements.txt
 ├── claims.yaml
+├── .github/workflows/validate-claims.yml
 ├── docs/
-│   └── ARCHITECTURE.md
+│   ├── ARCHITECTURE.md
+│   └── CLAIMS_VALIDATION.md
 ├── examples/
+│   ├── claim-registry-example.md
 │   ├── diagnostic-example.md
-│   └── ml-paper-workflow.md
+│   ├── ml-paper-workflow.md
+│   ├── research-state-template.md
+│   └── statistical-validation-example.md
+├── schemas/claims.schema.json
+├── scripts/validate_claims.py
+├── tests/
+│   ├── smoke_validate_claims.py
+│   ├── test_package.py
+│   └── behavioral/
+│       ├── README.md
+│       ├── RESULTS.md
+│       ├── cases.md
+│       └── sequential/
+│           ├── step-1.md
+│           ├── step-2.md
+│           └── step-3.md
 └── modules/
     ├── orchestrator.md
     ├── diagnostics.md
@@ -273,6 +310,8 @@ soviet-scientific-writing/
     ├── claims.md
     ├── statistics.md
     ├── templates.md
+    ├── concepts.md
+    ├── materials.md
     ├── mathematical.md
     ├── engineering.md
     ├── experimental.md
@@ -367,10 +406,12 @@ Default: `LEVEL 2`.
 
 ```text
 orchestrator
+→ materials / concepts as relevant
 → diagnostics
 → domain module
 → sources / evidence
 → harden / rewrite
+→ content reconciliation
 → reviewer
 → finalization
 ```
@@ -396,7 +437,7 @@ orchestrator
 → dissertation
 → subject module
 → source verification
-→ novelty check
+→ novelty check when claimed or required by the chapter's role
 → reviewer
 → chapter conclusions
 ```
@@ -417,7 +458,7 @@ orchestrator
 
 ## Diagnostic mode
 
-Diagnostic mode is deliberately separated from rewriting.
+Diagnosis precedes substantive rewriting and may remain internal or concise for a local edit. It does not require a separate user approval turn before an already requested revision.
 
 The system first asks:
 
@@ -428,7 +469,7 @@ The system first asks:
 5. What cannot yet be justified?
 6. What should be repaired first?
 
-Example output:
+Example output for a study that claims to test a hypothesis:
 
 ```text
 Research problem: OK
@@ -454,13 +495,13 @@ scientific problem
 → style
 ```
 
-The system therefore avoids polishing weak methodology.
+The system identifies methodological limitations before changing affected claims. Independent editorial improvements can proceed while those limitations remain explicit.
 
 ---
 
 ## Evidence strength
 
-The diagnostic system can internally classify evidence strength:
+For empirical claims, the diagnostic system can use:
 
 | Level | Meaning |
 |---|---|
@@ -471,7 +512,7 @@ The diagnostic system can internally classify evidence strength:
 | `E4` | Statistically robust result |
 | `E5` | Independent verification / replication |
 
-This is used to calibrate wording.
+This is used to calibrate wording after inspecting actual evidence. It is not a universal ranking of research types. Formal proofs and other non-empirical justifications can use `evidence_level: NOT_APPLICABLE`, with a reason in `notes` and appropriate proof/source links. The optional dictionary description does not replace claim-specific reasoning, and the value does not waive evidence or conclusion checks.
 
 For example:
 
@@ -491,9 +532,9 @@ Weak:
 
 > The proposed method demonstrates high efficiency and significantly improves model performance.
 
-Stronger:
+Stronger, using illustrative values rather than reported research data:
 
-> On the test sample, the proposed method achieved a macro-F1 score of 0.842 compared with 0.801 for the baseline. The improvement was observed across five independent runs; the mean difference was 0.039 with a standard deviation of 0.006.
+> Across five independent paired evaluations, mean macro-F1 was 0.842 for the proposed method and 0.801 for the baseline. The mean paired difference was 0.041, with a sample standard deviation of the paired differences of 0.006. Uncertainty of the mean difference and practical significance were not assessed.
 
 The skill prefers the second form because it states:
 
@@ -501,7 +542,7 @@ The skill prefers the second form because it states:
 - baseline;
 - repeated evaluation;
 - magnitude;
-- uncertainty.
+- variability and the limits of the uncertainty assessment.
 
 ---
 
@@ -604,9 +645,9 @@ Each group should be described through:
 - representative approaches;
 - strengths;
 - limitations;
-- unresolved issue.
+- unresolved issues, if supported by the reviewed evidence.
 
-The review should end with a research gap that directly motivates the current study.
+The review should end with a bounded synthesis of what is solved, unresolved, or not assessable. State a research gap only when it follows from the reviewed literature and matters to the current problem; do not invent one when existing solutions meet the stated conditions.
 
 ---
 
@@ -652,6 +693,8 @@ The simplest integration pattern is:
 
 For platforms that support skill folders or reusable agent instructions, use the repository root as the skill package.
 
+Keep the modules and supporting resources with `SKILL.md`; the entry point alone is not the complete skill. Python dependencies are needed for the optional registry validator and automated package checks, not for reading the writing instructions. From the repository root, install the existing requirements with `python -m pip install -r requirements.txt`.
+
 ---
 
 ## Minimal usage instruction
@@ -665,6 +708,23 @@ If I provide an existing scientific text, diagnose it before rewriting.
 Use the relevant domain modules and perform the reviewer pass before finalizing.
 Do not invent missing scientific evidence.
 ```
+
+---
+
+## Continuing a manuscript revision
+
+For extended work, the agent can save a task-owned `research-state.md` using the [template](examples/research-state-template.md). Keep this note with the current manuscript and original materials. It records source priority, accepted definitions, completed requests, and unresolved checks; it does not replace those files or make inaccessible content assessed. For an ordinary article, the active note aims for roughly 300–600 words, with detailed reconciliation kept separately when needed.
+
+Example continuation request:
+
+```text
+Resume from research-state.md and inspect the named sources and current draft.
+The attached correction replaces only table 1; the appendices remain authoritative.
+Update all affected passages, retain earlier accepted corrections and limitations,
+and return the complete revised manuscript plus the updated working state.
+```
+
+When files cannot be saved, the agent provides a bounded continuation note without claiming durable storage. Local paragraph edits do not require a full research-state report.
 
 ---
 
@@ -682,7 +742,7 @@ The project is based on five priorities:
 
 ## Project status
 
-Current version: **v4.1.0**
+Current version: **v4.2.2**
 
 Implemented:
 
@@ -693,16 +753,17 @@ Implemented:
 - internal reviewer;
 - multiple research modes;
 - multiple rigor levels;
-- scientific templates.
+- scientific templates;
+- concept identity and contribution checks;
+- material coverage and content preservation;
+- resumable working state and two-way comparison of manuscript meaning;
+- claim registry and structural/dependency validation;
+- statistical diagnostics and reviewer integration.
 
 Planned directions:
 
-- claim registry;
-- statistical validator;
 - dissertation consistency validator;
-- terminology registry;
 - notation registry;
-- statistical reviewer;
 - source-verification workflow;
 - figure/table design module;
 - proof checker;
@@ -756,3 +817,17 @@ python scripts/validate_claims.py claims.yaml \
 ```
 
 Validation checks required fields, accepted values, global ID uniqueness, evidence/dependency references, conclusion support, and the prohibition on unsupported claims entering final conclusions.
+
+Version 4.2 also detects self-reference, cycles through claims/results, unrooted evidence chains, and transitive blocked dependencies. It returns structured failures for malformed input. External sources without a non-empty catalog are allowed with warnings; their existence/content is not verified. See [validation contracts and compatibility](docs/CLAIMS_VALIDATION.md).
+
+Since 4.2.1, duplicate YAML keys and recursive YAML merges produce a loading error instead of silently discarding conflicting entries. Safe anchors and explicit overrides of merged defaults remain supported.
+
+Run all automatic checks:
+
+```bash
+python -m unittest discover -s tests -p "*.py" -v
+```
+
+CI runs the registry and test suite. [Synthetic behavioral tasks](tests/behavioral/README.md) are evaluated separately; passing Python checks does not establish scientific writing quality. See [actual validation results](VALIDATION_REPORT.md).
+
+The recorded v4.2.2 evaluation on 2026-09-29 passed 23 automated test methods, 13 standalone behavioral cases, and all three retest stages of one sequential case. The preliminary sequential run exposed an oversized working state and led to a compact-state refinement. [Observed responses and limitations](tests/behavioral/RESULTS.md) distinguish the initial observation from the retest. Real manuscripts, PDF/OCR extraction, forced context compaction, and repeated-run reliability remain untested.

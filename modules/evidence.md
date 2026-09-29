@@ -59,3 +59,5 @@ For major conclusions state:
 Every conclusion should have an identifiable origin in the work.
 
 If not, weaken or remove it.
+
+Use `materials.md` to account for significant original content and record reasons for substantive exclusions. Distinguish formal proof, numerical verification, empirical validation, and literature support; choose checks appropriate to the claim. An experiment cannot replace a proof, and a proof about a model does not alone establish the model's empirical adequacy. See `claims.md` for the limits of E0–E5 and non-empirical evidence handling.

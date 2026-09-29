@@ -11,17 +11,19 @@ Validation layers:
    - UNSUPPORTED / CONFLICTING / PENDING_VERIFICATION claims cannot be
      allowed in conclusions and cannot support conclusion entities.
 6. Every conclusion must be supported by at least one eligible claim.
+7. Evidence roots, acyclic dependencies, and declared vocabularies.
 """
 
 from __future__ import annotations
 
 import argparse
+from collections import deque
 import json
-import sys
 from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import SchemaError
 
 
 BLOCKED_CONCLUSION_STATUSES = {
@@ -35,9 +37,51 @@ ELIGIBLE_CONCLUSION_STATUSES = {
 }
 
 
+class UniqueKeySafeLoader(yaml.SafeLoader):
+    """Reject ambiguous explicit keys while preserving YAML merge precedence."""
+
+    def __init__(self, stream):
+        super().__init__(stream)
+        self._checked_mappings = set()
+        self._active_merges = set()
+
+    def flatten_mapping(self, node):
+        if node in self._active_merges:
+            raise yaml.constructor.ConstructorError(
+                "while reading a mapping", node.start_mark,
+                "recursive YAML merge", node.start_mark,
+            )
+        if node not in self._checked_mappings:
+            seen = set()
+            merge_key = object()
+            for key_node, _ in node.value:
+                if key_node.tag == "tag:yaml.org,2002:value":
+                    key_node.tag = "tag:yaml.org,2002:str"
+                key = merge_key if key_node.tag == "tag:yaml.org,2002:merge" else self.construct_object(key_node)
+                try:
+                    duplicate = key in seen
+                    seen.add(key)
+                except TypeError as exc:
+                    raise yaml.constructor.ConstructorError(
+                        "while reading a mapping", node.start_mark,
+                        "unhashable mapping key", key_node.start_mark,
+                    ) from exc
+                if duplicate:
+                    raise yaml.constructor.ConstructorError(
+                        "while reading a mapping", node.start_mark,
+                        f"duplicate mapping key: {key_node.value!r}", key_node.start_mark,
+                    )
+            self._checked_mappings.add(node)
+        self._active_merges.add(node)
+        try:
+            super().flatten_mapping(node)
+        finally:
+            self._active_merges.remove(node)
+
+
 def load_yaml(path: Path):
     with path.open("r", encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        return yaml.load(f, Loader=UniqueKeySafeLoader)
 
 
 def load_json(path: Path):
@@ -52,7 +96,7 @@ def fmt_path(path_parts):
 def schema_validate(data, schema):
     errors = []
     validator = Draft202012Validator(schema)
-    for err in sorted(validator.iter_errors(data), key=lambda e: list(e.absolute_path)):
+    for err in sorted(validator.iter_errors(data), key=lambda e: fmt_path(e.absolute_path)):
         errors.append(
             f"SCHEMA {fmt_path(err.absolute_path)}: {err.message}"
         )
@@ -73,6 +117,9 @@ def collect_entities(data):
                 continue
             obj_id = obj.get("id")
             if not obj_id:
+                continue
+            if not isinstance(obj_id, str):
+                duplicates.append(f"INVALID_ID entities.{category}: ID must be a string")
                 continue
             if obj_id in registry:
                 duplicates.append(
@@ -99,6 +146,98 @@ def collect_entities(data):
     return registry, duplicates
 
 
+def graph_validate(registry, claims, source_ids):
+    """Check logical dependencies separately from evidence reachability.
+
+    Declared artifacts are structural evidence roots, not verified scientific
+    facts. A dependency alone cannot replace an evidence/source reference.
+    Iterative traversal supports chains longer than Python's recursion limit.
+    """
+    graph = {}
+    reverse_evidence = {}
+    rooted = set()
+    errors = []
+    root_categories = {"entities.experiments", "entities.evidence", "entities.sources"}
+    for obj_id, (category, obj) in registry.items():
+        if category in root_categories:
+            rooted.add(obj_id)
+        if category not in {"claims", "entities.results"}:
+            continue
+        evidence = obj.get("evidence", [])
+        dependencies = obj.get("depends_on", []) if category == "claims" else []
+        graph[obj_id] = sorted(set(evidence + dependencies) & registry.keys())
+        for ref in evidence:
+            reverse_evidence.setdefault(ref, set()).add(obj_id)
+        if category == "claims" and any(
+            not source_ids or ref in source_ids for ref in obj["sources"]
+        ):
+            rooted.add(obj_id)
+
+    # Only evidence edges propagate support. Tasks and conclusions are not roots.
+    queue = deque(sorted(rooted))
+    while queue:
+        for parent in sorted(reverse_evidence.get(queue.popleft(), ())):
+            if parent not in rooted:
+                rooted.add(parent)
+                queue.append(parent)
+
+    # Iterative DFS reports back edges, including direct self-reference.
+    finished = set()
+    for start in sorted(graph):
+        if start in finished:
+            continue
+        path = [start]
+        positions = {start: 0}
+        stack = [iter(graph[start])]
+        while stack:
+            target = next(stack[-1], None)
+            if target is None:
+                node = path.pop()
+                finished.add(node)
+                positions.pop(node)
+                stack.pop()
+            elif target in positions:
+                cycle = path[positions[target]:] + [target]
+                errors.append(f"DEPENDENCY_CYCLE {' -> '.join(cycle)}")
+            elif target in graph and target not in finished:
+                positions[target] = len(path)
+                path.append(target)
+                stack.append(iter(graph[target]))
+
+    for claim in claims:
+        if claim["status"] != "SUPPORTED" and not claim["allowed_in_conclusions"]:
+            continue
+        cid = claim["id"]
+        if cid not in rooted:
+            errors.append(
+                f"UNROOTED_SUPPORT {cid}: evidence must reach a declared artifact "
+                "or a source; tasks, conclusions, and dependencies alone are not evidence"
+            )
+        seen = {cid}
+        pending = list(graph.get(cid, ()))
+        while pending:
+            ref = pending.pop()
+            if ref in seen:
+                continue
+            seen.add(ref)
+            category, obj = registry[ref]
+            if category in {"claims", "entities.results"} and ref not in rooted:
+                errors.append(
+                    f"UNROOTED_SUPPORT {cid} -> {ref}: intermediate claim/result "
+                    "has no evidence root"
+                )
+            if category == "claims":
+                status = obj["status"]
+                stat_status = obj.get("statistical_validation", {}).get("status")
+                if status in BLOCKED_CONCLUSION_STATUSES or stat_status == "INVALID":
+                    errors.append(
+                        f"UNSUPPORTED_DEPENDENCY {cid} -> {ref}: "
+                        f"claim status={status}, statistical status={stat_status}"
+                    )
+            pending.extend(graph.get(ref, ()))
+    return errors
+
+
 def semantic_validate(data):
     errors = []
     warnings = []
@@ -114,7 +253,7 @@ def semantic_validate(data):
         if isinstance(items, list):
             category_ids[category] = {
                 x.get("id") for x in items
-                if isinstance(x, dict) and x.get("id")
+                if isinstance(x, dict) and isinstance(x.get("id"), str) and x["id"]
             }
         else:
             category_ids[category] = set()
@@ -132,6 +271,7 @@ def semantic_validate(data):
         category_ids.get("results", set())
         | category_ids.get("experiments", set())
         | category_ids.get("evidence", set())
+        | source_ids
     )
 
     # Validate result-level evidence links
@@ -153,6 +293,18 @@ def semantic_validate(data):
         supports = claim.get("supports", []) or []
         depends_on = claim.get("depends_on", []) or []
 
+        for field, declared in (
+            ("type", data["claim_types"]),
+            ("status", data["statuses"]),
+        ):
+            if claim[field] not in declared:
+                errors.append(f"UNDECLARED_VALUE {cid}.{field}: {claim[field]}")
+        if claim["evidence_level"] == "NOT_APPLICABLE":
+            if not any(note.strip() for note in claim.get("notes", [])):
+                errors.append(
+                    f"EVIDENCE_LEVEL_REASON {cid}: NOT_APPLICABLE requires an explanation in notes"
+                )
+
         # Evidence references
         for ref in evidence:
             if ref not in registry:
@@ -173,6 +325,12 @@ def semantic_validate(data):
                     errors.append(
                         f"BROKEN_REF {cid}.sources -> {ref}: source is not declared"
                     )
+        else:
+            for ref in sources:
+                warnings.append(
+                    f"UNVERIFIED_SOURCE {cid}.sources -> {ref}: no non-empty source catalog; "
+                    "existence and content have not been checked"
+                )
 
         # Typed references
         typed_refs = [
@@ -210,10 +368,10 @@ def semantic_validate(data):
                     f"or defended proposition"
                 )
 
-        # A SUPPORTED claim must have evidence or sources.
-        if status == "SUPPORTED" and not evidence and not sources:
+        # A supported or conclusion-eligible claim must have evidence or sources.
+        if (status == "SUPPORTED" or allowed is True) and not evidence and not sources:
             errors.append(
-                f"UNSUPPORTED_STRUCTURE {cid}: status SUPPORTED requires "
+                f"UNSUPPORTED_STRUCTURE {cid}: supported or conclusion-eligible claim requires "
                 f"at least one evidence or source reference"
             )
 
@@ -250,6 +408,11 @@ def semantic_validate(data):
         stat = claim.get("statistical_validation")
         if isinstance(stat, dict):
             stat_status = stat.get("status")
+            declared = data.get("statistical_validation_statuses")
+            if declared is not None and stat_status not in declared:
+                errors.append(
+                    f"UNDECLARED_VALUE {cid}.statistical_validation.status: {stat_status}"
+                )
             if stat_status == "INVALID" and status == "SUPPORTED":
                 errors.append(
                     f"STATISTICAL_CONFLICT {cid}: claim is SUPPORTED while "
@@ -260,6 +423,22 @@ def semantic_validate(data):
                     f"STATISTICAL_CONFLICT {cid}: statistically invalid claim "
                     f"cannot be allowed in conclusions"
                 )
+        if claim["evidence_level"] == "E4" and (
+            not isinstance(stat, dict) or stat.get("status") in {"PENDING", "PARTIAL"}
+        ):
+            warnings.append(
+                f"STATISTICAL_REVIEW_PENDING {cid}: E4 requires completed statistical review"
+            )
+
+    for novelty in entities.get("novelty", []):
+        if novelty["status"] not in data["statuses"]:
+            errors.append(
+                f"UNDECLARED_VALUE {novelty['id']}.status: {novelty['status']}"
+            )
+
+    # Duplicate IDs make graph identity ambiguous; report them before graph checks.
+    if not duplicates:
+        errors.extend(graph_validate(registry, claims, source_ids))
 
     # Every conclusion must have at least one eligible supporting claim.
     support_map = {conclusion_id: [] for conclusion_id in conclusion_ids}
@@ -278,6 +457,22 @@ def semantic_validate(data):
             )
 
     return errors, warnings
+
+
+def emit_report(report, as_json):
+    if as_json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return
+    print("claims.yaml validation")
+    print(f"Claims: {report['claims']}")
+    print(f"Errors: {len(report['errors'])}")
+    print(f"Warnings: {len(report['warnings'])}")
+    for item in report["errors"]:
+        print(f"ERROR: {item}")
+    for item in report["warnings"]:
+        print(f"WARNING: {item}")
+    if report["valid"]:
+        print("VALID: registry passed structural and semantic validation.")
 
 
 def main():
@@ -306,34 +501,26 @@ def main():
     try:
         data = load_yaml(claims_path)
         schema = load_json(schema_path)
-    except Exception as exc:
-        print(f"LOAD_ERROR: {exc}", file=sys.stderr)
+        Draft202012Validator.check_schema(schema)
+    except (OSError, UnicodeError, yaml.YAMLError, ValueError, SchemaError) as exc:
+        emit_report({
+            "valid": False, "errors": [f"LOAD_ERROR: {exc}"],
+            "warnings": [], "claims": 0,
+        }, args.json)
         return 2
 
     schema_errors = schema_validate(data, schema)
-    semantic_errors, warnings = semantic_validate(data)
+    semantic_errors, warnings = ([], []) if schema_errors else semantic_validate(data)
     errors = schema_errors + semantic_errors
 
     report = {
         "valid": not errors,
         "errors": errors,
         "warnings": warnings,
-        "claims": len(data.get("claims", []) or []),
+        "claims": len(data["claims"]) if isinstance(data, dict) and isinstance(data.get("claims"), list) else 0,
     }
 
-    if args.json:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
-    else:
-        print("claims.yaml validation")
-        print(f"Claims: {report['claims']}")
-        print(f"Errors: {len(errors)}")
-        print(f"Warnings: {len(warnings)}")
-        for item in errors:
-            print(f"ERROR: {item}")
-        for item in warnings:
-            print(f"WARNING: {item}")
-        if not errors:
-            print("VALID: registry passed structural and semantic validation.")
+    emit_report(report, args.json)
 
     return 0 if not errors else 1
 

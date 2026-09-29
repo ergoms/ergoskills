@@ -2,6 +2,8 @@
 
 Use this module for literature-heavy, dissertation, review, and source-grounded work.
 
+Use `materials.md` to inventory and read supplied sources, distinguish abstracts from full text, and record unread or inaccessible parts. A source matrix organizes inspected evidence; it does not establish corpus coverage. Use `concepts.md` when different sources attach different meanings to the same term.
+
 ## 1. Source hierarchy
 
 Prefer sources according to the claim type.
@@ -109,7 +111,15 @@ For complex reviews, internally organize sources by:
 - limitation;
 - relevance to current work.
 
+For consequential literature-derived claims, also record the exact inspected location (section, page, table, or stable passage identifier), the source's claim in context, and whether the manuscript quotes, paraphrases, or infers it. If precise pagination is unavailable, use a real section/anchor rather than inventing page numbers.
+
+Keep source metadata verification, reading coverage, and support for a particular claim separate. A real DOI does not prove that the paper supports the sentence; an abstract-only reading cannot justify claims requiring unseen methods or results. Cite a secondary account as secondary when the primary text is inaccessible.
+
+When sources disagree, compare their objects, conditions, definitions, outcomes, and uncertainty before calling the findings contradictory. Do not merge incompatible estimates into a new numerical result without a justified synthesis method. Follow updates to affected citations when the underlying claim changes.
+
 ## 12. Literature gap test
+
+Apply this test to a claimed gap, not as a requirement that every review discover one. If the corpus does not establish a gap, report the supported synthesis and coverage limits using `review.md`.
 
 A valid research gap should answer:
 - what is already solved;

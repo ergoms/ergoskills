@@ -2,6 +2,8 @@
 
 Apply before finalizing substantial scientific text.
 
+Use the actual scope and coverage from `materials.md`; do not infer completeness from a successful registry check. For supplied material, check that significant source units were considered, including units omitted from the registry, and that corrections/exclusions have reasons. Apply `concepts.md` when contribution identity or terminology is material.
+
 ## Reviewer pass
 
 Ask internally:
@@ -19,7 +21,7 @@ Ask internally:
 
 ## Red flags
 
-Reduce confidence or weaken wording when:
+Inspect the following when they are relevant to the actual claim; weaken wording only for a demonstrated support problem, not merely because a checklist item is absent:
 - no data are shown;
 - conclusion rests on one example;
 - no baseline exists;
@@ -31,11 +33,15 @@ Reduce confidence or weaken wording when:
 - robustness is untested;
 - result cannot be reproduced.
 
+A formal proof need not show empirical data; a counterexample can establish that a universal proposition is false; a descriptive measurement need not compare against a baseline. Preserve justified certainty as well as justified limitations.
+
 ## Review output mode
 
 When user asks for critique, structure major comments as:
 
-**Проблема → Почему это важно → Что исправить**
+**Место / фрагмент → Замечание и основание → Последствие → Конкретное исправление**
+
+Distinguish an established error, an underdescribed or unassessed point, and an optional improvement. Use actual source locations; state the relevant contradiction, failed reasoning step, or applicable requirement. An optional alternative is not proof that the author's formulation is wrong. Do not relabel settled concepts without new evidence. Recognize resolved requests and correct passages instead of repeatedly requesting the same change.
 
 Optionally classify:
 - critical;
@@ -51,6 +57,12 @@ A text is acceptable only if:
 - result is distinguishable from interpretation;
 - limitations are stated;
 - conclusions follow from evidence.
+
+Acceptance is bounded to the inspected scope. Relevant unread content prevents a claim of complete review, but need not prevent a qualified result on accessible material. Check applicability by study type and section role before declaring an element missing. Report full coverage, central concepts, and substantive dispositions for whole papers/chapters or multi-document tasks; keep local-edit reports concise.
+
+Check the request-closure map and affected dependencies from `materials.md`: a local correction must not leave a contradictory abstract, table, formula, or conclusion. Confirm that the requested text was delivered rather than replaced by an outline/report. For literature work, accept a supported finding of no demonstrated gap; for proposed artifacts, preserve the distinction between specification, implementation, and validation.
+
+Use the same module's two-way meaning comparison to check both losses and unsupported additions, including unjustified weakening. For extended work, check that the saved research state names the current output and reopens judgments invalidated by new material; a completed entry from an older revision is not current verification.
 
 
 ---
