@@ -18,6 +18,9 @@ Evaluate formal claims by definitions, assumptions, derivation, and proof checks
 ## Rules
 
 - Never use a symbol before defining it.
+- Name each new symbol in the sentence where it appears: what the quantity is and what an index refers to.
+- Do not gloss a symbol a second time after it has been named.
+- Do not collect every letter in one tail after several formulas.
 - Avoid "очевидно" when more than one nontrivial step is required.
 - Distinguish definitions, lemmas, propositions, theorems, corollaries.
 - Number equations referenced later.

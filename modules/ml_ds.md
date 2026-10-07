@@ -47,6 +47,10 @@ Prefer:
 
 For imbalance, accuracy alone usually requires justification.
 
+## Language-model calls
+
+When a language-model call is part of the method, the paragraph names the decision that changes the result. Write the model name together with the word «модель». If the call sets them, state the temperature, the response length, or the context window, and state the constraint of the system instruction in the author's words or as a short quotation. Say what the model is not allowed to do and why the call is shaped that way. Do not paste the full JSON schema, the code, or the run log. Do not omit such a parameter when it is set. A list of model names does not replace the paragraph.
+
 ## Reproducibility
 
 Record where relevant:
