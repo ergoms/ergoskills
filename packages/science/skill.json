@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "ergoskills.science.scientific-writing",
+  "version": "4.2.2",
+  "entrypoint": "SKILL.md",
+  "maturity": "experimental",
+  "requires": [],
+  "optional": [],
+  "capabilities": {
+    "required": [
+      "read_files"
+    ],
+    "optional": [
+      "execute_python"
+    ]
+  },
+  "inputs": [
+    "A scientific writing or review task and its available materials"
+  ],
+  "outputs": [
+    "A scientific analysis, draft, revision, or review with limits of evidence"
+  ],
+  "verification": [
+    "Original Science regression suite",
+    "Bundle contents and validator CLI contract"
+  ],
+  "provenance": {
+    "repository": "https://github.com/ergoms/scientific-writing-skill",
+    "revision": "dc8b6a60c3d1c57c3b7c02eab32b8b785c29f955",
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "bundle_version": "0.1.0",
+  "core_api_version": "0.1.0",
+  "public_packages": [
+    {
+      "contract": "packages/science/skill.json",
+      "runtime_files": "packages/science/runtime-files.json"
+    }
+  ]
+}
