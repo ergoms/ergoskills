@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "attempts": 4,
+    "completed": 2,
+    "completion_rate": 0.5
+  },
+  "candidate": {
+    "attempts": 4,
+    "completed": 3,
+    "completion_rate": 0.75
+  }
+}

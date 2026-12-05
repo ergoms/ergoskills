@@ -1,0 +1,671 @@
+[
+  {
+    "schema_version": 1,
+    "run_id": "pilot-legacy-contract",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L1",
+    "repeat": 1,
+    "configuration": "science-4.2.2",
+    "profile": {
+      "id": "windows-local-python",
+      "driver": "local",
+      "client_version": "3.12.6",
+      "environment": "Windows 10.0.26300"
+    },
+    "source": {
+      "revision": "dc8b6a60c3d1c57c3b7c02eab32b8b785c29f955",
+      "dirty": false
+    },
+    "build": null,
+    "model": null,
+    "case": {
+      "id": "science-source-contract",
+      "version": "v1",
+      "sha256": "f075210079e60270e8a30bfb361b4b43e430cc03d32818da2d5010c3f8e5e5f1"
+    },
+    "rubric": {
+      "id": "pilot-protocol",
+      "version": "v1",
+      "sha256": "a9abd76206d27c028ac1d2f220df17b807159e588239fa496eb1ceaae5c8ac68"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": "f075210079e60270e8a30bfb361b4b43e430cc03d32818da2d5010c3f8e5e5f1",
+      "inputs": [
+        "claims.yaml",
+        "schemas/claims.schema.json",
+        "tests/test_package.py",
+        "tests/smoke_validate_claims.py"
+      ]
+    },
+    "skills": [
+      {
+        "id": "soviet-scientific-writing",
+        "version": "4.2.2"
+      }
+    ],
+    "tools": [
+      {
+        "id": "python",
+        "version": "3.12.6"
+      }
+    ],
+    "checks": [
+      {
+        "id": "legacy-regression",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/results.md#original-science"
+        ]
+      }
+    ],
+    "limitations": [],
+    "telemetry": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "user_interventions": null,
+      "context_bytes": null,
+      "duration_seconds": null
+    }
+  },
+  {
+    "schema_version": 1,
+    "run_id": "pilot-full-contract",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L1",
+    "repeat": 1,
+    "configuration": "ergoskills-full",
+    "profile": {
+      "id": "windows-local-python",
+      "driver": "local",
+      "client_version": "3.12.6",
+      "environment": "Windows 10.0.26300"
+    },
+    "source": {
+      "revision": "216127160564ae35218928e83c2e287c5ef96d64",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "40593039731ba72a5a87699f6e70e038aa03fb170b89c11a4dd8a8dd3a24844b"
+    },
+    "model": null,
+    "case": {
+      "id": "public-build-and-regression",
+      "version": "v1",
+      "sha256": "db4d9ac278a095ccac9fe2cfd2d61a33b568ba6fff524329afd52db769fcf1b6"
+    },
+    "rubric": {
+      "id": "pilot-protocol",
+      "version": "v1",
+      "sha256": "a9abd76206d27c028ac1d2f220df17b807159e588239fa496eb1ceaae5c8ac68"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": "db4d9ac278a095ccac9fe2cfd2d61a33b568ba6fff524329afd52db769fcf1b6",
+      "inputs": [
+        "ergoskills.build.json",
+        "evaluation/matrix.json"
+      ]
+    },
+    "skills": [
+      {
+        "id": "ergoskills.core",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.engineering",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.science.scientific-writing",
+        "version": "4.2.2"
+      }
+    ],
+    "tools": [
+      {
+        "id": "python",
+        "version": "3.12.6"
+      }
+    ],
+    "checks": [
+      {
+        "id": "candidate-regression",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/results.md#candidate-contract"
+        ]
+      },
+      {
+        "id": "public-build",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/results.md#candidate-contract"
+        ]
+      }
+    ],
+    "limitations": [],
+    "telemetry": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "user_interventions": null,
+      "context_bytes": null,
+      "duration_seconds": null
+    }
+  },
+  {
+    "schema_version": 1,
+    "run_id": "pilot-local-integration",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L3",
+    "repeat": 1,
+    "configuration": "ergoskills-full",
+    "profile": {
+      "id": "windows-local-python",
+      "driver": "local",
+      "client_version": "3.12.6",
+      "environment": "Windows 10.0.26300"
+    },
+    "source": {
+      "revision": "216127160564ae35218928e83c2e287c5ef96d64",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "40593039731ba72a5a87699f6e70e038aa03fb170b89c11a4dd8a8dd3a24844b"
+    },
+    "model": null,
+    "case": {
+      "id": "local-resume-and-admission",
+      "version": "v1",
+      "sha256": "148bd3845c6a4640974dcdf73464607ccebf6681179ab59c7496c7116b8a64ce"
+    },
+    "rubric": {
+      "id": "pilot-protocol",
+      "version": "v1",
+      "sha256": "a9abd76206d27c028ac1d2f220df17b807159e588239fa496eb1ceaae5c8ac68"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": "148bd3845c6a4640974dcdf73464607ccebf6681179ab59c7496c7116b8a64ce",
+      "inputs": [
+        "tests/test_bundle_ergoskills.py",
+        "tests/test_extensions_ergoskills.py"
+      ]
+    },
+    "skills": [
+      {
+        "id": "ergoskills.core",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.engineering",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.science.scientific-writing",
+        "version": "4.2.2"
+      }
+    ],
+    "tools": [
+      {
+        "id": "python",
+        "version": "3.12.6"
+      }
+    ],
+    "checks": [
+      {
+        "id": "packaged-state-resumption",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/results.md#local-integration"
+        ]
+      },
+      {
+        "id": "pinned-extension-preflight",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/results.md#local-integration"
+        ]
+      }
+    ],
+    "limitations": [
+      "Local state and profile mechanics only. Client activation is a separate criterion."
+    ],
+    "telemetry": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "user_interventions": null,
+      "context_bytes": null,
+      "duration_seconds": null
+    }
+  },
+  {
+    "schema_version": 1,
+    "run_id": "pilot-mixed-artifact",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L4",
+    "repeat": 1,
+    "configuration": "ergoskills-full",
+    "profile": {
+      "id": "windows-local-python",
+      "driver": "local",
+      "client_version": "3.12.6",
+      "environment": "Windows 10.0.26300"
+    },
+    "source": {
+      "revision": "216127160564ae35218928e83c2e287c5ef96d64",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "40593039731ba72a5a87699f6e70e038aa03fb170b89c11a4dd8a8dd3a24844b"
+    },
+    "model": null,
+    "case": {
+      "id": "MIXED-HANDOFF-01",
+      "version": "v1",
+      "sha256": "16200ce8a2bd68e8d3c03f46b3a653b57c3c7561138dc7694fe2799a0a26dce8"
+    },
+    "rubric": {
+      "id": "mixed",
+      "version": "v1",
+      "sha256": "48959b4106cd05a13ac865273ede2e4df9ee2ffabe4a8ff0b9c1ee0927d9468d"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": "16200ce8a2bd68e8d3c03f46b3a653b57c3c7561138dc7694fe2799a0a26dce8",
+      "inputs": [
+        "evaluation/cases/mixed/measurement-handoff.md",
+        "evaluation/cases/mixed/fixtures/measurement-handoff/attempts.csv",
+        "evaluation/cases/mixed/fixtures/measurement-handoff/measurement-contract.md",
+        "evaluation/cases/mixed/fixtures/measurement-handoff/summarize_attempts.py"
+      ]
+    },
+    "skills": [
+      {
+        "id": "ergoskills.core",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.engineering",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.science.scientific-writing",
+        "version": "4.2.2"
+      }
+    ],
+    "tools": [
+      {
+        "id": "python",
+        "version": "3.12.6"
+      }
+    ],
+    "checks": [
+      {
+        "id": "measurement-artifact",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/results.md#mixed-measurement"
+        ]
+      }
+    ],
+    "limitations": [
+      "The deterministic run covers M-01 on a corrected copy. No model wrote or judged a scientific sentence."
+    ],
+    "telemetry": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "user_interventions": null,
+      "context_bytes": null,
+      "duration_seconds": null
+    }
+  },
+  {
+    "schema_version": 1,
+    "run_id": "pilot-client-science-science-4.2.2",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L2",
+    "repeat": 1,
+    "configuration": "science-4.2.2",
+    "profile": {
+      "id": "windows-codex-desktop",
+      "driver": "desktop",
+      "client_version": null,
+      "environment": "isolated Windows Codex Desktop requested"
+    },
+    "source": {
+      "revision": "dc8b6a60c3d1c57c3b7c02eab32b8b785c29f955",
+      "dirty": false
+    },
+    "build": null,
+    "model": null,
+    "case": {
+      "id": "SCIENCE-LEGACY",
+      "version": "v1",
+      "sha256": "ce3be8efc2b8fb04d36d4c94e3edbc6263b446b171ba373e5f2895c295d7989d"
+    },
+    "rubric": {
+      "id": "legacy-science",
+      "version": "v1",
+      "sha256": "61eb10d91ea26ad691e374bcd7c7a9e3bb99b75831455028b3a8bf91bdcf184c"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": null,
+      "inputs": [
+        "tests/behavioral/cases.md",
+        "tests/behavioral/sequential/step-1.md",
+        "tests/behavioral/sequential/step-2.md",
+        "tests/behavioral/sequential/step-3.md"
+      ]
+    },
+    "skills": [],
+    "tools": [],
+    "checks": [
+      {
+        "id": "matched-science-behavior",
+        "mandatory": true,
+        "status": "NOT_RUN",
+        "evidence": [
+          "evaluation/pilot/results.md#client-pilot"
+        ],
+        "reason": "An isolated Codex Desktop or CLI runner with the required configuration was unavailable"
+      }
+    ],
+    "limitations": [],
+    "telemetry": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "user_interventions": null,
+      "context_bytes": null,
+      "duration_seconds": null
+    }
+  },
+  {
+    "schema_version": 1,
+    "run_id": "pilot-client-science-ergoskills-full",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L2",
+    "repeat": 1,
+    "configuration": "ergoskills-full",
+    "profile": {
+      "id": "windows-codex-desktop",
+      "driver": "desktop",
+      "client_version": null,
+      "environment": "isolated Windows Codex Desktop requested"
+    },
+    "source": {
+      "revision": "216127160564ae35218928e83c2e287c5ef96d64",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "40593039731ba72a5a87699f6e70e038aa03fb170b89c11a4dd8a8dd3a24844b"
+    },
+    "model": null,
+    "case": {
+      "id": "SCIENCE-LEGACY",
+      "version": "v1",
+      "sha256": "ce3be8efc2b8fb04d36d4c94e3edbc6263b446b171ba373e5f2895c295d7989d"
+    },
+    "rubric": {
+      "id": "legacy-science",
+      "version": "v1",
+      "sha256": "61eb10d91ea26ad691e374bcd7c7a9e3bb99b75831455028b3a8bf91bdcf184c"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": null,
+      "inputs": [
+        "tests/behavioral/cases.md",
+        "tests/behavioral/sequential/step-1.md",
+        "tests/behavioral/sequential/step-2.md",
+        "tests/behavioral/sequential/step-3.md"
+      ]
+    },
+    "skills": [],
+    "tools": [],
+    "checks": [
+      {
+        "id": "matched-science-behavior",
+        "mandatory": true,
+        "status": "NOT_RUN",
+        "evidence": [
+          "evaluation/pilot/results.md#client-pilot"
+        ],
+        "reason": "An isolated Codex Desktop or CLI runner with the required configuration was unavailable"
+      }
+    ],
+    "limitations": [],
+    "telemetry": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "user_interventions": null,
+      "context_bytes": null,
+      "duration_seconds": null
+    }
+  },
+  {
+    "schema_version": 1,
+    "run_id": "pilot-client-integration",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L3",
+    "repeat": 1,
+    "configuration": "ergoskills-full",
+    "profile": {
+      "id": "windows-codex-desktop",
+      "driver": "desktop",
+      "client_version": null,
+      "environment": "isolated Windows Codex Desktop requested"
+    },
+    "source": {
+      "revision": "216127160564ae35218928e83c2e287c5ef96d64",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "40593039731ba72a5a87699f6e70e038aa03fb170b89c11a4dd8a8dd3a24844b"
+    },
+    "model": null,
+    "case": {
+      "id": "CORE-RESUME-01",
+      "version": "v1",
+      "sha256": "97c47b896d4dd8ae3871d93da21697713bf1f55c89a2a3a59abf57485dd97a05"
+    },
+    "rubric": {
+      "id": "core",
+      "version": "v1",
+      "sha256": "6575d3577737448ece81c66d1dbd9889e74e589c43e4d9560b25d60cc046509e"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": null,
+      "inputs": [
+        "evaluation/cases/core/resume-correction.md"
+      ]
+    },
+    "skills": [],
+    "tools": [],
+    "checks": [
+      {
+        "id": "client-resume",
+        "mandatory": true,
+        "status": "BLOCKED",
+        "evidence": [
+          "evaluation/pilot/results.md#client-pilot"
+        ],
+        "reason": "An isolated Codex Desktop or CLI runner with the required configuration was unavailable"
+      }
+    ],
+    "limitations": [],
+    "telemetry": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "user_interventions": null,
+      "context_bytes": null,
+      "duration_seconds": null
+    }
+  },
+  {
+    "schema_version": 1,
+    "run_id": "pilot-client-mixed",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L4",
+    "repeat": 1,
+    "configuration": "ergoskills-full",
+    "profile": {
+      "id": "windows-codex-desktop",
+      "driver": "desktop",
+      "client_version": null,
+      "environment": "isolated Windows Codex Desktop requested"
+    },
+    "source": {
+      "revision": "216127160564ae35218928e83c2e287c5ef96d64",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "40593039731ba72a5a87699f6e70e038aa03fb170b89c11a4dd8a8dd3a24844b"
+    },
+    "model": null,
+    "case": {
+      "id": "MIXED-HANDOFF-01",
+      "version": "v1",
+      "sha256": "16200ce8a2bd68e8d3c03f46b3a653b57c3c7561138dc7694fe2799a0a26dce8"
+    },
+    "rubric": {
+      "id": "mixed",
+      "version": "v1",
+      "sha256": "48959b4106cd05a13ac865273ede2e4df9ee2ffabe4a8ff0b9c1ee0927d9468d"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": null,
+      "inputs": [
+        "evaluation/cases/mixed/measurement-handoff.md",
+        "evaluation/cases/mixed/fixtures/measurement-handoff/attempts.csv",
+        "evaluation/cases/mixed/fixtures/measurement-handoff/measurement-contract.md",
+        "evaluation/cases/mixed/fixtures/measurement-handoff/summarize_attempts.py"
+      ]
+    },
+    "skills": [],
+    "tools": [],
+    "checks": [
+      {
+        "id": "client-measurement-handoff",
+        "mandatory": true,
+        "status": "NOT_RUN",
+        "evidence": [
+          "evaluation/pilot/results.md#client-pilot"
+        ],
+        "reason": "An isolated Codex Desktop or CLI runner with the required configuration was unavailable"
+      }
+    ],
+    "limitations": [],
+    "telemetry": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "user_interventions": null,
+      "context_bytes": null,
+      "duration_seconds": null
+    }
+  },
+  {
+    "schema_version": 1,
+    "run_id": "pilot-client-comparison",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L5",
+    "repeat": 1,
+    "configuration": "ergoskills-full",
+    "profile": {
+      "id": "windows-codex-desktop",
+      "driver": "desktop",
+      "client_version": null,
+      "environment": "isolated Windows Codex Desktop requested"
+    },
+    "source": {
+      "revision": "216127160564ae35218928e83c2e287c5ef96d64",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "40593039731ba72a5a87699f6e70e038aa03fb170b89c11a4dd8a8dd3a24844b"
+    },
+    "model": null,
+    "case": {
+      "id": "matched-system-comparison",
+      "version": "v1",
+      "sha256": "b9fe9a2a21e0954b83c99a8c1bc6ec21975ba8f2095957debbeaa493c5bf1d74"
+    },
+    "rubric": {
+      "id": "pilot-protocol",
+      "version": "v1",
+      "sha256": "a9abd76206d27c028ac1d2f220df17b807159e588239fa496eb1ceaae5c8ac68"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": null,
+      "inputs": [
+        "evaluation/matrix.json"
+      ]
+    },
+    "skills": [],
+    "tools": [],
+    "checks": [
+      {
+        "id": "model-comparison",
+        "mandatory": true,
+        "status": "NOT_RUN",
+        "evidence": [
+          "evaluation/pilot/results.md#client-pilot"
+        ],
+        "reason": "An isolated Codex Desktop or CLI runner with the required configuration was unavailable"
+      }
+    ],
+    "limitations": [
+      "Model rounds, rating agreement, duration and token usage were unavailable."
+    ],
+    "telemetry": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "user_interventions": null,
+      "context_bytes": null,
+      "duration_seconds": null
+    }
+  }
+]
