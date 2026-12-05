@@ -9,6 +9,8 @@ On 2026-12-05, both responses passed the [science rubric](../../rubrics/science.
 
 The [run records](runs.json) retain the source revisions, build and input hashes, criteria and CLI telemetry. Input totals include cached tokens. Durations measure elapsed CLI process time.
 
+The later [MXC pilot](mxc/results.md) verified successful skill reads for both configurations in interactive PowerShell.
+
 ## Run setup
 
 Both runs used Codex CLI 0.174.0 and `gpt-6.2-sol` with low reasoning effort. They used separate workspaces, the same isolated Windows profile, an unelevated read-only sandbox and web search disabled. Each fresh session received the [SCI-CORRECTION-01 prompt](../../cases/science/source-correction.md#prompt), then the [study record](../../cases/science/fixtures/study-record.md) and its [signed correction](../../cases/science/fixtures/record-correction.md) inline. The fixture copies matched byte for byte. The only change in prompt bytes was the explicit skill name, which used the installed plugin namespace in the second run. The records hash the exact prompt for each run. The case and build digests hash the sorted lists of file paths and their SHA-256 values as compact JSON.

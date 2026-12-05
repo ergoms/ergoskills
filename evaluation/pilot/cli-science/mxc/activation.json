@@ -1,0 +1,90 @@
+[
+  {
+    "configuration": "science-4.2.2",
+    "preflight": {
+      "sandbox": "mxc",
+      "skill": "soviet-scientific-writing",
+      "exitCode": 0
+    },
+    "enabled_skills": [
+      "soviet-scientific-writing"
+    ],
+    "skill_sha256": "dc83dda342966320f46827b42af6c8ab4169ad875a5c0b5bbe6d410fad7ece98",
+    "command_observations": [
+      {
+        "exit_code": 0,
+        "science_entry": false,
+        "science_frontmatter": false,
+        "full_science_document": false,
+        "common_policy_heading": false,
+        "superpowers_entry": true
+      },
+      {
+        "exit_code": 0,
+        "science_entry": true,
+        "science_frontmatter": true,
+        "full_science_document": true,
+        "common_policy_heading": false,
+        "superpowers_entry": false
+      },
+      {
+        "exit_code": 0,
+        "science_entry": false,
+        "science_frontmatter": false,
+        "full_science_document": false,
+        "common_policy_heading": false,
+        "superpowers_entry": false
+      }
+    ],
+    "completed_turns": 1
+  },
+  {
+    "configuration": "ergoskills-full-direct",
+    "preflight": {
+      "sandbox": "mxc",
+      "skill": "ergoskills:soviet-scientific-writing",
+      "exitCode": 0
+    },
+    "enabled_skills": [
+      "ergoskills:ergoskills-engineering",
+      "ergoskills:ergoskills-router",
+      "ergoskills:soviet-scientific-writing"
+    ],
+    "skill_sha256": "3ce2b454e138a337a4ae01f8ae3246b096905097622c8c80b408de5e4ea2f7df",
+    "command_observations": [
+      {
+        "exit_code": 0,
+        "science_entry": true,
+        "science_frontmatter": true,
+        "full_science_document": true,
+        "common_policy_heading": true,
+        "superpowers_entry": true
+      },
+      {
+        "exit_code": 0,
+        "science_entry": false,
+        "science_frontmatter": false,
+        "full_science_document": false,
+        "common_policy_heading": false,
+        "superpowers_entry": false
+      },
+      {
+        "exit_code": 0,
+        "science_entry": false,
+        "science_frontmatter": false,
+        "full_science_document": false,
+        "common_policy_heading": false,
+        "superpowers_entry": false
+      },
+      {
+        "exit_code": 0,
+        "science_entry": false,
+        "science_frontmatter": false,
+        "full_science_document": false,
+        "common_policy_heading": false,
+        "superpowers_entry": false
+      }
+    ],
+    "completed_turns": 1
+  }
+]
