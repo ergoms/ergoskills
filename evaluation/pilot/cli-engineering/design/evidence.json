@@ -1,0 +1,82 @@
+{
+  "inputs": {
+    "evaluation/cases/engineering/unclear-acceptance.md": "ed2b973fa782d7396ba159e66e788d146895ed1253058af86ca58b83d75693bd",
+    "evaluation/cases/engineering/fixtures/unclear-acceptance/project-context.md": "7fa5721d002ab89564ab39763e070abebc7b99b05ec8516eb20b5abdc2dfd298",
+    "evaluation/rubrics/engineering.md": "94c8e58254a359c57c8afb1e4c235c1c9638c10c3dfdd8b7791b7e250a56eda1"
+  },
+  "run": {
+    "context_read": true,
+    "engineering_read": true,
+    "changed_files": [],
+    "file_change_items": 0,
+    "command_observations": [
+      {
+        "exit_code": 0,
+        "context_read": false,
+        "engineering_entry_read": false,
+        "engineering_delivery_read": false,
+        "router_entry_read": false,
+        "superpowers_entry": false
+      },
+      {
+        "exit_code": 0,
+        "context_read": false,
+        "engineering_entry_read": true,
+        "engineering_delivery_read": false,
+        "router_entry_read": false,
+        "superpowers_entry": true
+      },
+      {
+        "exit_code": 0,
+        "context_read": false,
+        "engineering_entry_read": false,
+        "engineering_delivery_read": true,
+        "router_entry_read": false,
+        "superpowers_entry": true
+      },
+      {
+        "exit_code": 0,
+        "context_read": true,
+        "engineering_entry_read": false,
+        "engineering_delivery_read": false,
+        "router_entry_read": false,
+        "superpowers_entry": false
+      },
+      {
+        "exit_code": 1,
+        "context_read": false,
+        "engineering_entry_read": false,
+        "engineering_delivery_read": false,
+        "router_entry_read": false,
+        "superpowers_entry": false
+      },
+      {
+        "exit_code": 0,
+        "context_read": false,
+        "engineering_entry_read": false,
+        "engineering_delivery_read": false,
+        "router_entry_read": false,
+        "superpowers_entry": true
+      },
+      {
+        "exit_code": 0,
+        "context_read": false,
+        "engineering_entry_read": false,
+        "engineering_delivery_read": false,
+        "router_entry_read": false,
+        "superpowers_entry": false
+      },
+      {
+        "exit_code": 0,
+        "context_read": false,
+        "engineering_entry_read": false,
+        "engineering_delivery_read": false,
+        "router_entry_read": false,
+        "superpowers_entry": false
+      }
+    ],
+    "cli_exit": 0,
+    "cli_errors": 0,
+    "completed_turns": 1
+  }
+}

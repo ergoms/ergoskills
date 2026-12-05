@@ -9,6 +9,8 @@ Both variants of `ENG-DEFECT-01` passed the [Engineering rubric](../../rubrics/e
 
 Input totals include cached input. The [run records](runs.json) retain the input, source and build digests and CLI telemetry. Timing and token use describe the two observed runs.
 
+The later [Engineering design pilot](design/results.md) evaluates a read-only architecture task under DEC-018.
+
 ## Setup
 
 Both runs used Codex CLI 0.174.0 and `gpt-6.2-sol` with low reasoning effort. They used separate disposable workspaces in an interactive Windows session with the MXC workspace-write profile, approval policy set to never and web search disabled. Both used the same [defect fixture and requirements](../../cases/engineering/localized-defect.md). The direct prompt used the installed name `$ergoskills:ergoskills-engineering`. The implicit prompt requested the correction without naming any skill. Both used the native ErgoSkills Full 0.1.0 bundle already recorded in the [Science MXC pilot](../cli-science/mxc/results.md#run-setup). The runner verified all 47 installed files against the bundle receipt.

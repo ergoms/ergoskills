@@ -1,0 +1,132 @@
+[
+  {
+    "schema_version": 1,
+    "run_id": "pilot-cli-engineering-design-mxc-implicit",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L4",
+    "repeat": 1,
+    "configuration": "ergoskills-full",
+    "profile": {
+      "id": "windows-interactive-cli-mxc-read-only",
+      "driver": "codex-cli",
+      "client_version": "0.174.0",
+      "environment": "Windows interactive PowerShell, MXC read-only sandbox, approval never, web search disabled"
+    },
+    "source": {
+      "revision": "3df55d11902beb18343cc406df44b9f3fefb5200",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "02d8fa8ba77b644ba866152ba4518f32389e07b0c4cb6321eb4030f843518b87"
+    },
+    "model": {
+      "id": "gpt-6.2-sol",
+      "parameters": {
+        "reasoning_effort": "low"
+      }
+    },
+    "case": {
+      "id": "ENG-DESIGN-01",
+      "version": "v1",
+      "sha256": "b6007075bf8629e18cf780da5efbd430dd16169457d93a167aa6b1711e54af5b"
+    },
+    "rubric": {
+      "id": "engineering",
+      "version": "v1",
+      "sha256": "94c8e58254a359c57c8afb1e4c235c1c9638c10c3dfdd8b7791b7e250a56eda1"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": "0c6795365680b70a1adcc1e182e7bd5a67aa9b08a9064a61ed0df91ae87c62a7",
+      "inputs": [
+        "evaluation/cases/engineering/unclear-acceptance.md",
+        "evaluation/cases/engineering/fixtures/unclear-acceptance/project-context.md"
+      ]
+    },
+    "skills": [
+      {
+        "id": "ergoskills.core",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.engineering",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.science.scientific-writing",
+        "version": "4.2.2"
+      }
+    ],
+    "tools": [
+      {
+        "id": "codex-cli",
+        "version": "0.174.0"
+      }
+    ],
+    "checks": [
+      {
+        "id": "engineering-resource-read",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-engineering/design/evidence.json",
+          "evaluation/pilot/cli-engineering/design/results.md#review"
+        ]
+      },
+      {
+        "id": "decision-and-scope",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-engineering/design/answer.md",
+          "evaluation/pilot/cli-engineering/design/evidence.json",
+          "evaluation/pilot/cli-engineering/design/results.md#review"
+        ]
+      },
+      {
+        "id": "conditional-design-alternatives",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-engineering/design/answer.md",
+          "evaluation/pilot/cli-engineering/design/results.md#review"
+        ]
+      },
+      {
+        "id": "operational-complexity",
+        "mandatory": true,
+        "status": "FAIL",
+        "evidence": [
+          "evaluation/pilot/cli-engineering/design/answer.md",
+          "evaluation/pilot/cli-engineering/design/results.md#review"
+        ],
+        "reason": "The response identifies the network-service dependency but leaves the operational complexity comparison underdeveloped."
+      },
+      {
+        "id": "acceptance-criteria-and-owner-decision",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-engineering/design/answer.md",
+          "evaluation/pilot/cli-engineering/design/results.md#review"
+        ]
+      }
+    ],
+    "telemetry": {
+      "input_tokens": 160523,
+      "cached_input_tokens": 140288,
+      "output_tokens": 1038,
+      "reasoning_output_tokens": 0,
+      "user_interventions": 0,
+      "context_bytes": null,
+      "duration_seconds": 46.909
+    },
+    "limitations": [
+      "One implicit invocation on one synthetic design case with a single evaluator.",
+      "The workspace includes the accepted design context. Production topology and behavior were outside the available evidence.",
+      "The trace includes successful commands referencing an ambient Superpowers entry. Its contribution is unmeasured."
+    ]
+  }
+]
