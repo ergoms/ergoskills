@@ -33,7 +33,7 @@
     "Bundle contents and validator CLI contract"
   ],
   "provenance": {
-    "repository": "https://github.com/ergoms/scientific-writing-skill",
+    "repository": "https://github.com/ergoms/ergoskills",
     "revision": "dc8b6a60c3d1c57c3b7c02eab32b8b785c29f955",
     "license": "MIT"
   }
