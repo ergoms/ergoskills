@@ -47,3 +47,7 @@ The interactive MXC follow-up covers all four L4 case IDs in the [evaluation mat
 | [MIXED-HANDOFF-01](cli-mixed/results.md) | Implicit invocation of the full package | Engineering change, evidence handoff and scientific wording passed. The trace confirmed all three entry documents were read. |
 
 The initial Work Mode attempts on the Science case remain documented in the [earlier CLI pilot](cli-science/results.md). This L4 pass supplies diagnostic evidence. Stable remains blocked. The design criterion is open. The control protocol, repetition thresholds and held-out cases require owner approval.
+
+## Candidate evaluation
+
+The [candidate report](cli-engineering/candidate.md) records the later recovery-design retests, paired work samples and Windows package checks.
