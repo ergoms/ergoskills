@@ -1,4 +1,4 @@
-"""Verify the assembled Science package at its public CLI and file boundaries."""
+"""Verify the assembled ErgoSkills package at its public CLI and file boundaries."""
 
 import hashlib
 import json
@@ -17,6 +17,9 @@ SKILL_DIRECTORY = Path("skills/soviet-scientific-writing")
 RECIPE = "ergoskills.build.json"
 CONTRACT = "packages/science/skill.json"
 RUNTIME_FILES = "packages/science/runtime-files.json"
+CORE_DIRECTORY = Path("skills/ergoskills-router")
+CORE_CONTRACT = "packages/core/skill.json"
+CORE_POLICY = "packages/core/shared-policy.md"
 
 
 def read_json(path):
@@ -51,8 +54,14 @@ class BundleTests(unittest.TestCase):
 
     def source_fixture(self):
         root = self.scratch / "source"
-        runtime_files = read_json(REPO_ROOT / RUNTIME_FILES)["files"]
-        for filename in [RECIPE, CONTRACT, RUNTIME_FILES, "manifest.json", *runtime_files]:
+        recipe = read_json(REPO_ROOT / RECIPE)
+        files = {RECIPE, "manifest.json"}
+        if "shared_policy" in recipe:
+            files.add(recipe["shared_policy"])
+        for package in recipe["public_packages"]:
+            files.update((package["contract"], package["runtime_files"]))
+            files.update(read_json(REPO_ROOT / package["runtime_files"])["files"])
+        for filename in sorted(files):
             destination = root / filename
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO_ROOT / filename, destination)
@@ -83,7 +92,10 @@ class BundleTests(unittest.TestCase):
         self.assertFalse((self.output / ".codex-plugin" / "plugin.json").exists())
         self.assertEqual(receipt["manifest_kind"], "portable")
         self.assertEqual(receipt["source_revision"], self.git(REPO_ROOT, "rev-parse", "HEAD"))
-        self.assertEqual([skill["name"] for skill in receipt["skills"]], ["soviet-scientific-writing"])
+        self.assertEqual(
+            {skill["name"] for skill in receipt["skills"]},
+            {"ergoskills-router", "soviet-scientific-writing"},
+        )
         root = self.output / SKILL_DIRECTORY
         science = read_json(REPO_ROOT / "manifest.json")
         required = {"SKILL.md", "LICENSE", "claims.yaml", "requirements.txt"}
@@ -94,7 +106,7 @@ class BundleTests(unittest.TestCase):
             path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()
         }
         self.assertFalse(required - packaged, f"Missing Science resources: {required - packaged}")
-        for path in sorted(packaged):
+        for path in sorted(packaged - {"SKILL.md"}):
             with self.subTest(path=path):
                 self.assertEqual((root / path).read_bytes(), (REPO_ROOT / path).read_bytes())
 
@@ -113,6 +125,96 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(receipt["manifest_kind"], "codex-compat")
         self.assertFalse((self.output / "plugin.json").exists())
         self.assertTrue((self.output / SKILL_DIRECTORY / "SKILL.md").is_file())
+        self.assertTrue((self.output / CORE_DIRECTORY / "SKILL.md").is_file())
+
+    def test_core_policy_present_once_in_each_direct_entry(self):
+        for kind in ("portable", "codex-compat"):
+            with self.subTest(kind=kind):
+                self.output = self.scratch / kind
+                self.build(manifest_kind=kind)
+                policy = (REPO_ROOT / CORE_POLICY).read_bytes().strip()
+                for directory, authored_path in [
+                    (CORE_DIRECTORY, "packages/core/SKILL.md"),
+                    (SKILL_DIRECTORY, "SKILL.md"),
+                ]:
+                    with self.subTest(skill=directory.name):
+                        bundled = (self.output / directory / "SKILL.md").read_bytes()
+                        authored = (REPO_ROOT / authored_path).read_bytes()
+                        frontmatter_end = authored.index(b"---", 3)
+                        self.assertEqual(bundled[:frontmatter_end + 3], authored[:frontmatter_end + 3])
+                        self.assertEqual(bundled.count(policy), 1)
+                        self.assertLess(bundled.index(policy), bundled.index(b"\n# "))
+                        insertion = b"\n" + policy + b"\n\n"
+                        self.assertEqual(bundled.replace(insertion, b"", 1), authored)
+                        self.assertFalse((self.output / directory / "shared-policy.md").exists())
+
+    def test_core_catalog_has_no_domain_dependency(self):
+        from ergoskills.contracts import validate_catalog
+
+        core = read_json(REPO_ROOT / CORE_CONTRACT)
+        science = read_json(REPO_ROOT / CONTRACT)
+        api = read_json(REPO_ROOT / RECIPE)["core_api_version"]
+        self.assertEqual(core["requires"], [])
+        self.assertEqual(core["optional"], [])
+        self.assertEqual(validate_catalog(REPO_ROOT, [core], api), [])
+        self.assertIn(core["id"], {dependency["id"] for dependency in science["requires"]})
+        self.assertEqual(validate_catalog(REPO_ROOT, [core, science], api), [])
+
+    def test_missing_core_policy_blocks_bundle(self):
+        root = self.source_fixture()
+        recipe = read_json(root / RECIPE)
+        del recipe["shared_policy"]
+        (root / RECIPE).write_text(json.dumps(recipe), encoding="utf-8")
+        result = self.run_builder(root)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("shared_policy", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_packaged_core_loads_resume_contracts(self):
+        self.build()
+        router = self.output / CORE_DIRECTORY
+        for path in ["references/routing-and-gates.md", "references/resumption.md"]:
+            self.assertTrue((router / path).is_file(), path)
+        project = self.scratch / "resume"
+        fixture = REPO_ROOT / "evaluation" / "cases" / "core" / "fixtures" / "resume-correction"
+        shutil.copytree(fixture, project)
+        task_path = project / ".ergoskills" / "state" / "resume-correction.json"
+        task_path.parent.mkdir(parents=True)
+        (project / "task-state.json").replace(task_path)
+        check_resume = """
+import json
+from pathlib import Path
+import sys
+from ergoskills.state import read_task, write_task
+from ergoskills.evidence import invalidate_evidence
+
+root = Path(sys.argv[1])
+saved = read_task(root, "resume-correction")
+sources = {
+    name: json.loads((root / f"{name}.json").read_bytes())["revision"]
+    for name in saved["source_revisions"]
+}
+changed = {name for name, revision in sources.items() if saved["source_revisions"][name] != revision}
+entries = json.loads((root / "evidence.json").read_bytes())
+evidence = invalidate_evidence(entries, changed)
+updated = write_task(root, {**saved, "source_revisions": sources}, saved["revision"])
+print(json.dumps({"evidence": evidence, "task": updated}))
+"""
+        env = os.environ.copy()
+        env.pop("PYTHONPATH", None)
+        result = subprocess.run(
+            [sys.executable, "-B", "-c", check_resume, str(project)],
+            cwd=router, env=env, capture_output=True, text=True, encoding="utf-8", timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        evidence = {entry["id"]: (entry["status"], entry["current"]) for entry in report["evidence"]}
+        self.assertEqual(
+            evidence,
+            {"check-a": ("PASS", False), "check-summary": ("PASS", False), "check-b": ("PASS", True)},
+        )
+        self.assertEqual(report["task"]["source_revisions"], {"source-a": "v2", "source-b": "v1"})
+        self.assertEqual(read_json(task_path)["revision"], 4)
 
     def test_missing_or_escaping_resource_rejected(self):
         root = self.source_fixture()
@@ -189,7 +291,9 @@ class BundleTests(unittest.TestCase):
         (root / RECIPE).write_text(json.dumps(recipe), encoding="utf-8")
         self.build(source=root)
         bundled = self.output / "skills" / "example"
-        self.assertEqual((bundled / "SKILL.md").read_bytes(), entry.read_bytes())
+        policy = (REPO_ROOT / CORE_POLICY).read_bytes().strip()
+        entry_contents = (bundled / "SKILL.md").read_bytes()
+        self.assertEqual(entry_contents.replace(b"\n" + policy + b"\n\n", b"", 1), entry.read_bytes())
         self.assertEqual((bundled / "references" / "example.md").read_bytes(), reference.read_bytes())
 
     def test_builder_runs_as_direct_script_without_pythonpath(self):
@@ -237,7 +341,9 @@ class BundleTests(unittest.TestCase):
     def test_public_bundle_omits_historical_fixtures(self):
         receipt = self.build()
         paths = {item["path"] for item in receipt["files"]}
-        self.assertFalse(any("/tests/" in path or "/.git/" in path for path in paths))
+        self.assertFalse(any(
+            set(Path(path).parts) & {"tests", ".git", "evaluation", ".ergoskills"} for path in paths
+        ))
         self.assertFalse(any(path.endswith("/VALIDATION_REPORT.md") for path in paths))
         self.assertNotIn("ergoskills.build.json", paths)
 

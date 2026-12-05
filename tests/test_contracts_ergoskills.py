@@ -31,6 +31,7 @@ class SkillContractTests(unittest.TestCase):
             **deepcopy(SKILL),
             "id": f"ergoskills.example.{name}",
             "version": "1.2.0",
+            "requires": [],
             "entrypoint": f"{name}/SKILL.md",
         }
 

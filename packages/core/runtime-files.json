@@ -1,0 +1,14 @@
+{
+  "files": [
+    "packages/core/SKILL.md",
+    "packages/core/references/routing-and-gates.md",
+    "packages/core/references/resumption.md",
+    "ergoskills/_schemas.py",
+    "ergoskills/state.py",
+    "ergoskills/evidence.py",
+    "schemas/ergoskills/task-state.schema.json",
+    "schemas/ergoskills/evidence.schema.json",
+    "requirements.txt",
+    "LICENSE"
+  ]
+}

@@ -1,0 +1,55 @@
+[
+  {
+    "schema_version": 1,
+    "id": "check-a",
+    "depends_on": [],
+    "criterion": "The draft cites the count from the reviewed source",
+    "status": "PASS",
+    "current": true,
+    "source_ref": "source-a",
+    "versions": {
+      "source": "v1"
+    },
+    "requirement_id": "requirement:traceable-draft",
+    "decision_ref": "decision:source-a",
+    "change_ref": "change:draft-a",
+    "method": "Compare the draft against the recorded source",
+    "limitations": []
+  },
+  {
+    "schema_version": 1,
+    "id": "check-b",
+    "depends_on": [],
+    "criterion": "The draft cites the count from the reviewed source",
+    "status": "PASS",
+    "current": true,
+    "source_ref": "source-b",
+    "versions": {
+      "source": "v1"
+    },
+    "requirement_id": "requirement:traceable-draft",
+    "decision_ref": "decision:source-b",
+    "change_ref": "change:draft-b",
+    "method": "Compare the draft against the recorded source",
+    "limitations": []
+  },
+  {
+    "schema_version": 1,
+    "id": "check-summary",
+    "depends_on": [
+      "check-a"
+    ],
+    "criterion": "The draft cites the count from the reviewed source",
+    "status": "PASS",
+    "current": true,
+    "source_ref": "draft.md",
+    "versions": {
+      "source": "v1"
+    },
+    "requirement_id": "requirement:traceable-draft",
+    "decision_ref": "decision:publication-v1",
+    "change_ref": "change:draft-a",
+    "method": "Compare the draft against the recorded source",
+    "limitations": []
+  }
+]

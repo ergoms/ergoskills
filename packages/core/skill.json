@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "ergoskills.core",
+  "version": "0.1.0",
+  "entrypoint": "packages/core/SKILL.md",
+  "maturity": "experimental",
+  "requires": [],
+  "optional": [],
+  "capabilities": {
+    "required": [
+      "read_files"
+    ],
+    "optional": [
+      "write_files",
+      "execute_python"
+    ]
+  },
+  "inputs": [
+    "A task goal, available capabilities, applicable project rules, and optional saved state"
+  ],
+  "outputs": [
+    "An applicable skill route, depth, scope, verification or recovery decision"
+  ],
+  "verification": [
+    "Package and dependency contracts",
+    "Synthetic Core behavior cases"
+  ],
+  "provenance": {
+    "repository": "https://github.com/ergoms/scientific-writing-skill",
+    "revision": "856d96c83a57a18ecdf6ecd00ba9c9d3c2709851",
+    "license": "MIT"
+  }
+}

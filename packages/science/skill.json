@@ -4,7 +4,15 @@
   "version": "4.2.2",
   "entrypoint": "SKILL.md",
   "maturity": "experimental",
-  "requires": [],
+  "requires": [
+    {
+      "id": "ergoskills.core",
+      "version": {
+        "min_inclusive": "0.1.0",
+        "max_exclusive": "0.2.0"
+      }
+    }
+  ],
   "optional": [],
   "capabilities": {
     "required": [

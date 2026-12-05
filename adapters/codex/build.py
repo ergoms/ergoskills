@@ -23,6 +23,7 @@ MANIFEST_PATHS = {
     "codex-compat": ".codex-plugin/plugin.json",
 }
 SCHEMA_URL = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+CORE_ID = "ergoskills.core"
 SCIENCE_ID = "ergoskills.science.scientific-writing"
 
 
@@ -48,7 +49,18 @@ def _check_science_resources(root: Path, allowlist: list[str]) -> None:
         raise ValueError(f"Missing Science runtime resources: {', '.join(sorted(missing))}")
 
 
-def _public_payload(root: Path, packages: list, core_api_version: str) -> tuple[list[dict], dict[str, bytes]]:
+def _with_shared_policy(contents: str, policy: str) -> bytes:
+    if policy in contents:
+        raise ValueError("The entrypoint already contains the shared Core policy")
+    lines = contents.splitlines(keepends=True)
+    closing = next(index for index, line in enumerate(lines[1:], 1) if line.splitlines() == ["---"])
+    lines.insert(closing + 1, f"\n{policy}\n\n")
+    return "".join(lines).encode("utf-8")
+
+
+def _public_payload(
+    root: Path, packages: list, core_api_version: str, *, shared_policy_path: str | None = None,
+) -> tuple[list[dict], dict[str, bytes]]:
     if not isinstance(packages, list) or not packages:
         raise ValueError("The build recipe needs a nonempty public_packages list")
 
@@ -59,6 +71,15 @@ def _public_payload(root: Path, packages: list, core_api_version: str) -> tuple[
             f"{issue['code']} [{issue['skill_id']}]: {issue['message']}" for issue in issues
         )
         raise ValueError(f"Invalid public skill catalog\n{details}")
+
+    has_core = any(contract["id"] == CORE_ID for contract in catalog)
+    if has_core != (shared_policy_path is not None):
+        raise ValueError("The build recipe must declare shared_policy when it includes Core")
+    policy = None
+    if shared_policy_path is not None:
+        policy = _source_bytes(root, shared_policy_path).decode("utf-8").strip()
+        if not policy:
+            raise ValueError("The shared_policy source must be nonempty")
 
     skills = []
     files = {}
@@ -75,9 +96,14 @@ def _public_payload(root: Path, packages: list, core_api_version: str) -> tuple[
             raise ValueError(f"{allowlist_path!r} must list relative paths including the skill entrypoint")
         if contract["id"] == SCIENCE_ID:
             _check_science_resources(root, allowlist)
+        if shared_policy_path in allowlist:
+            raise ValueError("The shared_policy source is embedded in entrypoints")
 
         entry_contents = _source_bytes(root, entrypoint)
-        name = parse_skill_name(entry_contents.decode("utf-8"))
+        entry_text = entry_contents.decode("utf-8")
+        name = parse_skill_name(entry_text)
+        if policy is not None:
+            entry_contents = _with_shared_policy(entry_text, policy)
         if name in names:
             raise ValueError(f"Duplicate skill name: {name}")
         names.add(name)
@@ -158,7 +184,10 @@ def build_bundle(repo_root: Path, output_dir: Path, *, manifest_kind: str) -> di
     core_api_version = recipe["core_api_version"]
     if not isinstance(bundle_version, str) or not bundle_version:
         raise ValueError("Bundle version must be a nonempty string")
-    skills, files = _public_payload(root, recipe["public_packages"], core_api_version)
+    skills, files = _public_payload(
+        root, recipe["public_packages"], core_api_version,
+        shared_policy_path=recipe.get("shared_policy"),
+    )
     revision, dirty = _git_state(root)
     if revision != initial_revision:
         raise ValueError("Source revision changed while reading the bundle inputs")
@@ -166,7 +195,7 @@ def build_bundle(repo_root: Path, output_dir: Path, *, manifest_kind: str) -> di
     manifest = {
         "name": "ergoskills",
         "version": bundle_version,
-        "description": "Reusable scientific writing skills and validation for ErgoSkills.",
+        "description": "ErgoSkills routing, scientific writing, and validation.",
         "license": "MIT",
     }
     if manifest_kind == "portable":

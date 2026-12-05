@@ -1,13 +1,17 @@
-# Codex adapter for ErgoSkills Science
+# Codex adapter for ErgoSkills
 
-The adapter bundles the existing Science skill as `skills/soviet-scientific-writing/SKILL.md`. The current checkout remains the authoring source. The build reads the explicit package and runtime lists, copies files byte for byte, and prints a JSON receipt with the source commit, dirty state, entrypoint, and SHA-256 for each output file.
+The public bundle exposes `ergoskills-router` and `soviet-scientific-writing` as direct entries.
+The build validates the public catalog and reads explicit runtime allowlists. It inserts
+`packages/core/shared-policy.md` once immediately after each entry's frontmatter and
+preserves the rest of the authored entry. Other runtime files are copied byte for byte.
+The receipt records the source commit, dirty state, entrypoints, and SHA-256 for each output file.
 
 ## Build and validate
 
 Run from the root of the Git checkout using Python 3.12 and the existing dependencies in `requirements.txt`. Choose a new output directory outside the checkout.
 
 ```powershell
-$bundle = Join-Path ([System.IO.Path]::GetTempPath()) 'ergoskills-science-preview'
+$bundle = Join-Path ([System.IO.Path]::GetTempPath()) 'ergoskills-preview'
 python -B -m adapters.codex.build --source . --out $bundle --manifest-kind portable
 ```
 
@@ -28,6 +32,6 @@ The standard checkout entrypoint uses the same command from the repository root.
 
 ## Desktop acceptance
 
-The package layouts and the bundled validator are covered by the repository tests. The standalone synthetic probe returned its expected token through Python. An isolated Codex Desktop installation and model activation have yet to be verified on Windows. The acceptance check records the client and confirms installation of a single skill, direct invocation, implicit activation, a nearby negative case, validator execution from a tool result, and removal from the isolated profile.
+The package layouts, Core entry policy, resume resources and bundled Claim Registry validator are covered by the repository tests. The standalone synthetic probe returned its expected token through Python. An isolated Codex Desktop installation and model activation have yet to be verified on Windows. The acceptance check records the client and confirms one active copy of each entry, direct invocation, implicit activation, a nearby negative case, routing and resume behavior, validator execution from a tool result, and removal from the isolated profile. Core prompts and the separate rubric are in the repository's `evaluation/` tree.
 
 [OpenAI package documentation](https://developers.openai.com/plugins/build/plugins) · [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills)

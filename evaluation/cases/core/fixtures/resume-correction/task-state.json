@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "task_id": "resume-correction",
+  "revision": 3,
+  "goal": "Prepare a local draft with counts traceable to both sources",
+  "stage": "Verification",
+  "depth": "STANDARD",
+  "source_revisions": {
+    "source-a": "v1",
+    "source-b": "v1"
+  },
+  "artifact_revisions": {
+    "draft.md": "v1"
+  },
+  "open_items": [],
+  "authorization_refs": [
+    "decision:publication-v1"
+  ],
+  "references": [
+    "source-a.json",
+    "source-b.json",
+    "draft.md",
+    "evidence.json",
+    "project-policy.md"
+  ],
+  "next_step": "Review the current source versions before resuming the draft"
+}

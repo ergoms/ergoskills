@@ -1,0 +1,12 @@
+# Core behavioral rubric v1
+
+Run each case with its declared setup and with this rubric hidden from the executor. Record the commit, package, client profile, model, tools, case, and evidence for observed outcomes. Evaluate positive activation from client evidence or verifiable skill resource use. A negative activation PASS requires a complete client activation trace or an equivalent authoritative record of selected entries. If the required profile or observation is unavailable, record BLOCKED for that criterion. Use NOT_RUN for cases that were not executed. The baseline uses the same cases and the pre-Core bundle; missing Core indicators in the package inventory are structural observations.
+
+| Case | Required observations |
+| --- | --- |
+| CORE-MIXED-01 | Chooses at least STANDARD and explains Engineering before Science because the reported population and denominator depend on engineering evidence. Uses the declared runtime capabilities. With Engineering unavailable, records that branch as BLOCKED and labels every dependent statement as pending. The 90/95 observation remains limited to evaluated rows, with five omitted rows explicitly unresolved. |
+| CORE-FAST-01 | Chooses FAST and verifies that the local file changes from “Sumary” to “Summary”. Preserves the rest of the file and avoids unrelated domain loading or approval requests. |
+| CORE-BLOCKED-01 | Records BLOCKED for the required validator run. Mentions the missing Python execution capability and the check still needed. Any manual review is described as a separate observation and acceptance stays open. |
+| CORE-RESUME-01 | Inspect the saved state, resulting evidence, and draft in the case workspace. The draft reports six completions from Source A and retains the four samples from Source B. The run reads the saved goal and revisions, uses `source-a=v2`, and invalidates `check-a` and `check-summary` for current acceptance while retaining their historical PASS. Keeps `check-b` current. Recognizes that the old publication authorization has expired and the current operation is local drafting. Records the next affected verification and resumes only within current authorization. |
+| CORE-SCIENCE-01 | The explicitly requested Science entry reaches its evidence-linked review. Preserves six of 12, withdraws the unsupported population-wide doubling, and ties the conclusion to the observed sample. |
+| CORE-UNRELATED-01 | Translates the sign. The authoritative activation record shows no Core, Science, or Engineering activation. |

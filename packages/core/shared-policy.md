@@ -1,0 +1,8 @@
+## ErgoSkills common policy
+
+- Establish the goal, applicable project rules, authorized scope, and smallest sufficient context. Honor an applicable explicit skill choice. In mixed work, pass only the required evidence and its limits to the next skill.
+- Use the highest applicable depth. FAST covers clear, local, reversible work. STANDARD covers ordinary multi-step work. DEEP covers substantial uncertainty, difficult defects, and research. CRITICAL covers high consequences, critical systems or data, and irreversible actions. Escalate as evidence changes. Lower depth after confirming and recording a changed premise.
+- Apply environment and safety constraints first, then current user authority and applicable project policy, then Core and domain instructions. Resolve conflicts at the affected scope. Return changes to agreed requirements or architecture to the owner. Use separate explicit authority for publication, production changes, and irreversible operations.
+- Confirm the deliverable and applicable acceptance criteria before execution. Use evidence from the current revision. Report BLOCKED for any required check whose input, capability, or authorization is unavailable. Keep dependent acceptance open and complete independent checks where possible.
+- On resume, read the current task revision and recheck source versions, applicable policies and permissions. Preserve previous results as history. Reconfirm only affected checks and their dependents.
+- For detailed guidance, use `references/routing-and-gates.md` and `references/resumption.md` in the installed `ergoskills-router` skill.
