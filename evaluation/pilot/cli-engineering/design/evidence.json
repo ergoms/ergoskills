@@ -78,5 +78,147 @@
     "cli_exit": 0,
     "cli_errors": 0,
     "completed_turns": 1
-  }
+  },
+  "repeats": [
+    {
+      "repeat": 2,
+      "run": {
+        "context_read": true,
+        "engineering_read": true,
+        "changed_files": [],
+        "file_change_items": 0,
+        "command_observations": [
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": true,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": true
+          },
+          {
+            "exit_code": 1,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 0,
+            "context_read": true,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 1,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": true,
+            "router_entry_read": false,
+            "superpowers_entry": true
+          }
+        ],
+        "cli_exit": 0,
+        "cli_errors": 0,
+        "completed_turns": 1
+      }
+    },
+    {
+      "repeat": 3,
+      "run": {
+        "context_read": true,
+        "engineering_read": true,
+        "changed_files": [],
+        "file_change_items": 0,
+        "command_observations": [
+          {
+            "exit_code": 1,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": true
+          },
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": true,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 0,
+            "context_read": true,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": true,
+            "router_entry_read": false,
+            "superpowers_entry": true
+          }
+        ],
+        "cli_exit": 0,
+        "cli_errors": 0,
+        "completed_turns": 1
+      }
+    }
+  ]
 }
