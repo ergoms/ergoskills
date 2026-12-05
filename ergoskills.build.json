@@ -1,0 +1,19 @@
+{
+  "bundle_version": "0.1.0",
+  "core_api_version": "0.1.0",
+  "public_packages": [
+    {
+      "contract": "packages/core/skill.json",
+      "runtime_files": "packages/core/runtime-files.json"
+    },
+    {
+      "contract": "packages/engineering/skill.json",
+      "runtime_files": "packages/engineering/runtime-files.json"
+    },
+    {
+      "contract": "packages/science/skill.json",
+      "runtime_files": "packages/science/runtime-files.json"
+    }
+  ],
+  "shared_policy": "packages/core/shared-policy.md"
+}

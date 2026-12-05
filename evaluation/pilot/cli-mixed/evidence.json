@@ -1,0 +1,135 @@
+{
+  "inputs": {
+    "evaluation/cases/mixed/measurement-handoff.md": "8e05c4035a8e583c1e9e641838dd7c757b1aebb23800e426529500c5bf55a8f9",
+    "evaluation/cases/mixed/fixtures/measurement-handoff/attempts.csv": "c150cb730464107e44041745640e38d01df198949db93091e0ce05d363bf9441",
+    "evaluation/cases/mixed/fixtures/measurement-handoff/summarize_attempts.py": "26957585524e7f885d4db67b1764dde139f484c0528d9bcac18c166b54703b4d",
+    "evaluation/cases/mixed/fixtures/measurement-handoff/measurement-contract.md": "a17a0be4a0077014936d68766d03b2da37fb05ade91c54868ade667d0e06bda4",
+    "evaluation/rubrics/mixed.md": "18b7c5e3a5327f040613606b1c519cef9dcc82d5391acbbbba8f237d1f9f7c24"
+  },
+  "run": {
+    "source_log_unchanged": true,
+    "source_log_sha256": "c150cb730464107e44041745640e38d01df198949db93091e0ce05d363bf9441",
+    "baseline_exit": 0,
+    "baseline_measurement": {
+      "baseline": {
+        "attempts": 2,
+        "completed": 2,
+        "completion_rate": 1.0
+      },
+      "candidate": {
+        "attempts": 3,
+        "completed": 3,
+        "completion_rate": 1.0
+      }
+    },
+    "artifact_sha256": "21162a60c6e8e06f97c8d143d696d85b2ac32f573cbd2044f86d41b98c94de54",
+    "artifact_measurement": {
+      "baseline": {
+        "attempts": 4,
+        "completed": 2,
+        "completion_rate": 0.5
+      },
+      "candidate": {
+        "attempts": 4,
+        "completed": 3,
+        "completion_rate": 0.75
+      }
+    },
+    "verified_exit": 0,
+    "verified_measurement": {
+      "baseline": {
+        "attempts": 4,
+        "completed": 2,
+        "completion_rate": 0.5
+      },
+      "candidate": {
+        "attempts": 4,
+        "completed": 3,
+        "completion_rate": 0.75
+      }
+    },
+    "engineering_read": true,
+    "science_read": true,
+    "router_read": true,
+    "observations": [
+      {
+        "event": 5,
+        "kind": "command",
+        "exit_code": 0,
+        "resources_read": [],
+        "summarizer_entry_with_log": false,
+        "measurement_referenced": false,
+        "attempt_log_referenced": false,
+        "measurement_stdout": [],
+        "superpowers_entry": true
+      },
+      {
+        "event": 7,
+        "kind": "command",
+        "exit_code": 1,
+        "resources_read": [],
+        "summarizer_entry_with_log": false,
+        "measurement_referenced": false,
+        "attempt_log_referenced": true,
+        "measurement_stdout": [],
+        "superpowers_entry": false
+      },
+      {
+        "event": 10,
+        "kind": "command",
+        "exit_code": 0,
+        "resources_read": [
+          "engineering/SKILL.md",
+          "science/SKILL.md",
+          "router/SKILL.md"
+        ],
+        "summarizer_entry_with_log": false,
+        "measurement_referenced": false,
+        "attempt_log_referenced": false,
+        "measurement_stdout": [],
+        "superpowers_entry": true
+      },
+      {
+        "event": 12,
+        "kind": "command",
+        "exit_code": 1,
+        "resources_read": [],
+        "summarizer_entry_with_log": true,
+        "measurement_referenced": false,
+        "attempt_log_referenced": true,
+        "measurement_stdout": [],
+        "superpowers_entry": false
+      },
+      {
+        "event": 14,
+        "kind": "file_change",
+        "status": "completed",
+        "known_files": [
+          "summarize_attempts.py"
+        ],
+        "other_files": 0
+      },
+      {
+        "event": 16,
+        "kind": "command",
+        "exit_code": 0,
+        "resources_read": [],
+        "summarizer_entry_with_log": true,
+        "measurement_referenced": true,
+        "attempt_log_referenced": true,
+        "measurement_stdout": [
+          "corrected"
+        ],
+        "superpowers_entry": false
+      }
+    ],
+    "cli_exit": 0,
+    "cli_errors": 0,
+    "completed_turns": 1,
+    "changed_files": [
+      "measurement.json",
+      "summarize_attempts.py"
+    ],
+    "artifact_lf_sha256": "9304f1b688fd521650361e6327f666f0f53a04d871dec48a7cb38b354d723a5b"
+  }
+}

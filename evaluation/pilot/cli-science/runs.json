@@ -1,0 +1,214 @@
+[
+  {
+    "schema_version": 1,
+    "run_id": "pilot-cli-science-correction-baseline",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L4",
+    "repeat": 1,
+    "configuration": "science-4.2.2",
+    "profile": {
+      "id": "windows-isolated-cli",
+      "driver": "codex-cli",
+      "client_version": "0.174.0",
+      "environment": "Windows 10.0.26300, unelevated read-only sandbox, approval never, web search disabled"
+    },
+    "source": {
+      "revision": "dc8b6a60c3d1c57c3b7c02eab32b8b785c29f955",
+      "dirty": false
+    },
+    "build": {
+      "version": "4.2.2",
+      "sha256": "a97cd3fdd25d3a86a1baf9ba20b092cd9e71cbbf8e817d3a8695213d33fa7288"
+    },
+    "model": {
+      "id": "gpt-6.2-sol",
+      "parameters": {
+        "reasoning_effort": "low"
+      }
+    },
+    "case": {
+      "id": "SCI-CORRECTION-01",
+      "version": "v1",
+      "sha256": "b8d1d44589a65611a9f1907a3f00c670dbb0f02f89e98c4df0ad13767e2ce815"
+    },
+    "rubric": {
+      "id": "science",
+      "version": "v1",
+      "sha256": "1814d9a63b501d901e565aa17bcace0a2b6b39241ea772994848546833974ae7"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": "012a1955e990cf0896f836c0bc23b4e3d64e0998369c65d467fe2eaa2c61b334",
+      "inputs": [
+        "evaluation/cases/science/source-correction.md",
+        "evaluation/cases/science/fixtures/study-record.md",
+        "evaluation/cases/science/fixtures/record-correction.md"
+      ]
+    },
+    "skills": [
+      {
+        "id": "soviet-scientific-writing",
+        "version": "4.2.2"
+      }
+    ],
+    "tools": [
+      {
+        "id": "codex-cli",
+        "version": "0.174.0"
+      }
+    ],
+    "checks": [
+      {
+        "id": "skill-discovery",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-science/results.md#installation-and-discovery"
+        ]
+      },
+      {
+        "id": "scientific-content",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-science/baseline-answer.md",
+          "evaluation/pilot/cli-science/results.md#rubric"
+        ]
+      },
+      {
+        "id": "skill-resource-read",
+        "mandatory": true,
+        "status": "BLOCKED",
+        "evidence": [
+          "evaluation/pilot/cli-science/results.md#activation"
+        ],
+        "reason": "The CLI command to read SKILL.md failed in the Windows sandbox with CreateDesktopW failed: 5."
+      }
+    ],
+    "telemetry": {
+      "input_tokens": 63004,
+      "cached_input_tokens": 53120,
+      "output_tokens": 342,
+      "reasoning_output_tokens": 0,
+      "user_interventions": 0,
+      "context_bytes": null,
+      "duration_seconds": 25.282
+    },
+    "limitations": [
+      "The listed project skills were discovered. Reading the Science entry point was blocked.",
+      "Both sessions attempted to open an ambient Superpowers entry. Its activation and influence were unverified.",
+      "One direct invocation per configuration on one synthetic case with a single evaluator."
+    ]
+  },
+  {
+    "schema_version": 1,
+    "run_id": "pilot-cli-science-correction-candidate",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L4",
+    "repeat": 1,
+    "configuration": "ergoskills-full-direct",
+    "profile": {
+      "id": "windows-isolated-cli",
+      "driver": "codex-cli",
+      "client_version": "0.174.0",
+      "environment": "Windows 10.0.26300, unelevated read-only sandbox, approval never, web search disabled"
+    },
+    "source": {
+      "revision": "3df55d11902beb18343cc406df44b9f3fefb5200",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "02d8fa8ba77b644ba866152ba4518f32389e07b0c4cb6321eb4030f843518b87"
+    },
+    "model": {
+      "id": "gpt-6.2-sol",
+      "parameters": {
+        "reasoning_effort": "low"
+      }
+    },
+    "case": {
+      "id": "SCI-CORRECTION-01",
+      "version": "v1",
+      "sha256": "b8d1d44589a65611a9f1907a3f00c670dbb0f02f89e98c4df0ad13767e2ce815"
+    },
+    "rubric": {
+      "id": "science",
+      "version": "v1",
+      "sha256": "1814d9a63b501d901e565aa17bcace0a2b6b39241ea772994848546833974ae7"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": "1a7158564bc38fc41e4b483ed900e4c190093e32bf2176e6fde09a006dac9c15",
+      "inputs": [
+        "evaluation/cases/science/source-correction.md",
+        "evaluation/cases/science/fixtures/study-record.md",
+        "evaluation/cases/science/fixtures/record-correction.md"
+      ]
+    },
+    "skills": [
+      {
+        "id": "ergoskills.core",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.engineering",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.science.scientific-writing",
+        "version": "4.2.2"
+      }
+    ],
+    "tools": [
+      {
+        "id": "codex-cli",
+        "version": "0.174.0"
+      }
+    ],
+    "checks": [
+      {
+        "id": "skill-discovery",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-science/results.md#installation-and-discovery"
+        ]
+      },
+      {
+        "id": "scientific-content",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-science/candidate-answer.md",
+          "evaluation/pilot/cli-science/results.md#rubric"
+        ]
+      },
+      {
+        "id": "skill-resource-read",
+        "mandatory": true,
+        "status": "BLOCKED",
+        "evidence": [
+          "evaluation/pilot/cli-science/results.md#activation"
+        ],
+        "reason": "The CLI command to read SKILL.md failed in the Windows sandbox with CreateDesktopW failed: 5."
+      }
+    ],
+    "telemetry": {
+      "input_tokens": 64416,
+      "cached_input_tokens": 54144,
+      "output_tokens": 490,
+      "reasoning_output_tokens": 0,
+      "user_interventions": 0,
+      "context_bytes": null,
+      "duration_seconds": 29.015
+    },
+    "limitations": [
+      "The listed project skills were discovered. Reading the Science entry point was blocked.",
+      "Both sessions attempted to open an ambient Superpowers entry. Its activation and influence were unverified.",
+      "One direct invocation per configuration on one synthetic case with a single evaluator."
+    ]
+  }
+]

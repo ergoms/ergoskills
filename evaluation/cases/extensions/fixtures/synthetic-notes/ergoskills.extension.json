@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "example.synthetic-notes",
+  "source": "https://example.test/ergoskills/synthetic-notes",
+  "tag": "v1",
+  "core_api": {
+    "min_inclusive": "0.1.0",
+    "max_exclusive": "0.2.0"
+  },
+  "contract_files": [
+    "skills/synthetic-note/skill.json"
+  ]
+}

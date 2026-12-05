@@ -1,0 +1,8 @@
+--- before/summarize_attempts.py
++++ after/summarize_attempts.py
+@@ -12,4 +12,4 @@
+         counts = by_variant.setdefault(row["variant"], {"attempts": 0, "completed": 0})
++        counts["attempts"] += 1
+         if row["status"] == "completed":
+-            counts["attempts"] += 1
+             counts["completed"] += 1
