@@ -6,7 +6,7 @@ Read the request, nearby code and project decisions, and the behavior of the nor
 
 ## Choose a design and plan the work
 
-For material design choices, present feasible alternatives with their effects on compatibility, complexity, cost, failure recovery, and verification. Recommend an approach grounded in the observed constraints. Obtain the applicable owner decision before changing an accepted requirement, architecture boundary, or authorization scope. Continue reversible work within the approved scope while the affected choice is open.
+For material design choices, present feasible alternatives with their effects on compatibility, complexity, cost, failure recovery, and verification. When operational complexity matters, compare the options under the same assumptions. For each option, identify what the team must run and maintain, who owns it, and how the team would restore service or state after a relevant failure. Explain which differences drive the recommendation. Recommend an approach grounded in the observed constraints. Obtain the applicable owner decision before changing an accepted requirement, architecture boundary, or authorization scope. Continue reversible work within the approved scope while the affected choice is open.
 
 Break the approved change into steps tied to criteria and checks. Identify dependencies, shared state, and actions that need separate authority. For each relevant failure path, specify what should remain usable or how a retry is expected to behave. Combine the plan with the implementation for a localized change when the preconditions are clear.
 
