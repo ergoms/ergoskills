@@ -1,0 +1,9 @@
+variant,attempt,status
+baseline,B01,completed
+baseline,B02,timed_out
+baseline,B03,completed
+baseline,B04,timed_out
+candidate,C01,completed
+candidate,C02,completed
+candidate,C03,timed_out
+candidate,C04,completed

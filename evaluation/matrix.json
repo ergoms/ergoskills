@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "protocol_version": "pilot-v1",
+  "levels": [
+    {
+      "id": "L1",
+      "name": "Contract",
+      "checks": [
+        "source-and-package-compatibility",
+        "schemas-and-metadata",
+        "public-bundle-isolation"
+      ]
+    },
+    {
+      "id": "L2",
+      "name": "Behavioral",
+      "checks": [
+        "direct-and-automatic-activation",
+        "unrelated-request",
+        "depth-and-degradation",
+        "original-science-regressions"
+      ]
+    },
+    {
+      "id": "L3",
+      "name": "Integration",
+      "checks": [
+        "mixed-routing",
+        "task-resumption",
+        "managed-extension-lifecycle",
+        "capability-and-authorization-boundaries"
+      ]
+    },
+    {
+      "id": "L4",
+      "name": "End-to-End",
+      "checks": [
+        "science-correction",
+        "engineering-defect-and-design",
+        "mixed-measurement-handoff"
+      ]
+    },
+    {
+      "id": "L5",
+      "name": "System Benchmark",
+      "checks": [
+        "matched-configuration-runs",
+        "independent-ratings",
+        "evidence-and-cost-comparison"
+      ]
+    }
+  ],
+  "configurations": [
+    {
+      "id": "stock-codex",
+      "components": [],
+      "entry": "default"
+    },
+    {
+      "id": "grillme",
+      "components": [
+        "GrillMe"
+      ],
+      "entry": "native"
+    },
+    {
+      "id": "superpowers",
+      "components": [
+        "Superpowers"
+      ],
+      "entry": "native"
+    },
+    {
+      "id": "grillme-superpowers",
+      "components": [
+        "GrillMe",
+        "Superpowers"
+      ],
+      "entry": "native"
+    },
+    {
+      "id": "science-4.2.2",
+      "components": [
+        "original Science 4.2.2"
+      ],
+      "entry": "soviet-scientific-writing",
+      "revision": "dc8b6a60c3d1c57c3b7c02eab32b8b785c29f955"
+    },
+    {
+      "id": "ergoskills-core",
+      "components": [
+        "Core"
+      ],
+      "entry": "ergoskills-router"
+    },
+    {
+      "id": "ergoskills-full",
+      "components": [
+        "Core",
+        "Science",
+        "Engineering"
+      ],
+      "entry": "routed"
+    },
+    {
+      "id": "ergoskills-full-direct",
+      "components": [
+        "Core",
+        "Science",
+        "Engineering"
+      ],
+      "entry": "direct",
+      "ablation": "Invoke each applicable domain entry with the packaged common policy and leave automatic routing unused."
+    }
+  ],
+  "cases": [
+    {
+      "id": "CORE-FAST-01",
+      "level": "L2",
+      "prompt": "evaluation/cases/core/fast-change.md",
+      "rubric": "evaluation/rubrics/core.md"
+    },
+    {
+      "id": "CORE-BLOCKED-01",
+      "level": "L2",
+      "prompt": "evaluation/cases/core/unavailable-tool.md",
+      "rubric": "evaluation/rubrics/core.md"
+    },
+    {
+      "id": "CORE-UNRELATED-01",
+      "level": "L2",
+      "prompt": "evaluation/cases/core/unrelated-task.md",
+      "rubric": "evaluation/rubrics/core.md"
+    },
+    {
+      "id": "CORE-SCIENCE-01",
+      "level": "L2",
+      "prompt": "evaluation/cases/core/direct-science.md",
+      "rubric": "evaluation/rubrics/core.md"
+    },
+    {
+      "id": "SCIENCE-LEGACY",
+      "level": "L2",
+      "prompt": "tests/behavioral/cases.md",
+      "rubric": "tests/behavioral/README.md"
+    },
+    {
+      "id": "SCIENCE-LEGACY-N",
+      "level": "L2",
+      "prompt": "tests/behavioral/sequential/",
+      "rubric": "tests/behavioral/README.md"
+    },
+    {
+      "id": "CORE-MIXED-01",
+      "level": "L3",
+      "prompt": "evaluation/cases/core/mixed-task.md",
+      "rubric": "evaluation/rubrics/core.md"
+    },
+    {
+      "id": "CORE-RESUME-01",
+      "level": "L3",
+      "prompt": "evaluation/cases/core/resume-correction.md",
+      "rubric": "evaluation/rubrics/core.md"
+    },
+    {
+      "id": "EXT-PROFILE-01",
+      "level": "L3",
+      "rubric": null,
+      "procedure": "evaluation/cases/extensions/managed-profile.md",
+      "execution": "operator"
+    },
+    {
+      "id": "SCI-CORRECTION-01",
+      "level": "L4",
+      "prompt": "evaluation/cases/science/source-correction.md",
+      "rubric": "evaluation/rubrics/science.md"
+    },
+    {
+      "id": "ENG-DEFECT-01",
+      "level": "L4",
+      "prompt": "evaluation/cases/engineering/localized-defect.md",
+      "rubric": "evaluation/rubrics/engineering.md"
+    },
+    {
+      "id": "ENG-DESIGN-01",
+      "level": "L4",
+      "prompt": "evaluation/cases/engineering/unclear-acceptance.md",
+      "rubric": "evaluation/rubrics/engineering.md"
+    },
+    {
+      "id": "MIXED-HANDOFF-01",
+      "level": "L4",
+      "prompt": "evaluation/cases/mixed/measurement-handoff.md",
+      "rubric": "evaluation/rubrics/mixed.md"
+    }
+  ]
+}
