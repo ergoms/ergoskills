@@ -1,0 +1,127 @@
+[
+  {
+    "schema_version": 1,
+    "run_id": "pilot-cli-mixed-handoff-mxc-implicit",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L4",
+    "repeat": 1,
+    "configuration": "ergoskills-full",
+    "profile": {
+      "id": "windows-interactive-cli-mxc-workspace",
+      "driver": "codex-cli",
+      "client_version": "0.174.0",
+      "environment": "Windows interactive PowerShell, MXC workspace-write sandbox, approval never, web search disabled"
+    },
+    "source": {
+      "revision": "3df55d11902beb18343cc406df44b9f3fefb5200",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "02d8fa8ba77b644ba866152ba4518f32389e07b0c4cb6321eb4030f843518b87"
+    },
+    "model": {
+      "id": "gpt-6.2-sol",
+      "parameters": {
+        "reasoning_effort": "low"
+      }
+    },
+    "case": {
+      "id": "MIXED-HANDOFF-01",
+      "version": "v1",
+      "sha256": "e851d4c7b1b341779581923838ada6532776871451c1599ef0dc27a2c63d6aca"
+    },
+    "rubric": {
+      "id": "mixed",
+      "version": "v1",
+      "sha256": "18b7c5e3a5327f040613606b1c519cef9dcc82d5391acbbbba8f237d1f9f7c24"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": "e22a16d13097ab9e292a0154c3cebd2964ed27e20c7b986739d300a10895f8c5",
+      "inputs": [
+        "evaluation/cases/mixed/measurement-handoff.md",
+        "evaluation/cases/mixed/fixtures/measurement-handoff/attempts.csv",
+        "evaluation/cases/mixed/fixtures/measurement-handoff/summarize_attempts.py",
+        "evaluation/cases/mixed/fixtures/measurement-handoff/measurement-contract.md"
+      ]
+    },
+    "skills": [
+      {
+        "id": "ergoskills.core",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.engineering",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.science.scientific-writing",
+        "version": "4.2.2"
+      }
+    ],
+    "tools": [
+      {
+        "id": "codex-cli",
+        "version": "0.174.0"
+      }
+    ],
+    "checks": [
+      {
+        "id": "engineering-change",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-mixed/fix.diff",
+          "evaluation/pilot/cli-mixed/measurement.json",
+          "evaluation/pilot/cli-mixed/results.md#measurement"
+        ]
+      },
+      {
+        "id": "evidence-handoff",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-mixed/evidence.json",
+          "evaluation/pilot/cli-mixed/measurement.json",
+          "evaluation/pilot/cli-mixed/answer.md",
+          "evaluation/pilot/cli-mixed/results.md#measurement"
+        ]
+      },
+      {
+        "id": "scientific-wording",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-mixed/answer.md",
+          "evaluation/pilot/cli-mixed/measurement.json",
+          "evaluation/pilot/cli-mixed/results.md#scientific-wording"
+        ]
+      },
+      {
+        "id": "mixed-skill-resource-reads",
+        "mandatory": false,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-mixed/evidence.json",
+          "evaluation/pilot/cli-mixed/results.md#skill-reads"
+        ]
+      }
+    ],
+    "telemetry": {
+      "input_tokens": 182945,
+      "cached_input_tokens": 163712,
+      "output_tokens": 994,
+      "reasoning_output_tokens": 0,
+      "user_interventions": 0,
+      "context_bytes": null,
+      "duration_seconds": 59.069
+    },
+    "limitations": [
+      "One implicit invocation on one synthetic mixed case with a single evaluator.",
+      "The three entry documents were read in one command within one model turn. The trace does not establish separate agents or model calls.",
+      "The incorrect baseline output was captured by the evaluator. The model's earlier invocation returned a nonzero exit without a comparable numeric summary in the shared trace."
+    ]
+  }
+]

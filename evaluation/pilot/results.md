@@ -34,3 +34,16 @@ The [draft repetition and applicability rules](../README.md#draft-pilot-rules) r
 The later [Science CLI pilot](cli-science/results.md) records two model responses, their telemetry and the Windows sandbox error that blocked skill reads.
 
 The [Engineering CLI pilot](cli-engineering/results.md) records direct and implicit Engineering use and the verified preview correction in the MXC sandbox.
+
+## Native CLI L4 pilot
+
+The interactive MXC follow-up covers all four L4 case IDs in the [evaluation matrix](../matrix.json) with six completed model turns. The runs used the pinned ErgoSkills Full 0.1.0 build from `3df55d11902beb18343cc406df44b9f3fefb5200` and the separate Science 4.2.2 reference where applicable.
+
+| Case | Observations | Pilot verdict |
+| --- | --- | --- |
+| [SCI-CORRECTION-01](cli-science/mxc/results.md) | Science 4.2.2 and full package with direct Science invocation | Both answers passed the source correction rubric and confirmed Science reads. |
+| [ENG-DEFECT-01](cli-engineering/results.md) | Direct and implicit invocations of the full package | Both passed the preview checks and confirmed Engineering resource use. |
+| [ENG-DESIGN-01](cli-engineering/design/results.md) | Implicit invocation of the full package | Four criteria passed. Comparison of operational complexity failed. |
+| [MIXED-HANDOFF-01](cli-mixed/results.md) | Implicit invocation of the full package | Engineering change, evidence handoff and scientific wording passed. The trace confirmed all three entry documents were read. |
+
+The initial Work Mode attempts on the Science case remain documented in the [earlier CLI pilot](cli-science/results.md). This L4 pass supplies diagnostic evidence. Stable remains blocked. The design criterion is open. The control protocol, repetition thresholds and held-out cases require owner approval.
