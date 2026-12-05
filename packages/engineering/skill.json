@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "ergoskills.engineering",
+  "version": "0.1.0",
+  "entrypoint": "packages/engineering/SKILL.md",
+  "maturity": "experimental",
+  "requires": [
+    {
+      "id": "ergoskills.core",
+      "version": {
+        "min_inclusive": "0.1.0",
+        "max_exclusive": "0.2.0"
+      }
+    }
+  ],
+  "optional": [],
+  "capabilities": {
+    "required": [
+      "read_files"
+    ],
+    "optional": [
+      "write_files",
+      "execute_python"
+    ]
+  },
+  "inputs": [
+    "A software task, applicable project context and available artifacts",
+    "The current action scope and available verification capabilities"
+  ],
+  "outputs": [
+    "A requirements or design decision, review, diagnosis, or scoped software change",
+    "Verification results tied to requirements and any open acceptance conditions"
+  ],
+  "verification": [
+    "Package and Core dependency contracts",
+    "Synthetic localized defect and unclear acceptance cases"
+  ],
+  "provenance": {
+    "repository": "https://github.com/ergoms/scientific-writing-skill",
+    "revision": "d71c0117bae6cd5b45feed124bcc94646a44f97d",
+    "license": "MIT"
+  }
+}

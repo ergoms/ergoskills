@@ -7,6 +7,10 @@
       "runtime_files": "packages/core/runtime-files.json"
     },
     {
+      "contract": "packages/engineering/skill.json",
+      "runtime_files": "packages/engineering/runtime-files.json"
+    },
+    {
       "contract": "packages/science/skill.json",
       "runtime_files": "packages/science/runtime-files.json"
     }

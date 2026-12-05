@@ -1,6 +1,6 @@
 # Codex adapter for ErgoSkills
 
-The public bundle exposes `ergoskills-router` and `soviet-scientific-writing` as direct entries.
+The public bundle exposes `ergoskills-router`, `ergoskills-engineering`, and `soviet-scientific-writing` as direct entries.
 The build validates the public catalog and reads explicit runtime allowlists. It inserts
 `packages/core/shared-policy.md` once immediately after each entry's frontmatter and
 preserves the rest of the authored entry. Other runtime files are copied byte for byte.
@@ -32,6 +32,6 @@ The standard checkout entrypoint uses the same command from the repository root.
 
 ## Desktop acceptance
 
-The package layouts, Core entry policy, resume resources and bundled Claim Registry validator are covered by the repository tests. The standalone synthetic probe returned its expected token through Python. An isolated Codex Desktop installation and model activation have yet to be verified on Windows. The acceptance check records the client and confirms one active copy of each entry, direct invocation, implicit activation, a nearby negative case, routing and resume behavior, validator execution from a tool result, and removal from the isolated profile. Core prompts and the separate rubric are in the repository's `evaluation/` tree.
+The package layouts, Core entry policy, resume resources and bundled Claim Registry validator are covered by the repository tests. The standalone synthetic probe returned its expected token through Python. An isolated Codex Desktop installation and model activation have yet to be verified on Windows. The acceptance check records the client and confirms one active copy of each entry, direct invocation, implicit activation, a nearby negative case, routing and resume behavior, validator execution from a tool result, and removal from the isolated profile. Core and Engineering prompts and their separate rubrics are in the repository's `evaluation/` tree.
 
 [OpenAI package documentation](https://developers.openai.com/plugins/build/plugins) · [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills)

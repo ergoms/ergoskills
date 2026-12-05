@@ -195,7 +195,7 @@ def build_bundle(repo_root: Path, output_dir: Path, *, manifest_kind: str) -> di
     manifest = {
         "name": "ergoskills",
         "version": bundle_version,
-        "description": "ErgoSkills routing, scientific writing, and validation.",
+        "description": "ErgoSkills routing, software engineering, scientific writing, and validation.",
         "license": "MIT",
     }
     if manifest_kind == "portable":

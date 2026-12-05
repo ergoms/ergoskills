@@ -20,6 +20,8 @@ RUNTIME_FILES = "packages/science/runtime-files.json"
 CORE_DIRECTORY = Path("skills/ergoskills-router")
 CORE_CONTRACT = "packages/core/skill.json"
 CORE_POLICY = "packages/core/shared-policy.md"
+ENGINEERING_DIRECTORY = Path("skills/ergoskills-engineering")
+ENGINEERING_CONTRACT = "packages/engineering/skill.json"
 
 
 def read_json(path):
@@ -94,7 +96,7 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(receipt["source_revision"], self.git(REPO_ROOT, "rev-parse", "HEAD"))
         self.assertEqual(
             {skill["name"] for skill in receipt["skills"]},
-            {"ergoskills-router", "soviet-scientific-writing"},
+            {"ergoskills-router", "ergoskills-engineering", "soviet-scientific-writing"},
         )
         root = self.output / SKILL_DIRECTORY
         science = read_json(REPO_ROOT / "manifest.json")
@@ -126,6 +128,7 @@ class BundleTests(unittest.TestCase):
         self.assertFalse((self.output / "plugin.json").exists())
         self.assertTrue((self.output / SKILL_DIRECTORY / "SKILL.md").is_file())
         self.assertTrue((self.output / CORE_DIRECTORY / "SKILL.md").is_file())
+        self.assertTrue((self.output / ENGINEERING_DIRECTORY / "SKILL.md").is_file())
 
     def test_core_policy_present_once_in_each_direct_entry(self):
         for kind in ("portable", "codex-compat"):
@@ -135,6 +138,7 @@ class BundleTests(unittest.TestCase):
                 policy = (REPO_ROOT / CORE_POLICY).read_bytes().strip()
                 for directory, authored_path in [
                     (CORE_DIRECTORY, "packages/core/SKILL.md"),
+                    (ENGINEERING_DIRECTORY, "packages/engineering/SKILL.md"),
                     (SKILL_DIRECTORY, "SKILL.md"),
                 ]:
                     with self.subTest(skill=directory.name):
@@ -159,6 +163,28 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(validate_catalog(REPO_ROOT, [core], api), [])
         self.assertIn(core["id"], {dependency["id"] for dependency in science["requires"]})
         self.assertEqual(validate_catalog(REPO_ROOT, [core, science], api), [])
+
+    def test_engineering_entry_and_required_core_dependency(self):
+        from ergoskills.contracts import validate_catalog
+
+        receipt = self.build()
+        entries = [skill for skill in receipt["skills"] if skill["name"] == "ergoskills-engineering"]
+        self.assertEqual(
+            [entry["entrypoint"] for entry in entries],
+            [(ENGINEERING_DIRECTORY / "SKILL.md").as_posix()],
+        )
+        engineering = read_json(REPO_ROOT / ENGINEERING_CONTRACT)
+        self.assertEqual(entries[0]["id"], engineering["id"])
+        core = read_json(REPO_ROOT / CORE_CONTRACT)
+        self.assertEqual([dependency["id"] for dependency in engineering["requires"]], [core["id"]])
+        self.assertEqual(validate_catalog(REPO_ROOT, [core, engineering], receipt["core_api_version"]), [])
+        issues = validate_catalog(REPO_ROOT, [engineering], receipt["core_api_version"])
+        self.assertEqual([issue["code"] for issue in issues], ["DEPENDENCY_MISSING"])
+        for resource in ("references/diagnosis.md", "references/delivery.md"):
+            self.assertEqual(
+                (self.output / ENGINEERING_DIRECTORY / resource).read_bytes(),
+                (REPO_ROOT / "packages" / "engineering" / resource).read_bytes(),
+            )
 
     def test_missing_core_policy_blocks_bundle(self):
         root = self.source_fixture()
