@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "example.synthetic-notes.reminder",
+  "version": "0.1.0",
+  "entrypoint": "skills/synthetic-note/SKILL.md",
+  "maturity": "experimental",
+  "requires": [
+    {
+      "id": "ergoskills.core",
+      "version": {
+        "min_inclusive": "0.1.0",
+        "max_exclusive": "0.2.0"
+      }
+    }
+  ],
+  "optional": [],
+  "capabilities": {
+    "required": [
+      "read_files"
+    ],
+    "optional": []
+  },
+  "inputs": [
+    "A synthetic acceptance prompt"
+  ],
+  "outputs": [
+    "A synthetic marker"
+  ],
+  "verification": [
+    "Managed profile activation case"
+  ],
+  "provenance": {
+    "repository": "https://example.test/ergoskills/synthetic-notes",
+    "revision": "fixture-v1",
+    "license": "MIT"
+  }
+}

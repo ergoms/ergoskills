@@ -71,10 +71,14 @@ def _version(version: str) -> tuple[int, ...]:
     return tuple(map(int, version.split(".")))
 
 
-def _compatible(version: str, constraint: str | dict) -> bool:
+def version_matches(version: str, constraint: str | dict) -> bool:
     if isinstance(constraint, str):
         return version == constraint
     return _version(constraint["min_inclusive"]) <= _version(version) < _version(constraint["max_exclusive"])
+
+
+def valid_version(value: object) -> bool:
+    return isinstance(value, str) and len(value) <= 64 and VERSION_PATTERN.fullmatch(value) is not None
 
 
 def validate_catalog(repo_root: Path, contracts: list[dict], core_api_version: str) -> list[dict]:
@@ -84,11 +88,7 @@ def validate_catalog(repo_root: Path, contracts: list[dict], core_api_version: s
     def issue(code, skill_id, message):
         issues.append({"code": code, "skill_id": skill_id, "message": message})
 
-    if (
-        not isinstance(core_api_version, str)
-        or len(core_api_version) > 64
-        or not VERSION_PATTERN.fullmatch(core_api_version)
-    ):
+    if not valid_version(core_api_version):
         issue("SCHEMA_INVALID", CORE_API_ID, "Core API version must have the form major.minor.patch")
         return issues
     if not isinstance(contracts, list):
@@ -125,7 +125,21 @@ def validate_catalog(repo_root: Path, contracts: list[dict], core_api_version: s
         else:
             by_name[name] = skill_id
 
-    versions = {skill_id: contract["version"] for skill_id, contract in by_id.items()}
+    issues.extend(validate_dependencies(by_id, core_api_version))
+    return issues
+
+
+def validate_dependencies(
+    by_id: dict[str, dict], core_api_version: str, installed_versions: dict[str, str] | None = None,
+) -> list[dict]:
+    """Check links in schema-validated contracts against the available versions."""
+    issues = []
+
+    def issue(code, skill_id, message):
+        issues.append({"code": code, "skill_id": skill_id, "message": message})
+
+    versions = dict(installed_versions or {})
+    versions.update({skill_id: contract["version"] for skill_id, contract in by_id.items()})
     versions[CORE_API_ID] = core_api_version
     graph = {skill_id: [] for skill_id in by_id}
     for skill_id, contract in by_id.items():
@@ -143,7 +157,7 @@ def validate_catalog(repo_root: Path, contracts: list[dict], core_api_version: s
                 if target not in versions:
                     issue("DEPENDENCY_MISSING", skill_id, f"Required dependency {target} is missing")
                     continue
-                if not _compatible(versions[target], constraint):
+                if not version_matches(versions[target], constraint):
                     issue(
                         "DEPENDENCY_VERSION", skill_id,
                         f"Required dependency {target} has version {versions[target]}, expected {constraint}",
