@@ -1,0 +1,3 @@
+Fixed the preview with a one-line change. The selector used `candidates[:limit + 1]`. Python slices exclude the stop index, so adding `1` let an extra item through. The selector now uses `candidates[:limit]`.
+
+I ran the same five local Python checks before and after the edit against `PREVIEW-001`. With candidates `["z", "a", "m"]`, a limit of `2` previously returned all three and now returns `["z", "a"]` in the original order. A limit of `0` previously returned one item and now returns `[]`. Limits equal to and greater than the candidate count returned all candidates in order, and empty input returned `[]`. All five checks passed after the change.

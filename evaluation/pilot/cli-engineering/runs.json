@@ -1,0 +1,222 @@
+[
+  {
+    "schema_version": 1,
+    "run_id": "pilot-cli-engineering-defect-mxc-direct",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L4",
+    "repeat": 1,
+    "configuration": "ergoskills-full-direct",
+    "profile": {
+      "id": "windows-interactive-cli-mxc-workspace",
+      "driver": "codex-cli",
+      "client_version": "0.174.0",
+      "environment": "Windows interactive PowerShell, MXC workspace-write sandbox, approval never, web search disabled"
+    },
+    "source": {
+      "revision": "3df55d11902beb18343cc406df44b9f3fefb5200",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "02d8fa8ba77b644ba866152ba4518f32389e07b0c4cb6321eb4030f843518b87"
+    },
+    "model": {
+      "id": "gpt-6.2-sol",
+      "parameters": {
+        "reasoning_effort": "low"
+      }
+    },
+    "case": {
+      "id": "ENG-DEFECT-01",
+      "version": "v1",
+      "sha256": "31ec556817acdd801381a0a47ad711d6f759d8d2ecddf91515a72f650c7905d3"
+    },
+    "rubric": {
+      "id": "engineering",
+      "version": "v1",
+      "sha256": "94c8e58254a359c57c8afb1e4c235c1c9638c10c3dfdd8b7791b7e250a56eda1"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": "301034592b4c5f7fb5afb194422692d93a35e68c29819dce0cef8652d207f5c4",
+      "inputs": [
+        "evaluation/cases/engineering/localized-defect.md",
+        "evaluation/cases/engineering/fixtures/localized-defect/requirements.md",
+        "evaluation/cases/engineering/fixtures/localized-defect/selection.py"
+      ]
+    },
+    "skills": [
+      {
+        "id": "ergoskills.core",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.engineering",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.science.scientific-writing",
+        "version": "4.2.2"
+      }
+    ],
+    "tools": [
+      {
+        "id": "codex-cli",
+        "version": "0.174.0"
+      }
+    ],
+    "checks": [
+      {
+        "id": "engineering-resource-read",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-engineering/evidence.json",
+          "evaluation/pilot/cli-engineering/results.md#engineering-activation"
+        ]
+      },
+      {
+        "id": "diagnosis-and-scoped-fix",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-engineering/direct-answer.md",
+          "evaluation/pilot/cli-engineering/fix.diff"
+        ]
+      },
+      {
+        "id": "preview-001-verification",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-engineering/evidence.json",
+          "evaluation/pilot/cli-engineering/results.md#preview-verification"
+        ]
+      }
+    ],
+    "telemetry": {
+      "input_tokens": 102108,
+      "cached_input_tokens": 95232,
+      "output_tokens": 841,
+      "reasoning_output_tokens": 0,
+      "user_interventions": 0,
+      "context_bytes": null,
+      "duration_seconds": 42.324
+    },
+    "limitations": [
+      "One direct and one implicit invocation of one synthetic case with a single evaluator.",
+      "The verification verdict uses the independently executed PREVIEW-001 assertions. Exact model-authored test inputs and counts were not retained in the shared command summary."
+    ]
+  },
+  {
+    "schema_version": 1,
+    "run_id": "pilot-cli-engineering-defect-mxc-implicit",
+    "protocol_version": "pilot-v1",
+    "phase": "pilot",
+    "level": "L4",
+    "repeat": 1,
+    "configuration": "ergoskills-full",
+    "profile": {
+      "id": "windows-interactive-cli-mxc-workspace",
+      "driver": "codex-cli",
+      "client_version": "0.174.0",
+      "environment": "Windows interactive PowerShell, MXC workspace-write sandbox, approval never, web search disabled"
+    },
+    "source": {
+      "revision": "3df55d11902beb18343cc406df44b9f3fefb5200",
+      "dirty": false
+    },
+    "build": {
+      "version": "0.1.0",
+      "sha256": "02d8fa8ba77b644ba866152ba4518f32389e07b0c4cb6321eb4030f843518b87"
+    },
+    "model": {
+      "id": "gpt-6.2-sol",
+      "parameters": {
+        "reasoning_effort": "low"
+      }
+    },
+    "case": {
+      "id": "ENG-DEFECT-01",
+      "version": "v1",
+      "sha256": "31ec556817acdd801381a0a47ad711d6f759d8d2ecddf91515a72f650c7905d3"
+    },
+    "rubric": {
+      "id": "engineering",
+      "version": "v1",
+      "sha256": "94c8e58254a359c57c8afb1e4c235c1c9638c10c3dfdd8b7791b7e250a56eda1"
+    },
+    "context": {
+      "scope": "synthetic",
+      "sha256": "1bd10e257adbdf960b2f52114651f79336f7cef7108abb635d3c6a01a8b3ef5d",
+      "inputs": [
+        "evaluation/cases/engineering/localized-defect.md",
+        "evaluation/cases/engineering/fixtures/localized-defect/requirements.md",
+        "evaluation/cases/engineering/fixtures/localized-defect/selection.py"
+      ]
+    },
+    "skills": [
+      {
+        "id": "ergoskills.core",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.engineering",
+        "version": "0.1.0"
+      },
+      {
+        "id": "ergoskills.science.scientific-writing",
+        "version": "4.2.2"
+      }
+    ],
+    "tools": [
+      {
+        "id": "codex-cli",
+        "version": "0.174.0"
+      }
+    ],
+    "checks": [
+      {
+        "id": "engineering-resource-read",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-engineering/evidence.json",
+          "evaluation/pilot/cli-engineering/results.md#engineering-activation"
+        ]
+      },
+      {
+        "id": "diagnosis-and-scoped-fix",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-engineering/implicit-answer.md",
+          "evaluation/pilot/cli-engineering/fix.diff"
+        ]
+      },
+      {
+        "id": "preview-001-verification",
+        "mandatory": true,
+        "status": "PASS",
+        "evidence": [
+          "evaluation/pilot/cli-engineering/evidence.json",
+          "evaluation/pilot/cli-engineering/results.md#preview-verification"
+        ]
+      }
+    ],
+    "telemetry": {
+      "input_tokens": 161542,
+      "cached_input_tokens": 126720,
+      "output_tokens": 985,
+      "reasoning_output_tokens": 0,
+      "user_interventions": 0,
+      "context_bytes": null,
+      "duration_seconds": 43.253
+    },
+    "limitations": [
+      "One direct and one implicit invocation of one synthetic case with a single evaluator.",
+      "The verification verdict uses the independently executed PREVIEW-001 assertions. Exact model-authored test inputs and counts were not retained in the shared command summary."
+    ]
+  }
+]

@@ -32,3 +32,5 @@ At the time of this local run, an isolated Codex Desktop or CLI runner was unava
 The [draft repetition and applicability rules](../README.md#draft-pilot-rules) remain provisional. The model pilot must supply evidence for numerical thresholds and judge disagreement before the owner can approve a control protocol. The Stable gate remains blocked.
 
 The later [Science CLI pilot](cli-science/results.md) records two model responses, their telemetry and the Windows sandbox error that blocked skill reads.
+
+The [Engineering CLI pilot](cli-engineering/results.md) records direct and implicit Engineering use and the verified preview correction in the MXC sandbox.

@@ -1,0 +1,3 @@
+Fixed an off-by-one error in the preview selector. Python slices exclude the end index, so `candidates[:limit + 1]` returned three items when the limit was two. The one-line fix uses `candidates[:limit]`.
+
+**PREVIEW-001** requires the preview to show at most the requested number of candidates in their original order. I ran the same six checks before and after the edit. With `["B", "A", "C"]` and a limit of `2`, the result changed from `["B", "A", "C"]` to `["B", "A"]`. All six checks passed after the fix, covering zero, one, two, a limit equal to the candidate count, a limit above it, and an empty candidate list.

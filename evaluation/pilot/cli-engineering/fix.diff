@@ -1,0 +1,6 @@
+--- before/selection.py
++++ after/selection.py
+@@ -5,2 +5,2 @@
+     """Return up to limit items in their original order."""
+-    return candidates[:limit + 1]
++    return candidates[:limit]

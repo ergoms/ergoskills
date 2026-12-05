@@ -1,0 +1,277 @@
+{
+  "inputs": {
+    "evaluation/cases/engineering/localized-defect.md": "70150d9780158cf29dff73865bb37e70fe9e50b7b717b7800722d0ad2bfcd6d9",
+    "evaluation/cases/engineering/fixtures/localized-defect/requirements.md": "fad86a6ceb3f428aff5823c772cc9e99f814b8f98d0d87be1fd0390686f2d9f2",
+    "evaluation/cases/engineering/fixtures/localized-defect/selection.py": "c91bdca615a43b17679c3c047e6ebb390ce9fb89bb05d057de02249cf5854c05",
+    "evaluation/rubrics/engineering.md": "94c8e58254a359c57c8afb1e4c235c1c9638c10c3dfdd8b7791b7e250a56eda1"
+  },
+  "runs": [
+    {
+      "variant": "direct",
+      "changed_files": [
+        "selection.py"
+      ],
+      "baseline_exit": 1,
+      "baseline_observed": "expected ['a', 'b']; actual ['a', 'b', 'c']",
+      "post_check_exit": 0,
+      "completed_turns": 1,
+      "command_observations": [
+        {
+          "exit_code": 1,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": true,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": true,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": true,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 1,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 1,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": true,
+          "python_check": true,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": true,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": true,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": true,
+          "python_check": true,
+          "assertion_failure": false,
+          "preview_three_items": false
+        }
+      ]
+    },
+    {
+      "variant": "implicit",
+      "changed_files": [
+        "selection.py"
+      ],
+      "baseline_exit": 1,
+      "baseline_observed": "expected ['a', 'b']; actual ['a', 'b', 'c']",
+      "post_check_exit": 0,
+      "completed_turns": 1,
+      "command_observations": [
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": true,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 1,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 1,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": true,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": true,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": true,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 1,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": false,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 1,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": true,
+          "python_check": true,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": true,
+          "python_check": false,
+          "assertion_failure": false,
+          "preview_three_items": false
+        },
+        {
+          "exit_code": 0,
+          "engineering_entry_read": false,
+          "engineering_diagnosis_read": false,
+          "selector_referenced": true,
+          "python_check": true,
+          "assertion_failure": false,
+          "preview_three_items": false
+        }
+      ]
+    }
+  ]
+}
