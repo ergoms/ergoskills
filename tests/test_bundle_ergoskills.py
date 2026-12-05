@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -51,7 +52,7 @@ class BundleTests(unittest.TestCase):
     def source_fixture(self):
         root = self.scratch / "source"
         runtime_files = read_json(REPO_ROOT / RUNTIME_FILES)["files"]
-        for filename in [RECIPE, CONTRACT, RUNTIME_FILES, *runtime_files]:
+        for filename in [RECIPE, CONTRACT, RUNTIME_FILES, "manifest.json", *runtime_files]:
             destination = root / filename
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO_ROOT / filename, destination)
@@ -131,6 +132,78 @@ class BundleTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 2, result.stderr)
                 self.assertIn(reason, result.stderr)
                 self.assertFalse(self.output.exists())
+
+    def test_invalid_contract_blocks_bundle_before_any_output(self):
+        root = self.source_fixture()
+        original = read_json(root / CONTRACT)
+        for contract, code in [
+            (None, "SCHEMA_INVALID"),
+            ([], "SCHEMA_INVALID"),
+            ({**original, "schema_version": 2}, "SCHEMA_INVALID"),
+            (
+                {**original, "requires": [{"id": "ergoskills.example.missing", "version": "1.0.0"}]},
+                "DEPENDENCY_MISSING",
+            ),
+        ]:
+            with self.subTest(contract=contract):
+                (root / CONTRACT).write_text(json.dumps(contract), encoding="utf-8")
+                result = self.run_builder(root)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn(code, result.stderr)
+                self.assertFalse(self.output.exists())
+
+    def test_missing_manifest_resource_blocks_bundle(self):
+        root = self.source_fixture()
+        files = read_json(root / RUNTIME_FILES)["files"]
+        files.remove("modules/core.md")
+        (root / RUNTIME_FILES).write_text(json.dumps({"files": files}), encoding="utf-8")
+        result = self.run_builder(root)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("modules/core.md", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_nested_skill_retains_relative_resource_paths(self):
+        root = self.source_fixture()
+        folder = root / "packages" / "example"
+        reference = folder / "references" / "example.md"
+        reference.parent.mkdir(parents=True)
+        reference.write_text("Example reference", encoding="utf-8")
+        entry = folder / "SKILL.md"
+        entry.write_text(
+            "---\nname: example\ndescription: Example skill\n---\n[Reference](references/example.md)\n",
+            encoding="utf-8",
+        )
+        contract = {
+            **read_json(root / CONTRACT),
+            "id": "ergoskills.example.packaged",
+            "entrypoint": entry.relative_to(root).as_posix(),
+        }
+        allowlist = {"files": [contract["entrypoint"], reference.relative_to(root).as_posix()]}
+        (folder / "skill.json").write_text(json.dumps(contract), encoding="utf-8")
+        (folder / "runtime-files.json").write_text(json.dumps(allowlist), encoding="utf-8")
+        recipe = read_json(root / RECIPE)
+        recipe["public_packages"].append({
+            "contract": "packages/example/skill.json",
+            "runtime_files": "packages/example/runtime-files.json",
+        })
+        (root / RECIPE).write_text(json.dumps(recipe), encoding="utf-8")
+        self.build(source=root)
+        bundled = self.output / "skills" / "example"
+        self.assertEqual((bundled / "SKILL.md").read_bytes(), entry.read_bytes())
+        self.assertEqual((bundled / "references" / "example.md").read_bytes(), reference.read_bytes())
+
+    def test_builder_runs_as_direct_script_without_pythonpath(self):
+        env = os.environ.copy()
+        env.pop("PYTHONPATH", None)
+        result = subprocess.run(
+            [
+                sys.executable, "-B", str(REPO_ROOT / "adapters" / "codex" / "build.py"),
+                "--source", str(REPO_ROOT), "--out", str(self.output),
+            ],
+            cwd=self.scratch, env=env, capture_output=True, text=True, encoding="utf-8", timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.output / "plugin.json").is_file())
 
     def test_source_copy_cli_contract(self):
         self.build()

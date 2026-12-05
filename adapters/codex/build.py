@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
-import re
 import subprocess
 import sys
 import tempfile
@@ -13,31 +12,22 @@ import time
 import yaml
 
 
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from ergoskills.contracts import parse_skill_name, resolve_source_file, validate_catalog
+
+
 MANIFEST_PATHS = {
     "portable": "plugin.json",
     "codex-compat": ".codex-plugin/plugin.json",
 }
 SCHEMA_URL = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+SCIENCE_ID = "ergoskills.science.scientific-writing"
 
 
 def _source_bytes(root: Path, value: str) -> bytes:
-    if not isinstance(value, str) or "\\" in value or ":" in value or "\0" in value:
-        raise ValueError(f"Expected a relative path, got {value!r}")
-    relative = PurePosixPath(value)
-    if (
-        not relative.parts
-        or relative.is_absolute()
-        or ".." in relative.parts
-        or relative.as_posix() != value
-        or any(part.endswith((".", " ")) for part in relative.parts)
-    ):
-        raise ValueError(f"Expected a relative path, got {value!r}")
-    path = (root / relative).resolve()
-    if not path.is_relative_to(root):
-        raise ValueError(f"{value!r} resolves outside the source tree")
-    if not path.is_file():
-        raise ValueError(f"{value!r} is not a file")
-    return path.read_bytes()
+    return resolve_source_file(root, value).read_bytes()
 
 
 def _read_object(root: Path, path: str) -> dict:
@@ -47,48 +37,64 @@ def _read_object(root: Path, path: str) -> dict:
     return data
 
 
-def _skill_name(contents: bytes, entrypoint: str) -> str:
-    lines = contents.decode("utf-8").splitlines()
-    if not lines or lines[0] != "---" or "---" not in lines[1:]:
-        raise ValueError(f"{entrypoint!r} must start with SKILL frontmatter")
-    end = lines.index("---", 1)
-    metadata = yaml.safe_load("\n".join(lines[1:end]))
-    if not isinstance(metadata, dict):
-        raise ValueError(f"{entrypoint!r} has invalid SKILL frontmatter")
-    name = metadata.get("name")
-    description = metadata.get("description")
-    if not isinstance(name, str) or len(name) > 64 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
-        raise ValueError(f"{entrypoint!r} has an invalid skill name")
-    if not isinstance(description, str) or not description.strip():
-        raise ValueError(f"{entrypoint!r} needs a nonempty skill description")
-    return name
+def _check_science_resources(root: Path, allowlist: list[str]) -> None:
+    manifest = _read_object(root, "manifest.json")
+    required = {manifest["entrypoint"], "LICENSE", "claims.yaml", "requirements.txt"}
+    for group in ("core_modules", "validation_modules", "domain_modules"):
+        required.update(manifest[group])
+    required.update(manifest["validation"].values())
+    missing = required.difference(allowlist)
+    if missing:
+        raise ValueError(f"Missing Science runtime resources: {', '.join(sorted(missing))}")
 
 
-def _public_payload(root: Path, packages: list) -> tuple[list[dict], dict[str, bytes]]:
+def _public_payload(root: Path, packages: list, core_api_version: str) -> tuple[list[dict], dict[str, bytes]]:
     if not isinstance(packages, list) or not packages:
         raise ValueError("The build recipe needs a nonempty public_packages list")
+
+    catalog = [json.loads(_source_bytes(root, package["contract"])) for package in packages]
+    issues = validate_catalog(root, catalog, core_api_version)
+    if issues:
+        details = "\n".join(
+            f"{issue['code']} [{issue['skill_id']}]: {issue['message']}" for issue in issues
+        )
+        raise ValueError(f"Invalid public skill catalog\n{details}")
 
     skills = []
     files = {}
     names = set()
-    for package in packages:
-        contract = _read_object(root, package["contract"])
+    for package, contract in zip(packages, catalog, strict=True):
         entrypoint = contract["entrypoint"]
         allowlist_path = package["runtime_files"]
         allowlist = _read_object(root, allowlist_path)["files"]
-        if not isinstance(allowlist, list) or entrypoint not in allowlist:
-            raise ValueError(f"{allowlist_path!r} must list the skill entrypoint")
+        if (
+            not isinstance(allowlist, list)
+            or any(not isinstance(path, str) for path in allowlist)
+            or entrypoint not in allowlist
+        ):
+            raise ValueError(f"{allowlist_path!r} must list relative paths including the skill entrypoint")
+        if contract["id"] == SCIENCE_ID:
+            _check_science_resources(root, allowlist)
 
-        name = _skill_name(_source_bytes(root, entrypoint), entrypoint)
+        entry_contents = _source_bytes(root, entrypoint)
+        name = parse_skill_name(entry_contents.decode("utf-8"))
         if name in names:
             raise ValueError(f"Duplicate skill name: {name}")
         names.add(name)
 
         target_root = f"skills/{name}"
+        package_root = PurePosixPath(entrypoint).parent
         relative_paths = set()
         for relative in allowlist:
-            data = _source_bytes(root, relative)
-            bundled_name = "SKILL.md" if relative == entrypoint else relative
+            if relative == entrypoint:
+                bundled_name = "SKILL.md"
+                data = entry_contents
+            else:
+                data = _source_bytes(root, relative)
+                source_path = PurePosixPath(relative)
+                if source_path.is_relative_to(package_root):
+                    source_path = source_path.relative_to(package_root)
+                bundled_name = source_path.as_posix()
             path_key = bundled_name.casefold()
             if path_key in relative_paths:
                 raise ValueError(f"Duplicate runtime path for {name}: {bundled_name}")
@@ -150,9 +156,9 @@ def build_bundle(repo_root: Path, output_dir: Path, *, manifest_kind: str) -> di
     recipe = _read_object(root, "ergoskills.build.json")
     bundle_version = recipe["bundle_version"]
     core_api_version = recipe["core_api_version"]
-    if not all(isinstance(value, str) and value for value in (bundle_version, core_api_version)):
-        raise ValueError("Bundle and Core API versions must be nonempty strings")
-    skills, files = _public_payload(root, recipe["public_packages"])
+    if not isinstance(bundle_version, str) or not bundle_version:
+        raise ValueError("Bundle version must be a nonempty string")
+    skills, files = _public_payload(root, recipe["public_packages"], core_api_version)
     revision, dirty = _git_state(root)
     if revision != initial_revision:
         raise ValueError("Source revision changed while reading the bundle inputs")
