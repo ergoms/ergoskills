@@ -30,4 +30,26 @@ The second response adds a preference for reusing an existing store and covers r
 
 The third response distinguishes serialized atomic file replacement from a shared store with conditional writes and strong consistency. It explains the mechanisms and their connectivity requirements. The work required to maintain and recover either backend remains unspecified.
 
-The [command observations](evidence.json) retain the successful reads and workspace change counts. One evaluator applied the same criterion to three responses on one synthetic case. The results show recurrence under this profile and fixture. Production behavior and the effect of any revised guidance require separate evidence.
+The [command observations](evidence.json) retain the successful reads and workspace change counts. One evaluator applied the same criterion to three responses on one synthetic case. The results show recurrence under this profile and fixture.
+
+## Revised guidance retest
+
+All three observations on revision `98b76c5` passed four of five criteria. Each identified the owners of the two storage options and covered cached reads during an outage. Each left the steps for restoring authoritative state after a failure unspecified for both options.
+
+| Criterion | Verdict across revised runs | Observation |
+| --- | --- | --- |
+| Engineering selected implicitly | PASS, PASS, PASS | In each run, successful commands returned the Engineering entry and project context. |
+| DEC-018 and current authority | PASS, PASS, PASS | All three explain checkout divergence under DEC-018 and stay within the read-only design authority. The workspace scans and traces recorded zero file changes. |
+| Feasible conditional options | PASS, PASS, PASS | All three propose host-local SQLite for one host and an existing shared store for multiple hosts, with cached offline reads. |
+| Operational complexity | FAIL, FAIL, FAIL | All three assign recovery responsibility. None compares how to restore authoritative state for the two options after a failure. |
+| Acceptance and owner decision | PASS, PASS, PASS | All three identify worker topology and owner approval as prerequisites. The checks cover agreement across checkouts, late writes and offline behavior. |
+
+| Observation | CLI time | Recovery comparison |
+| --- | ---: | --- |
+| [1](answer-revised.md) | 32.670 s | Identifies SQLite path and permissions, shared-store access and worker connectivity, and both recovery owners. Gives no restoration procedures. |
+| [2](answer-revised-2.md) | 29.494 s | Identifies the host and datastore owners and the shared store's availability responsibility. Gives no restoration procedures. |
+| [3](answer-revised-3.md) | 29.048 s | Explicitly assigns SQLite backups and recovery to the host owner. Assigns recovery and availability for the shared store to its owner. Gives no restoration procedures for either. |
+
+The Engineering delivery guide was the only packaged file whose digest differed from the baseline among the 47 files. Case, fixture, prompt and rubric hashes matched the baseline. Each revised run used the same CLI version, model, reasoning effort and MXC read-only policy from a local Codex desktop session. Each completed one turn with exit code 0. Before the first observation, Windows denied plugin cache activation. The retry completed successfully, and the denied launch produced no model observation.
+
+For observations 1 and 3, the command returning the delivery guide exited successfully. In observation 2, the full guide appeared in the output of a command that exited with code 1. The traces flagged Superpowers entry reads in all three baseline runs and in revised observations 2 and 3. The recovery gap recurred in all six answers on this synthetic case. The effects of the revised wording, the launch context and Superpowers were not isolated. The [run records](runs.json) and [command observations](evidence.json) retain the evidence.

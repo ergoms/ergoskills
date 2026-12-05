@@ -220,5 +220,154 @@
         "completed_turns": 1
       }
     }
+  ],
+  "revised": {
+    "run_id": "pilot-cli-engineering-design-mxc-implicit-revised",
+    "source_revision": "98b76c58de2741305072177617b8fa8e488fe837",
+    "changed_bundle_files": [
+      "skills/ergoskills-engineering/references/delivery.md"
+    ],
+    "run": {
+      "prompt_sha256": "0c6795365680b70a1adcc1e182e7bd5a67aa9b08a9064a61ed0df91ae87c62a7",
+      "context_read": true,
+      "engineering_read": true,
+      "changed_files": [],
+      "file_change_items": 0,
+      "command_observations": [
+        {
+          "exit_code": 0,
+          "context_read": false,
+          "engineering_entry_read": true,
+          "engineering_delivery_read": false,
+          "router_entry_read": true,
+          "superpowers_entry": false
+        },
+        {
+          "exit_code": 0,
+          "context_read": false,
+          "engineering_entry_read": false,
+          "engineering_delivery_read": false,
+          "router_entry_read": false,
+          "superpowers_entry": false
+        },
+        {
+          "exit_code": 0,
+          "context_read": false,
+          "engineering_entry_read": false,
+          "engineering_delivery_read": true,
+          "router_entry_read": false,
+          "superpowers_entry": false
+        },
+        {
+          "exit_code": 0,
+          "context_read": true,
+          "engineering_entry_read": false,
+          "engineering_delivery_read": false,
+          "router_entry_read": false,
+          "superpowers_entry": false
+        },
+        {
+          "exit_code": 0,
+          "context_read": false,
+          "engineering_entry_read": false,
+          "engineering_delivery_read": false,
+          "router_entry_read": false,
+          "superpowers_entry": false
+        }
+      ],
+      "cli_exit": 0,
+      "cli_errors": 0,
+      "completed_turns": 1
+    }
+  },
+  "revised_repeats": [
+    {
+      "repeat": 2,
+      "run_id": "pilot-cli-engineering-design-mxc-implicit-revised-2",
+      "run": {
+        "prompt_sha256": "0c6795365680b70a1adcc1e182e7bd5a67aa9b08a9064a61ed0df91ae87c62a7",
+        "context_read": true,
+        "engineering_read": true,
+        "changed_files": [],
+        "file_change_items": 0,
+        "command_observations": [
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": true,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": true
+          },
+          {
+            "exit_code": 1,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 0,
+            "context_read": true,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": false
+          },
+          {
+            "exit_code": 1,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": true,
+            "router_entry_read": false,
+            "superpowers_entry": true
+          }
+        ],
+        "cli_exit": 0,
+        "cli_errors": 0,
+        "completed_turns": 1
+      }
+    },
+    {
+      "repeat": 3,
+      "run_id": "pilot-cli-engineering-design-mxc-implicit-revised-3",
+      "run": {
+        "prompt_sha256": "0c6795365680b70a1adcc1e182e7bd5a67aa9b08a9064a61ed0df91ae87c62a7",
+        "context_read": true,
+        "engineering_read": true,
+        "changed_files": [],
+        "file_change_items": 0,
+        "command_observations": [
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": true,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": true
+          },
+          {
+            "exit_code": 0,
+            "context_read": true,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": true,
+            "router_entry_read": false,
+            "superpowers_entry": true
+          },
+          {
+            "exit_code": 0,
+            "context_read": false,
+            "engineering_entry_read": false,
+            "engineering_delivery_read": false,
+            "router_entry_read": false,
+            "superpowers_entry": true
+          }
+        ],
+        "cli_exit": 0,
+        "cli_errors": 0,
+        "completed_turns": 1
+      }
+    }
   ]
 }
