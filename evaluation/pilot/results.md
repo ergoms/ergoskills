@@ -27,6 +27,8 @@ Stored artifact SHA-256 with LF line endings `9304f1b688fd521650361e6327f666f0f5
 
 ## Client pilot
 
-An isolated Codex Desktop or CLI runner was unavailable. Legacy and candidate behavioral repetitions, automatic activation, client resume, scientific wording for the mixed artifact, and L5 matched comparisons require that profile. Model, token totals, duration, and evaluator agreement are unmeasured. There was no held-out run.
+At the time of this local run, an isolated Codex Desktop or CLI runner was unavailable. Legacy and candidate behavioral repetitions, automatic activation, client resume, scientific wording for the mixed artifact, and L5 matched comparisons require that profile. Model, token totals, duration, and evaluator agreement are unmeasured. There was no held-out run.
 
 The [draft repetition and applicability rules](../README.md#draft-pilot-rules) remain provisional. The model pilot must supply evidence for numerical thresholds and judge disagreement before the owner can approve a control protocol. The Stable gate remains blocked.
+
+The later [Science CLI pilot](cli-science/results.md) records two model responses, their telemetry and the Windows sandbox error that blocked skill reads.
