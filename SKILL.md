@@ -36,9 +36,19 @@ Use this workflow for a local passage revision when the scope is clear and the s
 
 This workflow is self-contained. If a specific issue needs specialist guidance, read the relevant module only. Use the full workflow for broader, uncertain, or high-rigor work.
 
+## Supplied manuscripts and saved revisions
+
+For a complete, self-contained manuscript supplied for revision, verify the scope, diagnose unsupported claims, and map the important concepts, results, limitations, and requested changes. Revise the whole requested text, including appendices, and reconcile what was preserved, corrected, or excluded. For this bounded workflow, use `modules/materials.md` for detailed material reconciliation. Open another module only to resolve a specific methodological question. Extensive output alone does not require the full module sequence.
+
+When the work will continue, save a compact map alongside the current manuscript. Before writing the map, check the task directory for originals and correction files, even if the same text also appears in the conversation. Record the verified task-relative path and passage for each available original and the current draft. Identify conversation-only sources explicitly. Update current anchors when the draft changes and keep superseded versions identifiable as history. See [the state template](examples/research-state-template.md) when a structure is needed.
+
+For a follow-up that changes a bounded part of a saved manuscript, start with the latest instructions and the map. Group the map and affected draft passages in one bounded read when possible. Verify all dependent locations, including the abstract, tables, and conclusions, and preserve accepted material outside the correction. Combine focused edits with a compact verification when practical. Avoid printing the full draft or reloading unchanged guidance. Save the updated map with checked paths, current decisions, and open items.
+
+In a fresh context, use the map to locate the current draft and originals. Read only the original passages needed to verify the new request and disputed or affected claims. A request to revise or shorten the whole manuscript still requires inspection and reconciliation of the whole current draft. Return the complete text when requested. When the requested deliverable is the saved file, link to it and summarize the checks.
+
 ## Primary workflow
 
-For substantial work outside the local revision workflow:
+For substantial work that needs analysis beyond the workflows above:
 
 1. load `modules/orchestrator.md`;
 2. classify execution mode, research mode, and rigor level (default: Level 2);
