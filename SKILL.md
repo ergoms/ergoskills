@@ -42,9 +42,13 @@ For a complete, self-contained manuscript supplied for revision, verify the scop
 
 When the work will continue, save a compact map alongside the current manuscript. Before writing the map, check the task directory for originals and correction files, even if the same text also appears in the conversation. Record the verified task-relative path and passage for each available original and the current draft. Identify conversation-only sources explicitly. Update current anchors when the draft changes and keep superseded versions identifiable as history. See [the state template](examples/research-state-template.md) when a structure is needed.
 
-For a follow-up that changes a bounded part of a saved manuscript, start with the latest instructions and the map. Group the map and affected draft passages in one bounded read when possible. Verify all dependent locations, including the abstract, tables, and conclusions, and preserve accepted material outside the correction. Combine focused edits with a compact verification when practical. Avoid printing the full draft or reloading unchanged guidance. Save the updated map with checked paths, current decisions, and open items.
+## Continue from a saved manuscript and map
 
-In a fresh context, use the map to locate the current draft and originals. Read only the original passages needed to verify the new request and disputed or affected claims. A request to revise or shorten the whole manuscript still requires inspection and reconciliation of the whole current draft. Return the complete text when requested. When the requested deliverable is the saved file, link to it and summarize the checks.
+Use this workflow first when the current manuscript and working map are available, including in a fresh context. It is self-contained for a revision supported by the saved materials. Open extra guidance only for a specific methodological issue or an unresolved dependency or authorization.
+
+1. Read the map and latest request first. Use the map to locate the current draft and authoritative originals. Inspect the complete current draft once for a whole-manuscript revision. For a bounded correction, inspect only affected passages and their dependencies. Read the exact original passages needed to resolve disputed claims and check corrections. Group reads where possible. Reuse inspected text in the same turn; reread only a passage affected by new information or a failed check.
+2. Carry forward accepted definitions, requests, source priority, and evidence limits. Reconcile the requested revision against the draft and the inspected originals. For compression, cut repetitions and retain all substantive units, equations, conditions, and appendices.
+3. Save the new draft and updated map together when practical. Verify current source and draft paths, affected claims, and preserved sections, with concise tool output. Return the complete text when requested. When the deliverable is the saved file, link to it and summarize the checks.
 
 ## Primary workflow
 
@@ -77,7 +81,7 @@ For substantial work that needs analysis beyond the workflows above:
 
 For revision, reconcile significant original content with the output before final review. Match reporting depth to task scale using `modules/materials.md`: local edits are concise; whole papers, chapters, and multi-document tasks include coverage, concept, and content maps. Report incomplete access explicitly.
 
-For extended or resumed work, use that module's working research state and [template](examples/research-state-template.md). Compare original and revised meaning in both directions; reopen affected checks when sources or accepted decisions change. Domain checklists apply to the actual study and do not require invented hypotheses, experiments, or novelty.
+For extended work, use that module's working research state and [template](examples/research-state-template.md). Compare original and revised meaning in both directions; reopen affected checks when sources or accepted decisions change. Domain checklists apply to the actual study and do not require invented hypotheses, experiments, or novelty.
 
 ---
 
