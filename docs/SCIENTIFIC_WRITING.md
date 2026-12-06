@@ -1,12 +1,12 @@
-# Soviet Scientific Writing
+# ErgoSkills Science
 
 [ErgoSkills](../README.md)
 
 [Русская версия](SCIENTIFIC_WRITING_RU.md)
 
-A modular research and scientific-writing skill inspired by the strongest methodological traits of Soviet scientific and engineering literature.
+A modular skill for drafting and reviewing scientific and technical work against its sources, methods, and evidence.
 
-The project is not intended to reproduce archaic language, bureaucratic phrasing, or historical aesthetics. Its purpose is to reproduce a stricter research discipline:
+The skill guides the following research practices.
 
 - explicit problem formulation;
 - stable terminology;
@@ -41,7 +41,7 @@ Typical problems include:
 - literature reviews written as lists of authors;
 - polished prose masking methodological gaps.
 
-`Soviet Scientific Writing` is designed to attack these problems structurally.
+`ErgoSkills Science` is designed to attack these problems structurally.
 
 The system treats scientific writing not as a stylistic task, but as a research workflow.
 
@@ -67,15 +67,15 @@ Scientific seriousness should come from:
 
 ### Concept identity and material coverage
 
-[`modules/concepts.md`](../modules/concepts.md) distinguishes approach, principle, method, applied methodology, methodology, procedure, algorithm, model, system, architecture, and technology using working definitions and disciplinary context. It checks whether the named contribution is actually described and evaluated.
+[`modules/concepts.md`](../packages/science/modules/concepts.md) distinguishes approach, principle, method, applied methodology, methodology, procedure, algorithm, model, system, architecture, and technology using working definitions and disciplinary context. It checks whether the named contribution is actually described and evaluated.
 
-[`modules/materials.md`](../modules/materials.md) records supplied documents and versions, actual reading coverage, inaccessible content, and unresolved conflicts. Revision accounts for significant facts, formulas, references, limitations, and author contributions as preserved, moved, corrected, or excluded with a reason. Important content omitted from the claim registry must still be checked.
+[`modules/materials.md`](../packages/science/modules/materials.md) records supplied documents and versions, actual reading coverage, inaccessible content, and unresolved conflicts. Revision accounts for significant facts, formulas, references, limitations, and author contributions as preserved, moved, corrected, or excluded with a reason. Important content omitted from the claim registry must still be checked.
 
 Local edits receive concise reporting. Full papers, chapters, and multi-document tasks include coverage, central-concept, and substantive-change maps. An unread appendix is an assessment gap, not proof that the research lacks the information.
 
 Version 4.2.1 adds guidance for developing each contribution type, closing earlier user/reviewer requests across affected sections, and delivering the complete requested revision. Templates respect the existing material and do not presume novelty or an unresolved research gap. Source support is traced to inspected passages; statistical review distinguishes dispersion from uncertainty of a comparison.
 
-Version 4.2.2 adds a [working research-state template](../examples/research-state-template.md) for extended tasks and resumption. It records source/output versions, accepted definitions, request closure, and remaining checks. Source changes reopen affected judgments; a state note never replaces reading the originals. Revision compares meaning in both directions, including lost negation, changed scope, unsupported additions, and unjustified weakening. Reviewer findings identify a location, basis, consequence, and repair, separating errors from optional improvements.
+Version 4.2.2 adds a [working research-state template](../packages/science/examples/research-state-template.md) for extended tasks and resumption. It records source/output versions, accepted definitions, request closure, and remaining checks. Source changes reopen affected judgments; a state note never replaces reading the originals. Revision compares meaning in both directions, including lost negation, changed scope, unsupported additions, and unjustified weakening. Reviewer findings identify a location, basis, consequence, and repair, separating errors from optional improvements.
 
 ### Research orchestrator
 
@@ -193,7 +193,7 @@ The registry records:
 - dependent conclusions;
 - whether the claim is allowed in final conclusions.
 
-A machine-readable template is provided in [`claims.yaml`](../claims.yaml).
+A machine-readable template is provided in [`claims.yaml`](../packages/science/claims.yaml).
 
 Typical chain:
 
@@ -265,67 +265,22 @@ The system contains dedicated modules for:
 
 ## Repository structure
 
+Module and example paths are relative to the [Science package](../packages/science/SKILL.md). The repository root holds the shared `requirements.txt` and MIT license.
+
 ```text
-soviet-scientific-writing/
-├── SKILL.md
-├── README.md
-├── README_RU.md
-├── LICENSE
-├── CONTRIBUTING.md
-├── CHANGELOG.md
-├── VALIDATION_REPORT.md
-├── VERSION
-├── manifest.json
-├── requirements.txt
-├── claims.yaml
-├── .github/workflows/validate-claims.yml
-├── docs/
-│   ├── ARCHITECTURE.md
-│   └── CLAIMS_VALIDATION.md
-├── examples/
-│   ├── claim-registry-example.md
-│   ├── diagnostic-example.md
-│   ├── ml-paper-workflow.md
-│   ├── research-state-template.md
-│   └── statistical-validation-example.md
-├── schemas/claims.schema.json
-├── scripts/validate_claims.py
-├── tests/
-│   ├── smoke_validate_claims.py
-│   ├── test_package.py
-│   └── behavioral/
-│       ├── README.md
-│       ├── RESULTS.md
-│       ├── cases.md
-│       └── sequential/
-│           ├── step-1.md
-│           ├── step-2.md
-│           └── step-3.md
-└── modules/
-    ├── orchestrator.md
-    ├── diagnostics.md
-    ├── core.md
-    ├── style.md
-    ├── evidence.md
-    ├── sources.md
-    ├── reviewer.md
-    ├── claims.md
-    ├── statistics.md
-    ├── templates.md
-    ├── concepts.md
-    ├── materials.md
-    ├── mathematical.md
-    ├── engineering.md
-    ├── experimental.md
-    ├── ml_ds.md
-    ├── computational.md
-    ├── review.md
-    ├── methodological.md
-    ├── system_design.md
-    ├── dissertation.md
-    ├── report.md
-    ├── educational.md
-    └── interdisciplinary.md
+packages/
+├── core/
+├── engineering/
+└── science/
+    ├── SKILL.md
+    ├── VERSION
+    ├── manifest.json
+    ├── modules/
+    ├── examples/
+    ├── claims.yaml
+    ├── schemas/claims.schema.json
+    ├── scripts/validate_claims.py
+    └── docs/CLAIMS_VALIDATION.md
 ```
 
 ---
@@ -693,7 +648,7 @@ The simplest integration pattern is:
 3. Instruct the agent to follow the routing rules in `SKILL.md`.
 4. Load only the modules relevant to the current task.
 
-For platforms that support skill folders or reusable agent instructions, use the repository root as the skill package.
+For platforms that support skill folders or reusable agent instructions, use [packages/science/](../packages/science/) as the skill folder. In Codex, select `ergoskills-science`.
 
 Keep the modules and supporting resources with `SKILL.md`; the entry point alone is not the complete skill. Python dependencies are needed for the optional registry validator and automated package checks, not for reading the writing instructions. From the repository root, install the existing requirements with `python -m pip install -r requirements.txt`.
 
@@ -704,7 +659,7 @@ Keep the modules and supporting resources with `SKILL.md`; the entry point alone
 A minimal instruction to the model can be:
 
 ```text
-Use the Soviet Scientific Writing skill.
+Use the ErgoSkills Science skill.
 First run the research orchestrator.
 If I provide an existing scientific text, diagnose it before rewriting.
 Use the relevant domain modules and perform the reviewer pass before finalizing.
@@ -715,7 +670,7 @@ Do not invent missing scientific evidence.
 
 ## Continuing a manuscript revision
 
-For extended work, the agent can save a task-owned `research-state.md` using the [template](../examples/research-state-template.md). Keep this note with the current manuscript and original materials. It records source priority, accepted definitions, completed requests, and unresolved checks; it does not replace those files or make inaccessible content assessed. For an ordinary article, the active note aims for roughly 300–600 words, with detailed reconciliation kept separately when needed.
+For extended work, the agent can save a task-owned `research-state.md` using the [template](../packages/science/examples/research-state-template.md). Keep this note with the current manuscript and original materials. It records source priority, accepted definitions, completed requests, and unresolved checks; it does not replace those files or make inaccessible content assessed. For an ordinary article, the active note aims for roughly 300–600 words, with detailed reconciliation kept separately when needed.
 
 Example continuation request:
 
@@ -798,12 +753,12 @@ MIT License. See [LICENSE](../LICENSE).
 
 ## Short description
 
-> A modular scientific research orchestrator for drafting, diagnosing, strengthening, and reviewing academic and technical work in a strict evidence-driven style inspired by Soviet scientific and engineering methodology.
+> A modular scientific research orchestrator for drafting, diagnosing, strengthening, and reviewing academic and technical work using explicit methods and evidence.
 
 
 ## Claim registry validation
 
-The repository includes a formal validation layer for `claims.yaml`:
+The Science package includes the following files for validating `claims.yaml`.
 
 ```text
 schemas/claims.schema.json
@@ -811,16 +766,16 @@ scripts/validate_claims.py
 docs/CLAIMS_VALIDATION.md
 ```
 
-Run:
+Run the validator from the repository root.
 
 ```bash
-python scripts/validate_claims.py claims.yaml \
-  --schema schemas/claims.schema.json
+python packages/science/scripts/validate_claims.py packages/science/claims.yaml \
+  --schema packages/science/schemas/claims.schema.json
 ```
 
 Validation checks required fields, accepted values, global ID uniqueness, evidence/dependency references, conclusion support, and the prohibition on unsupported claims entering final conclusions.
 
-Version 4.2 also detects self-reference, cycles through claims/results, unrooted evidence chains, and transitive blocked dependencies. It returns structured failures for malformed input. External sources without a non-empty catalog are allowed with warnings; their existence/content is not verified. See [validation contracts and compatibility](../docs/CLAIMS_VALIDATION.md).
+Version 4.2 also detects self-reference, cycles through claims/results, unrooted evidence chains, and transitive blocked dependencies. It returns structured failures for malformed input. External sources without a non-empty catalog are allowed with warnings; their existence/content is not verified. See [validation contracts and compatibility](../packages/science/docs/CLAIMS_VALIDATION.md).
 
 Since 4.2.1, duplicate YAML keys and recursive YAML merges produce a loading error instead of silently discarding conflicting entries. Safe anchors and explicit overrides of merged defaults remain supported.
 
@@ -830,6 +785,6 @@ Run all automatic checks:
 python -m unittest discover -s tests -p "*.py" -v
 ```
 
-CI runs the registry and test suite. [Synthetic behavioral tasks](../tests/behavioral/README.md) are evaluated separately; passing Python checks does not establish scientific writing quality. See [actual validation results](../VALIDATION_REPORT.md).
+CI runs the registry and test suite. [Synthetic behavioral tasks](../tests/behavioral/README.md) are evaluated separately; passing Python checks does not establish scientific writing quality. See [actual validation results](VALIDATION_REPORT.md).
 
 The recorded v4.2.2 evaluation on 2026-09-29 passed 23 automated test methods, 13 standalone behavioral cases, and all three retest stages of one sequential case. The preliminary sequential run exposed an oversized working state and led to a compact-state refinement. [Observed responses and limitations](../tests/behavioral/RESULTS.md) distinguish the initial observation from the retest. Real manuscripts, PDF/OCR extraction, forced context compaction, and repeated-run reliability remain untested.

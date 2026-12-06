@@ -13,7 +13,7 @@ import unittest
 import yaml
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "packages" / "science"
 BASE = yaml.safe_load((ROOT / "claims.yaml").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "schemas/claims.schema.json").read_text(encoding="utf-8"))
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.org/soviet-scientific-writing/claims.schema.json",
-  "title": "Soviet Scientific Writing Claim Registry",
+  "title": "ErgoSkills Science Claim Registry",
   "description": "Structural schema for claims.yaml. Cross-reference integrity and scientific semantic constraints are enforced by scripts/validate_claims.py.",
   "type": "object",
   "additionalProperties": false,

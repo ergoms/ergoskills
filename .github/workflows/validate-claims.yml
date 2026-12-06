@@ -14,6 +14,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Validate claims.yaml
+        working-directory: packages/science
         run: python scripts/validate_claims.py claims.yaml --schema schemas/claims.schema.json
       - name: Run registry and package regression tests
         run: python -m unittest discover -s tests -p "*.py" -v

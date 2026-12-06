@@ -1,6 +1,6 @@
 # Codex adapter for ErgoSkills
 
-The public bundle exposes `ergoskills-router`, `ergoskills-engineering`, and `soviet-scientific-writing` as direct entries.
+The public bundle exposes `ergoskills-router`, `ergoskills-engineering`, and `ergoskills-science` as direct entries.
 The build validates the public catalog and reads explicit runtime allowlists. It inserts
 `packages/core/shared-policy.md` once immediately after each entry's frontmatter and
 preserves the rest of the authored entry. Other runtime files are copied byte for byte.
@@ -20,7 +20,7 @@ The `portable` layout has a root `plugin.json` and a `skills/` directory. For a 
 Run the packaged validator from the skill directory.
 
 ```powershell
-Push-Location (Join-Path $bundle 'skills/soviet-scientific-writing')
+Push-Location (Join-Path $bundle 'skills/ergoskills-science')
 try {
     python -B scripts/validate_claims.py claims.yaml --schema schemas/claims.schema.json --json
 } finally {
@@ -28,7 +28,7 @@ try {
 }
 ```
 
-The standard checkout entrypoint uses the same command from the repository root. Build receipts with `source_dirty: true` identify development packages. The build rejects a change of source revision while reading the inputs. Record a clean, pinned revision when gathering release evidence.
+In a source checkout, run the same validator command from [packages/science/](../../packages/science/). Build receipts with `source_dirty: true` identify development packages. The build rejects a change of source revision while reading the inputs. Record a clean, pinned revision when gathering release evidence.
 
 ## Desktop acceptance
 

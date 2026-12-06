@@ -2,13 +2,15 @@
 
 The Claim Registry uses two validation layers.
 
-Install the existing dependencies from the repository root with `python -m pip install -r requirements.txt`. The commands below run from that directory.
+Install the existing dependencies from the repository root with `python -m pip install -r requirements.txt`. Run the validator examples from `packages/science` in a checkout or from the installed Science skill directory. Run the repository tests from the checkout root.
 
 ## 1. Structural validation
 
 File:
 
 `schemas/claims.schema.json`
+
+The schema keeps its existing `$id` for compatibility with registry tooling.
 
 The JSON Schema validates:
 

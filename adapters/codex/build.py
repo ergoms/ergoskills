@@ -38,12 +38,14 @@ def _read_object(root: Path, path: str) -> dict:
     return data
 
 
-def _check_science_resources(root: Path, allowlist: list[str]) -> None:
-    manifest = _read_object(root, "manifest.json")
-    required = {manifest["entrypoint"], "LICENSE", "claims.yaml", "requirements.txt"}
+def _check_science_resources(root: Path, package_root: PurePosixPath, allowlist: list[str]) -> None:
+    manifest = _read_object(root, (package_root / "manifest.json").as_posix())
+    local_resources = {manifest["entrypoint"], "claims.yaml"}
     for group in ("core_modules", "validation_modules", "domain_modules"):
-        required.update(manifest[group])
-    required.update(manifest["validation"].values())
+        local_resources.update(manifest[group])
+    local_resources.update(manifest["validation"].values())
+    required = {(package_root / path).as_posix() for path in local_resources}
+    required.update(("LICENSE", "requirements.txt"))
     missing = required.difference(allowlist)
     if missing:
         raise ValueError(f"Missing Science runtime resources: {', '.join(sorted(missing))}")
@@ -86,6 +88,7 @@ def _public_payload(
     names = set()
     for package, contract in zip(packages, catalog, strict=True):
         entrypoint = contract["entrypoint"]
+        package_root = PurePosixPath(entrypoint).parent
         allowlist_path = package["runtime_files"]
         allowlist = _read_object(root, allowlist_path)["files"]
         if (
@@ -95,7 +98,7 @@ def _public_payload(
         ):
             raise ValueError(f"{allowlist_path!r} must list relative paths including the skill entrypoint")
         if contract["id"] == SCIENCE_ID:
-            _check_science_resources(root, allowlist)
+            _check_science_resources(root, package_root, allowlist)
         if shared_policy_path in allowlist:
             raise ValueError("The shared_policy source is embedded in entrypoints")
 
@@ -109,7 +112,6 @@ def _public_payload(
         names.add(name)
 
         target_root = f"skills/{name}"
-        package_root = PurePosixPath(entrypoint).parent
         relative_paths = set()
         for relative in allowlist:
             if relative == entrypoint:

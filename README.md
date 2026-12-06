@@ -8,7 +8,15 @@ ErgoSkills is a set of agent skills for engineering and scientific work. The ski
 | --- | --- |
 | [ErgoSkills Router](packages/core/SKILL.md) | Choose a workflow, set the scope of verification, or resume a task with prior evidence. |
 | [ErgoSkills Engineering](packages/engineering/SKILL.md) | Diagnose a defect, compare designs, implement a scoped change, or review a diff against acceptance criteria. |
-| [Soviet Scientific Writing](SKILL.md) | Diagnose or revise scientific work, check claims against their sources, and review the limits of the conclusions. |
+| [ErgoSkills Science](packages/science/SKILL.md) | Diagnose or revise scientific work, check claims against their sources, and review the limits of the conclusions. |
+
+In Codex, select `ergoskills-science` to invoke the science skill directly.
+
+## Repository layout
+
+- [packages/](packages/) contains the three skill entries and their resources.
+- [adapters/codex/](adapters/codex/) builds the public plugin and checks managed extension admission.
+- [docs/](docs/) contains guides. [evaluation/](evaluation/) contains rubrics and observed results, and [tests/](tests/) contains the automated checks.
 
 ## Build and try in Codex
 

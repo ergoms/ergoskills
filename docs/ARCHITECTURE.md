@@ -1,15 +1,15 @@
-# Architecture
+# ErgoSkills Science architecture
 
 ## Overview
 
-The project separates orchestration, scientific logic, domain knowledge, diagnostics, and review.
+The [Science package](../packages/science/SKILL.md) separates orchestration, scientific logic, domain knowledge, diagnostics, and review. Paths in the diagram and layer descriptions are relative to `packages/science/`.
 
 ```text
 User task
    ↓
 SKILL.md
    ↓
-orchestrator.md
+modules/orchestrator.md
    ↓
 classification
    ├── execution mode
@@ -134,7 +134,7 @@ It also guides substantive development of each artifact description, distinguish
 
 Accepted user/reviewer corrections remain part of the material context across turns. A compact request-to-change map records closure; changed facts and definitions propagate to affected abstracts, formulas, tables, citations, and conclusions. The final reviewer checks both consistency and delivery of the requested target text. Templates remain optional composition aids rather than evidence that a study has novelty or a research gap.
 
-For extended work, the [research-state template](../examples/research-state-template.md) provides a task-owned Markdown checkpoint, without extending the claims schema or requiring an application-specific storage API. Resumption checks source/output identity, applies partial version replacements, and reopens affected checks. When file persistence is unavailable, a continuation note retains the same bounded record without claiming durable storage.
+For extended work, the [research-state template](../packages/science/examples/research-state-template.md) provides a task-owned Markdown checkpoint, without extending the claims schema or requiring an application-specific storage API. Resumption checks source/output identity, applies partial version replacements, and reopens affected checks. When file persistence is unavailable, a continuation note retains the same bounded record without claiming durable storage.
 
 The active state is an index of decisions and open work, separate from a detailed audit. The ordinary-article target of roughly 300–600 words is a soft budget; critical constraints take priority. Stable IDs and source/draft locations support compactness without claiming that a summary covers unread originals.
 
@@ -225,4 +225,4 @@ E0–E5 remain supported for empirical evidence. `NOT_APPLICABLE` permits a reas
 
 ## Verification boundaries
 
-Automated checks cover registry structure/relationships and package consistency. Behavioral evaluation inspects actual writing outputs using raw synthetic tasks and a separate rubric; the sequential task includes a partial source correction and a fresh-context continuation through saved files. Neither route implements automatic semantic equivalence, source retrieval, proof verification, or reliable file extraction. Current executed checks and their limitations are recorded in [VALIDATION_REPORT.md](../VALIDATION_REPORT.md), with behavioral evidence in [RESULTS.md](../tests/behavioral/RESULTS.md).
+Automated checks cover registry structure/relationships and package consistency. Behavioral evaluation inspects actual writing outputs using raw synthetic tasks and a separate rubric; the sequential task includes a partial source correction and a fresh-context continuation through saved files. Neither route implements automatic semantic equivalence, source retrieval, proof verification, or reliable file extraction. Current executed checks and their limitations are recorded in [VALIDATION_REPORT.md](VALIDATION_REPORT.md), with behavioral evidence in [RESULTS.md](../tests/behavioral/RESULTS.md).

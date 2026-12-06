@@ -13,7 +13,8 @@ from unittest.mock import patch
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIRECTORY = Path("skills/soviet-scientific-writing")
+SCIENCE_SOURCE = Path("packages/science")
+SKILL_DIRECTORY = Path("skills/ergoskills-science")
 RECIPE = "ergoskills.build.json"
 CONTRACT = "packages/science/skill.json"
 RUNTIME_FILES = "packages/science/runtime-files.json"
@@ -57,7 +58,7 @@ class BundleTests(unittest.TestCase):
     def source_fixture(self):
         root = self.scratch / "source"
         recipe = read_json(REPO_ROOT / RECIPE)
-        files = {RECIPE, "manifest.json"}
+        files = {RECIPE, "packages/science/manifest.json"}
         if "shared_policy" in recipe:
             files.add(recipe["shared_policy"])
         for package in recipe["public_packages"]:
@@ -96,10 +97,13 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(receipt["source_revision"], self.git(REPO_ROOT, "rev-parse", "HEAD"))
         self.assertEqual(
             {skill["name"] for skill in receipt["skills"]},
-            {"ergoskills-router", "ergoskills-engineering", "soviet-scientific-writing"},
+            {"ergoskills-router", "ergoskills-engineering", "ergoskills-science"},
         )
+        science_entry = next(skill for skill in receipt["skills"] if skill["name"] == "ergoskills-science")
+        self.assertEqual(science_entry["id"], "ergoskills.science.scientific-writing")
+        self.assertEqual(science_entry["entrypoint"], (SKILL_DIRECTORY / "SKILL.md").as_posix())
         root = self.output / SKILL_DIRECTORY
-        science = read_json(REPO_ROOT / "manifest.json")
+        science = read_json(REPO_ROOT / SCIENCE_SOURCE / "manifest.json")
         required = {"SKILL.md", "LICENSE", "claims.yaml", "requirements.txt"}
         for group in ("core_modules", "validation_modules", "domain_modules"):
             required.update(science[group])
@@ -110,7 +114,8 @@ class BundleTests(unittest.TestCase):
         self.assertFalse(required - packaged, f"Missing Science resources: {required - packaged}")
         for path in sorted(packaged - {"SKILL.md"}):
             with self.subTest(path=path):
-                self.assertEqual((root / path).read_bytes(), (REPO_ROOT / path).read_bytes())
+                source = REPO_ROOT if path in {"LICENSE", "requirements.txt"} else REPO_ROOT / SCIENCE_SOURCE
+                self.assertEqual((root / path).read_bytes(), (source / path).read_bytes())
 
         by_path = {item["path"]: item["sha256"] for item in receipt["files"]}
         self.assertEqual(
@@ -139,7 +144,7 @@ class BundleTests(unittest.TestCase):
                 for directory, authored_path in [
                     (CORE_DIRECTORY, "packages/core/SKILL.md"),
                     (ENGINEERING_DIRECTORY, "packages/engineering/SKILL.md"),
-                    (SKILL_DIRECTORY, "SKILL.md"),
+                    (SKILL_DIRECTORY, SCIENCE_SOURCE / "SKILL.md"),
                 ]:
                     with self.subTest(skill=directory.name):
                         bundled = (self.output / directory / "SKILL.md").read_bytes()
@@ -248,7 +253,7 @@ print(json.dumps({"evidence": evidence, "task": updated}))
         allowlist = root / RUNTIME_FILES
         original = read_json(allowlist)["files"]
         for path, reason in [
-            ("modules/not-distributed.md", "not a file"),
+            ("packages/science/modules/not-distributed.md", "not a file"),
             ("../outside.md", "relative path"),
             ("C:/outside.md", "relative path"),
             ("SKILL.md.", "relative path"),
@@ -283,7 +288,7 @@ print(json.dumps({"evidence": evidence, "task": updated}))
     def test_missing_manifest_resource_blocks_bundle(self):
         root = self.source_fixture()
         files = read_json(root / RUNTIME_FILES)["files"]
-        files.remove("modules/core.md")
+        files.remove("packages/science/modules/core.md")
         (root / RUNTIME_FILES).write_text(json.dumps({"files": files}), encoding="utf-8")
         result = self.run_builder(root)
         self.assertEqual(result.returncode, 2, result.stderr)
@@ -413,7 +418,7 @@ print(json.dumps({"evidence": evidence, "task": updated}))
 
     def test_dirty_source_is_recorded(self):
         root = self.source_fixture()
-        (root / "modules" / "orchestrator.md").write_text("development input\n", encoding="utf-8")
+        (root / SCIENCE_SOURCE / "modules" / "orchestrator.md").write_text("development input\n", encoding="utf-8")
         receipt = self.build(source=root)
         self.assertTrue(receipt["source_dirty"])
         self.assertEqual(receipt["source_revision"], self.git(root, "rev-parse", "HEAD"))

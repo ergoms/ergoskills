@@ -1,5 +1,5 @@
 {
-  "name": "soviet-scientific-writing",
+  "name": "ergoskills-science",
   "version": "4.2.2",
   "entrypoint": "SKILL.md",
   "description": "Modular scientific research orchestrator for evidence-driven drafting, diagnostics, validation, and review.",
@@ -43,15 +43,15 @@
     "jsonschema>=4.18"
   ],
   "tests": [
-    "tests/smoke_validate_claims.py",
-    "tests/test_package.py",
-    "tests/behavioral/cases.md",
-    "tests/behavioral/README.md",
-    "tests/behavioral/sequential/step-1.md",
-    "tests/behavioral/sequential/step-2.md",
-    "tests/behavioral/sequential/step-3.md"
+    "../../tests/smoke_validate_claims.py",
+    "../../tests/test_package.py",
+    "../../tests/behavioral/cases.md",
+    "../../tests/behavioral/README.md",
+    "../../tests/behavioral/sequential/step-1.md",
+    "../../tests/behavioral/sequential/step-2.md",
+    "../../tests/behavioral/sequential/step-3.md"
   ],
   "ci": [
-    ".github/workflows/validate-claims.yml"
+    "../../.github/workflows/validate-claims.yml"
   ]
 }

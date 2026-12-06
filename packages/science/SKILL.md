@@ -1,13 +1,13 @@
 ---
-name: soviet-scientific-writing
+name: ergoskills-science
 description: Draft, diagnose, revise, and review scientific or technical manuscripts with evidence-linked reasoning, concept checks, and preservation of supplied material. Use for research writing and substantive scientific review.
 ---
 
-# Soviet Scientific Writing — Research Orchestrator v4.2.2
+# ErgoSkills Science v4.2.2
 
 ## Purpose
 
-A modular scientific research and writing system inspired by the strongest methodological traits of Soviet scientific and engineering literature:
+ErgoSkills Science supports rigorous scientific writing and review:
 
 - strict problem formulation;
 - explicit assumptions;
@@ -19,11 +19,6 @@ A modular scientific research and writing system inspired by the strongest metho
 - restrained language;
 - concrete conclusions;
 - visible validity limits.
-
-This is not historical imitation.  
-The target is methodological severity with modern scientific language.
-
----
 
 ## Local revision from supplied sources
 

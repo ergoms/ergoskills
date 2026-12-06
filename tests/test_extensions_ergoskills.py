@@ -195,7 +195,7 @@ class ExtensionTests(unittest.TestCase):
         public = self.scratch / "public"
         receipt = build_bundle(ROOT, public, manifest_kind="portable")
         self.assertEqual({skill["name"] for skill in receipt["skills"]}, {
-            "ergoskills-router", "ergoskills-engineering", "soviet-scientific-writing",
+            "ergoskills-router", "ergoskills-engineering", "ergoskills-science",
         })
         markers = (SOURCE.encode(), SKILL_ID.encode(), b"SYNTHETIC-NOTE-73")
         for item in receipt["files"]:

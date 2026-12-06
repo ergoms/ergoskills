@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Rename the active scientific skill to ErgoSkills Science (`ergoskills-science`) and consolidate its source and resources in `packages/science/`.
+- Update routing and package discovery to use the new entry. Preserve the Science contract ID, claim schema ID, and package-relative validator interface.
+
 ## v4.2.2
 
 ### Changed
@@ -14,7 +19,7 @@
 ### Verification
 
 - Add local-edit and mathematical meaning-review cases, plus a three-turn article revision with a partial source correction and fresh-context resumption.
-- Record current-version regression and sequential-run outcomes separately from the historical v4.2.0/v4.2.1 runs in `tests/behavioral/RESULTS.md` and `VALIDATION_REPORT.md`.
+- Record current-version regression and sequential-run outcomes separately from the historical v4.2.0/v4.2.1 runs in `tests/behavioral/RESULTS.md` and [the validation report](docs/VALIDATION_REPORT.md).
 - The first sequential attempt exposed an oversized state; separate active state from exhaustive reconciliation and verify the compact version in a fresh three-stage retest. The recorded evaluation passed 13 standalone cases and all three retest stages, within the reported synthetic-input limits.
 
 ### Compatibility
@@ -34,7 +39,7 @@ The working state is optional task output, not a new required registry. Claims s
 ### Verification
 
 - Add CLI regressions for ambiguous mappings and preserved merge values/precedence.
-- Add four synthetic forward tasks covering contribution development, distributed corrections, source-bounded review synthesis, and paired comparisons. Actual run results are recorded separately in `VALIDATION_REPORT.md` and `tests/behavioral/RESULTS.md`.
+- Add four synthetic forward tasks covering contribution development, distributed corrections, source-bounded review synthesis, and paired comparisons. Actual run results are recorded in [the validation report](docs/VALIDATION_REPORT.md) and `tests/behavioral/RESULTS.md`.
 
 ### Compatibility
 

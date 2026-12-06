@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "ergoskills.science.scientific-writing",
   "version": "4.2.2",
-  "entrypoint": "SKILL.md",
+  "entrypoint": "packages/science/SKILL.md",
   "maturity": "experimental",
   "requires": [
     {
