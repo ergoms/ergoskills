@@ -37,7 +37,8 @@
     "claims_validator": "scripts/validate_claims.py",
     "claims_validation_docs": "docs/CLAIMS_VALIDATION.md",
     "research_state_template": "examples/research-state-template.md",
-    "checkpoint_reader": "scripts/read_checkpoint.py"
+    "checkpoint_reader": "scripts/read_checkpoint.py",
+    "checkpoint_writer": "scripts/write_checkpoint.py"
   },
   "runtime_requirements": [
     "PyYAML>=6.0",
