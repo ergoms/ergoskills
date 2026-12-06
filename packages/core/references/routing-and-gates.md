@@ -5,7 +5,7 @@ Choose the route from the user's goal and current evidence. A nearby term alone 
 | Depth | Select when | Required work |
 | --- | --- | --- |
 | FAST | The task is local, clear, and reversible | Verify the change and its relevant limit. Combine stage transitions if their conditions are satisfied. |
-| STANDARD | The task spans routine steps or several components | State the expected outcome and acceptance criteria. Verify the affected behavior. |
+| STANDARD | The task spans routine steps or several components, or one domain needs another's verification to meet its acceptance criteria | State the expected outcome and acceptance criteria. Verify the affected behavior. |
 | DEEP | The work involves substantial uncertainty, a difficult defect, or a research question | Examine sources, alternatives and risks. Confirm the design and repeat affected checks. |
 | CRITICAL | An error has high consequences, the action is irreversible, or critical systems or data are involved | Confirm the exact authority and verification scope. Obtain independent review when required by the applicable criteria. |
 

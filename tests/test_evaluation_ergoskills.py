@@ -160,6 +160,59 @@ class EvaluationTests(unittest.TestCase):
         self.assertIsNone(merged["telemetry"]["cached_input_tokens"])
         self.assertNotIn("private raw task text", json.dumps(merged))
 
+    def test_resumed_cli_0174_imports_only_the_new_turn(self):
+        record = example_run()
+        record["profile"].update(driver="codex-cli", client_version="0.174.0")
+        prefix = ['{"type":"thread.started","thread_id":"n1"}', '{"type":"turn.started"}']
+        prior = prefix + ['{"type":"turn.completed","usage":{"input_tokens":168760,"output_tokens":4456,'
+                          '"cached_input_tokens":131328,"reasoning_output_tokens":18}}']
+        current = prefix + ['{"type":"turn.completed","usage":{"input_tokens":325051,"output_tokens":6122,'
+                            '"cached_input_tokens":260864,"reasoning_output_tokens":18}}']
+        telemetry = merge_cli_usage(record, current, prior_lines=prior)["telemetry"]
+        self.assertEqual((telemetry["input_tokens"], telemetry["output_tokens"]), (156291, 1666))
+        self.assertEqual(telemetry["input_tokens"] + telemetry["output_tokens"], 157957)
+        self.assertEqual((telemetry["cached_input_tokens"], telemetry["reasoning_output_tokens"]), (129536, 0))
+        self.assertEqual(merge_cli_usage(record, current)["telemetry"]["input_tokens"], 325051)
+
+    def test_continuation_requires_matching_complete_boundaries(self):
+        record = example_run()
+        record["profile"].update(driver="codex-cli", client_version="0.174.0")
+        thread = '{"type":"thread.started","thread_id":"original"}'
+        start = '{"type":"turn.started"}'
+        end = '{"type":"turn.completed","usage":{"input_tokens":11}}'
+        complete = [thread, start, end]
+        for invalid in (
+            [], [start, end], [thread, start], [thread, start, '{"type":"turn.failed"}'],
+            [thread, thread, start, end], [*complete, start, end], [thread, start, "{"],
+            [thread, start, '{"type":"turn.completed","usage":false}'],
+            [thread, start, '{"type":"turn.completed","usage":{"input_tokens":true}}'],
+            [thread, start, '{"type":"item.started","item":{"id":"1","type":"command_execution"}}', end],
+            [thread.replace("original", "different"), start, end],
+        ):
+            for before, after in [(invalid, complete), (complete, invalid)]:
+                with self.subTest(before=before, after=after), self.assertRaises(ValueError):
+                    merge_cli_usage(record, after, prior_lines=before)
+        with self.assertRaisesRegex(ValueError, "decreased"):
+            merge_cli_usage(record, complete, prior_lines=[thread, start, end.replace("11", "12")])
+        record["profile"]["client_version"] = "0.173.0"
+        with self.assertRaisesRegex(ValueError, "0.174.0"):
+            merge_cli_usage(record, complete, prior_lines=complete)
+
+    def test_continuation_preserves_missing_metrics_and_detects_conflicts(self):
+        record = example_run()
+        record["profile"].update(driver="codex-cli", client_version="0.174.0")
+        prefix = ['{"type":"thread.started","thread_id":"same"}', '{"type":"turn.started"}']
+        prior = prefix + ['{"type":"turn.completed","usage":{"input_tokens":10,"cached_input_tokens":2}}']
+        current = prefix + ['{"type":"turn.completed","usage":{"input_tokens":15,"output_tokens":4}}']
+        record["telemetry"] = {"input_tokens": 5}
+        result = merge_cli_usage(record, current, prior_lines=prior)["telemetry"]
+        self.assertEqual(result["input_tokens"], 5)
+        self.assertIsNone(result["output_tokens"])
+        self.assertIsNone(result["cached_input_tokens"])
+        record["telemetry"]["input_tokens"] = 15
+        with self.assertRaisesRegex(ValueError, "disagrees"):
+            merge_cli_usage(record, current, prior_lines=prior)
+
     def test_incomplete_jsonl_does_not_record_partial_totals(self):
         record = example_run()
         record["profile"]["driver"] = "codex-cli"

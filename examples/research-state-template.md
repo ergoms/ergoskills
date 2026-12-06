@@ -13,10 +13,10 @@ This is a compact continuation index, not a full diagnostic report. For an ordin
 
 ## Materials and authority
 
-| ID | Actual path / document and role | Revision and priority basis; superseded locations only | Reading coverage and extraction/access limits |
+| ID | Verified path relative to the task workspace, source anchor, and role | Revision and priority basis; superseded locations only | Reading coverage and extraction/access limits |
 |---|---|---|---|
 
-Record exact sections, paragraphs, tables, or other real anchors. A timestamp alone does not establish authority; summaries do not replace originals. Keep superseded sources identifiable when needed to explain a correction.
+Record exact sections, paragraphs, tables, or other real anchors. If a source is available only in the conversation, identify the message and record the access limit. Verify existing source paths and keep the current manuscript path and all current revision anchors aligned after an edit. A timestamp alone does not establish authority; summaries do not replace originals. Keep superseded sources identifiable when needed to explain a correction.
 
 ## Settled concepts and decisions
 

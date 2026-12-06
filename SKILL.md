@@ -25,91 +25,63 @@ The target is methodological severity with modern scientific language.
 
 ---
 
+## Local revision from supplied sources
+
+Use this workflow for a local passage revision when the scope is clear and the supplied material can be inspected directly without a specialized analysis. Apply it even when correcting a substantive overclaim.
+
+1. Read the passage and its supplied sources. When their scope is known, read the small set together. Identify the claims that need correction before rewriting.
+2. Keep each result with its source, metric meaning, units, and conditions. Check whether each comparison has commensurate measurements and enough evidence for the proposed inference.
+3. Before finalizing, check the revised text against each source. Explicitly name every source-specific missing measurement, check, or condition that limits the conclusion. Preserve distinct gaps even if they affect the same conclusion. Keep supported results and remove or qualify unsupported comparisons.
+4. Deliver the requested passage with traceable references. Put limitations essential to interpretation in the passage itself. Omit a separate diagnostic memo unless requested.
+
+This workflow is self-contained. If a specific issue needs specialist guidance, read the relevant module only. Use the full workflow for broader, uncertain, or high-rigor work.
+
+## Supplied manuscripts and saved revisions
+
+For a complete, self-contained manuscript supplied for revision, verify the scope, diagnose unsupported claims, and map the important concepts, results, limitations, and requested changes. Revise the whole requested text, including appendices, and reconcile what was preserved, corrected, or excluded. For this bounded workflow, use `modules/materials.md` for detailed material reconciliation. Open another module only to resolve a specific methodological question. Extensive output alone does not require the full module sequence.
+
+When the work will continue, save a compact map alongside the current manuscript. Before writing the map, check the task directory for originals and correction files, even if the same text also appears in the conversation. Record the verified task-relative path and passage for each available original and the current draft. Identify conversation-only sources explicitly. Update current anchors when the draft changes and keep superseded versions identifiable as history. See [the state template](examples/research-state-template.md) when a structure is needed.
+
+## Continue from a saved manuscript and map
+
+Use this workflow first when the current manuscript and working map are available, including in a fresh context. It is self-contained for a revision supported by the saved materials. Open extra guidance only for a specific methodological issue or an unresolved dependency or authorization.
+
+1. Read the map and latest request first. Use the map to locate the current draft and authoritative originals. Inspect the complete current draft once for a whole-manuscript revision. For a bounded correction, inspect only affected passages and their dependencies. Read the exact original passages needed to resolve disputed claims and check corrections. Group reads where possible. Reuse inspected text in the same turn; reread only a passage affected by new information or a failed check.
+2. Carry forward accepted definitions, requests, source priority, and evidence limits. Reconcile the requested revision against the draft and the inspected originals. For compression, cut repetitions and retain all substantive units, equations, conditions, and appendices.
+3. Group the draft and map writes with verification when the tools support it. Verify current paths, affected claims, and preserved sections. Compute comparisons on disk and report only their results. If the user asks to save the complete manuscript, deliver the complete file with its appendices via a link and briefly summarize the result. Include the manuscript inline when the user explicitly requests it in the reply or when the file cannot be delivered.
+
 ## Primary workflow
 
-For every substantial task:
+For substantial work that needs analysis beyond the workflows above:
 
 1. load `modules/orchestrator.md`;
-2. classify execution mode;
-3. classify research mode;
-4. select rigor level;
-5. determine evidence status and research maturity;
+2. classify execution mode, research mode, and rigor level (default: Level 2);
+3. determine evidence status and research maturity;
    - for supplied material, load `modules/materials.md`, establish scope and actual reading coverage before diagnosing absence;
    - for problem formulation, developing the contribution description, conceptual ambiguity, normalization, or novelty, load `modules/concepts.md`;
-6. load core modules:
+4. load core modules:
    - `modules/core.md`
    - `modules/style.md`
    - `modules/evidence.md`
-7. load relevant subject module(s);
-8. for source-based work load:
+5. load relevant subject module(s);
+6. for source-based work load:
    - `modules/sources.md`
-9. for existing scientific text that requires improvement, first load:
+7. for existing scientific text that requires improvement, load before rewriting:
    - `modules/diagnostics.md`
-10. when quantitative inference affects conclusions load:
+8. when quantitative inference affects conclusions load:
    - `modules/statistics.md`
-11. for claim traceability in substantial or high-rigor work load:
+9. for claim traceability in substantial or high-rigor work load:
    - `modules/claims.md`
    - optionally maintain `claims.yaml`
-12. validate `claims.yaml` before conclusions/reviewer when a registry is used:
+10. validate `claims.yaml` before conclusions/reviewer when a registry is used:
    - schema: `schemas/claims.schema.json`
    - validator: `scripts/validate_claims.py`
-13. before finalizing substantial claims load:
+11. before finalizing substantial claims load:
    - `modules/reviewer.md`
 
 For revision, reconcile significant original content with the output before final review. Match reporting depth to task scale using `modules/materials.md`: local edits are concise; whole papers, chapters, and multi-document tasks include coverage, concept, and content maps. Report incomplete access explicitly.
 
-For extended or resumed work, use that module's working research state and [template](examples/research-state-template.md). Compare original and revised meaning in both directions; reopen affected checks when sources or accepted decisions change. Domain checklists apply to the actual study and do not require invented hypotheses, experiments, or novelty.
-
----
-
-## Execution modes
-
-- WRITE
-- REWRITE
-- STRUCTURE
-- CRITIQUE
-- HARDEN
-- COMPRESS
-- EXPAND
-- NORMALIZE
-- REVIEW_CHECK
-- DIAGNOSE
-
----
-
-## Research modes
-
-- MATHEMATICAL
-- ENGINEERING
-- EXPERIMENTAL
-- ML_DS
-- COMPUTATIONAL
-- REVIEW
-- METHODOLOGICAL
-- SYSTEM_DESIGN
-- DISSERTATION
-- REPORT
-- EDUCATIONAL
-- INTERDISCIPLINARY
-
-Hybrid combinations are encouraged when scientifically justified.
-
-Examples:
-
-- `ML_DS + EXPERIMENTAL`
-- `ENGINEERING + COMPUTATIONAL`
-- `DISSERTATION + REVIEW`
-
----
-
-## Rigor levels
-
-- LEVEL 1 — academic
-- LEVEL 2 — research
-- LEVEL 3 — dissertation
-- LEVEL 4 — fundamental
-
-Default: LEVEL 2.
+For extended work, use that module's working research state and [template](examples/research-state-template.md). Compare original and revised meaning in both directions; reopen affected checks when sources or accepted decisions change. Domain checklists apply to the actual study and do not require invented hypotheses, experiments, or novelty.
 
 ---
 
@@ -119,7 +91,7 @@ When the user provides an existing scientific text and asks to improve, strength
 
 **diagnose before rewriting.**
 
-Use `modules/diagnostics.md` to identify:
+For the full workflow, use `modules/diagnostics.md` to identify:
 
 - critical methodological defects;
 - missing evidence;
