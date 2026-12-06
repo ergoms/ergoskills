@@ -48,7 +48,7 @@ Use this workflow first when the current manuscript and working map are availabl
 
 1. Read the map and latest request first. Use the map to locate the current draft and authoritative originals. Inspect the complete current draft once for a whole-manuscript revision. For a bounded correction, inspect only affected passages and their dependencies. Read the exact original passages needed to resolve disputed claims and check corrections. Group reads where possible. Reuse inspected text in the same turn; reread only a passage affected by new information or a failed check.
 2. Carry forward accepted definitions, requests, source priority, and evidence limits. Reconcile the requested revision against the draft and the inspected originals. For compression, cut repetitions and retain all substantive units, equations, conditions, and appendices.
-3. Save the new draft and updated map together when practical. Verify current source and draft paths, affected claims, and preserved sections, with concise tool output. Return the complete text when requested. When the deliverable is the saved file, link to it and summarize the checks.
+3. Group the draft and map writes with verification when the tools support it. Verify current paths, affected claims, and preserved sections. Compute comparisons on disk and report only their results. If the user asks to save the complete manuscript, deliver the complete file with its appendices via a link and briefly summarize the result. Include the manuscript inline when the user explicitly requests it in the reply or when the file cannot be delivered.
 
 ## Primary workflow
 
