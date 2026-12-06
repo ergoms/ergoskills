@@ -31,6 +31,8 @@
     "packages/science/modules/templates.md",
     "requirements.txt",
     "packages/science/schemas/claims.schema.json",
-    "packages/science/scripts/validate_claims.py"
+    "packages/science/scripts/read_checkpoint.py",
+    "packages/science/scripts/validate_claims.py",
+    "packages/science/scripts/write_checkpoint.py"
   ]
 }

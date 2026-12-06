@@ -37,13 +37,25 @@ For a complete, self-contained manuscript supplied for revision, verify the scop
 
 When the work will continue, save a compact map alongside the current manuscript. Before writing the map, check the task directory for originals and correction files, even if the same text also appears in the conversation. Record the verified task-relative path and passage for each available original and the current draft. Identify conversation-only sources explicitly. Update current anchors when the draft changes and keep superseded versions identifiable as history. See [the state template](examples/research-state-template.md) when a structure is needed.
 
+When saving or updating the map, include this single-line declaration in the same write:
+
+```html
+<!-- ergoskills:checkpoint {"draft":"current.md","sources":["original.md","correction.md"]} -->
+```
+
+Use the verified task-relative path of the new current draft and list the originals needed for continuation. Keep superseded drafts in the human-readable history.
+
 ## Continue from a saved manuscript and map
 
 Use this workflow first when the current manuscript and working map are available, including in a fresh context. It is self-contained for a revision supported by the saved materials. Open extra guidance only for a specific methodological issue or an unresolved dependency or authorization.
 
-1. Read the map and latest request first. Use the map to locate the current draft and authoritative originals. Inspect the complete current draft once for a whole-manuscript revision. For a bounded correction, inspect only affected passages and their dependencies. Read the exact original passages needed to resolve disputed claims and check corrections. Group reads where possible. Reuse inspected text in the same turn; reread only a passage affected by new information or a failed check.
+For a whole-manuscript revision in a fresh context, if the saved text files are small, start with one call from the task directory: `python -B "<absolute path to this skill>/scripts/read_checkpoint.py" research-state.md`. Use the actual map name when it differs. This reads the map, current draft, and declared originals together. Return tool stdout as text with enough output allowance to retain `=== End checkpoint ===`. Reuse the complete result. If it is clipped, recover only the missing passages. If Python or the declaration is unavailable, inspect the map and group the necessary file reads manually. For large sources, read only the required passages.
+
+1. Follow the latest request and the map. Inspect the complete current draft once for a whole-manuscript revision. For a bounded correction, inspect only affected passages and their dependencies. Read the original passages needed to resolve disputed claims and check corrections. Reuse inspected text in the same turn. Reopen a passage when new information or a failed check affects it.
 2. Carry forward accepted definitions, requests, source priority, and evidence limits. Reconcile the requested revision against the draft and the inspected originals. For compression, cut repetitions and retain all substantive units, equations, conditions, and appendices.
-3. Group the draft and map writes with verification when the tools support it. Verify current paths, affected claims, and preserved sections. Compute comparisons on disk and report only their results. If the user asks to save the complete manuscript, deliver the complete file with its appendices via a link and briefly summarize the result. Include the manuscript inline when the user explicitly requests it in the reply or when the file cannot be delivered.
+3. For a whole-manuscript rewrite with a checkpoint declaration, use `scripts/write_checkpoint.py` to save the complete draft and update the map in one call. Verify the affected claims while preparing the text. Supply the revised body, one line containing `<!-- ergoskills:updated-map -->`, and the updated map on stdin. The command is `python -X utf8 -B "<absolute path to this skill>/scripts/write_checkpoint.py" research-state.md new-draft.md`. In PowerShell, pipe a single-quoted here-string containing those three parts into the command. Add `--preserve-tail "<exact Markdown heading>"` if an unchanged section through the end, such as the appendices, should be copied from the old draft. Omit that section from the supplied body when using the flag. The command verifies paths and returns the saved filenames and word counts. Use those results in the final response. For a bounded correction, apply focused changes and check the affected passages and map together. If the helper is unavailable, group both writes and checks in one operation where possible.
+
+If the user asks to save the complete manuscript, deliver the complete file with its appendices via a link and briefly summarize the result. Include the manuscript inline when the user explicitly requests it in the reply or when the file cannot be delivered.
 
 ## Primary workflow
 
