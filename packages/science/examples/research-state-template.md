@@ -4,6 +4,12 @@ Use for an extended manuscript task, not for every local edit. Copy/adapt this i
 
 This is a compact continuation index, not a full diagnostic report. For an ordinary article, roughly 300–600 words is a useful working budget. Combine tables or use short lists when clearer; do not retain every heading by default. Keep only information needed to locate originals, preserve decisions, resume open work, and check affected dependencies. Group unchanged units by section and point to an existing detailed reconciliation rather than copying it here. Preserve critical constraints even when they require a longer state, with the reason explicit.
 
+For a future session, add one declaration like the example below to the saved map. Fill it with verified task-relative paths and update it when the current draft or source inventory changes. The reader loads exactly the listed files and the map. Keep revisions, scope, and evidence in the prose below.
+
+```html
+<!-- ergoskills:checkpoint {"draft":"current.md","sources":["original.md","correction.md"]} -->
+```
+
 ## Scope and current checkpoint
 
 - Requested deliverable and boundaries:
